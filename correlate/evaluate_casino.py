@@ -10,8 +10,8 @@ from detect import readers
 
 
 def main():
-    a = argparse.ArgumentParser(); [a.add_argument("--" + x, required=True) for x in ("zip", "labels", "sigma", "out")]; a.add_argument("--part", default="0/1"); a = a.parse_args()
-    k, n = map(int, a.part.split("/")); names = sorted({x.split("/")[1] for x in zipfile.ZipFile(a.zip).namelist() if x.count("/") > 1})[k::n]
+    a = argparse.ArgumentParser(); [a.add_argument("--" + x, required=True) for x in ("zip", "labels", "sigma", "out")]; a.add_argument("--part", default="0/1"); a.add_argument("--done", help="results file of runs to skip"); a = a.parse_args()
+    k, n = map(int, a.part.split("/")); names = sorted({x.split("/")[1] for x in zipfile.ZipFile(a.zip).namelist() if x.count("/") > 1} - ({r["name"] for r in json.load(open(a.done))} if a.done else set()))[k::n]
     p = Pipeline(a.sigma); out = []
     for name in names:
         ev, truth, ips = readers.casino(a.zip, a.labels, name)

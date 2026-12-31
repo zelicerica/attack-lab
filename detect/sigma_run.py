@@ -46,8 +46,13 @@ def run(events, rules):
         return bool(r and r.search(str(v)))
     db.create_function("REGEXP", 2, rx)
     db.execute(f"create table logs ({','.join(map(Q, cols))},_n integer)")
-    val = lambda v: json.dumps(v) if isinstance(v, (list, dict)) else v
-    db.executemany(f"insert into logs values ({','.join('?' * (len(cols) + 1))})", ([val(e.get(c)) for c in cols] + [i] for i, e in enumerate(events)))
+    # one prepared insert for each shape of event, so mostly empty columns cost nothing
+    shapes, known = collections.defaultdict(list), {c.lower(): c for c in cols}
+    for i, e in enumerate(events):
+        keys = tuple(k for k in e if known.get(k.lower()) == k); shapes[keys].append(i)
+    for keys, ids in shapes.items():
+        rows = ([json.dumps(v) if isinstance(v, (list, dict)) else v for v in map(events[i].get, keys)] + [i] for i in ids)
+        db.executemany(f"insert into logs ({','.join(map(Q, keys))},_n) values ({','.join('?' * (len(keys) + 1))})", rows)
     db.execute('create index a on logs("kind")'); 
     if "Channel" in cols: db.execute('create index b on logs("Channel","EventID")')
     db.execute("analyze"); hits, errors = [], collections.Counter()
