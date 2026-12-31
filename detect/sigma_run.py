@@ -1,5 +1,5 @@
 """Run public Sigma rules over events in a small in-memory database. Returns alarms."""
-import collections, glob, json, re, sqlite3, yaml
+import collections, glob, json, pathlib, re, sqlite3, yaml
 from sigma.backends.sqlite import sqliteBackend
 from sigma.collection import SigmaCollection
 from sigma.pipelines.sysmon import sysmon_pipeline
@@ -23,10 +23,10 @@ def load(folders, platform):
     be = sqliteBackend(linux_pipeline() if platform == "linux" else sysmon_pipeline() + windows_logsource_pipeline())
     rules, bad = [], collections.Counter()
     for f in sorted({f for d in folders for f in glob.glob(f"{d}/**/*.yml", recursive=True)}):
-        text = open(f, encoding="utf-8").read(); y = yaml.safe_load(text)
+        text = pathlib.Path(f).read_text(encoding="utf-8"); y = yaml.safe_load(text)
         try: sql = be.convert(SigmaCollection.from_yaml(text))
         except Exception as e: bad[type(e).__name__] += 1; continue
-        rules.append(dict(id=str(y["id"]), title=y["title"], level=y.get("level", "medium"), tags=y.get("tags") or [], sql=[s.replace("<TABLE_NAME>", "logs").replace("SELECT *", "SELECT _n", 1) for s in sql]))
+        rules.append(dict(family="artex" if "/artex/" in f.replace("\\", "/") else "", id=str(y["id"]), title=y["title"], level=y.get("level", "medium"), tags=y.get("tags") or [], sql=[s.replace("<TABLE_NAME>", "logs").replace("SELECT *", "SELECT _n", 1) for s in sql]))
     return rules, bad
 
 

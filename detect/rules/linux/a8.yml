@@ -1,0 +1,18 @@
+title: A scheduled job was added or changed
+id: e78d8e5c-b186-5aaf-8ef0-e0615d88f16a
+status: experimental
+author: attack-lab
+logsource:
+    category: file_event
+    product: linux
+detection:
+    place:
+        TargetFilename|startswith: [/etc/cron, /var/spool/cron/crontabs/]
+    normal:
+        Image|endswith: [/dpkg, /apt, /rpm, /cron]
+    condition: place and not normal
+level: medium
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.003

@@ -1,0 +1,22 @@
+title: 'ARTEX: zz or artx names in a command (Linux)'
+id: 9e9025e6-d121-5d55-a5c4-9aa803fb37ff
+status: experimental
+author: attack-lab, from published reports
+references:
+    - https://www.huntress.com/blog/detecting-artex-intrusions
+    - https://github.com/ThreatDefence/agentic-attack-detections/blob/main/frameworks/artex/README.md
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    zz:
+        CommandLine|re|i: '(^|[\\/\s\"''=])zz\d+[_a-z][a-z0-9_-]*'
+    artx:
+        CommandLine|contains: ['/tmp/artx', '/tmp/zzorig']
+    condition: zz or artx
+falsepositives:
+    - 'A person who names files zz1_test.'
+level: high
+tags:
+    - attack.execution
+    - attack.t1059.004

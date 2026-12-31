@@ -1,0 +1,16 @@
+title: Password hashes read from the shadow file
+id: b38e691d-1b45-50ee-87ae-85d30d42620c
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        Image|endswith: [/cat, /cp, /less, /more, /head, /tail, /grep, /awk, /sed, /tar, /ed, /vi, /vim, /nano, /python3, /dd, /base64]
+        CommandLine|contains: [/etc/shadow, /etc/gshadow]
+    condition: selection
+level: high
+tags:
+    - attack.credential-access
+    - attack.t1003.008

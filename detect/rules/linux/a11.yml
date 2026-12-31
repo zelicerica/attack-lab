@@ -1,0 +1,17 @@
+title: A program was given the owner's powers for everyone (setuid)
+id: 7a5ebc88-ce2f-5523-9176-cc8205144114
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    tool:
+        Image|endswith: [/chmod, /setcap]
+    mode:
+        CommandLine|contains: ['u+s', ' 4755', ' 4777', ' 6755', ' +s ', cap_setuid]
+    condition: tool and mode
+level: medium
+tags:
+    - attack.privilege-escalation
+    - attack.t1548.001

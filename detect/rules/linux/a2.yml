@@ -1,0 +1,17 @@
+title: Private keys searched for or copied
+id: e2ecf150-24c6-5674-b668-e756210d50a1
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    tool:
+        Image|endswith: [/cat, /cp, /find, /grep, /tar, /less, /head, /base64, /rsync]
+    key:
+        CommandLine|contains: [id_rsa, id_ed25519, id_ecdsa, id_dsa, _key.pem, '.ssh/', 'PRIVATE KEY']
+    condition: tool and key
+level: medium
+tags:
+    - attack.credential-access
+    - attack.t1552.004

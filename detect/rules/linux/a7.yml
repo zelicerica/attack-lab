@@ -1,0 +1,17 @@
+title: A file was downloaded to a temporary or hidden place
+id: 30e32dc2-858e-5df9-9a8f-3f7e715f505c
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    tool:
+        Image|endswith: [/curl, /wget]
+    place:
+        CommandLine|contains: [' /tmp/', ' /var/tmp/', ' /dev/shm/', '/.local/', '/.cache/', ' /opt/', '/.config/']
+    condition: tool and place
+level: medium
+tags:
+    - attack.command-and-control
+    - attack.t1105

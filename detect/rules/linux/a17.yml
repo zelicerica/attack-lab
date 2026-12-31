@@ -1,0 +1,15 @@
+title: A program in a temporary or hidden folder opened a connection
+id: 1358afef-d3f3-5479-97f2-f3ce92ef90fb
+status: experimental
+author: attack-lab
+logsource:
+    category: network_connection
+    product: linux
+detection:
+    selection:
+        Image|contains: [/tmp/, /dev/shm/, /.local/, /.cache/, /.config/]
+    condition: selection
+level: high
+tags:
+    - attack.command-and-control
+    - attack.t1071.001

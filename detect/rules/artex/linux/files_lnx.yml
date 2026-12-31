@@ -1,0 +1,20 @@
+title: 'ARTEX: zz or artx files written (Linux)'
+id: ab5b859e-bf81-5666-a8df-eb7ea1ede4cc
+status: experimental
+author: attack-lab, from published reports
+references:
+    - https://www.huntress.com/blog/detecting-artex-intrusions
+    - https://github.com/ThreatDefence/agentic-attack-detections/blob/main/frameworks/artex/README.md
+logsource:
+    category: file_event
+    product: linux
+detection:
+    selection:
+        TargetFilename|re|i: '/(zz\d+[_a-z][^/]*|zzorig\.txt|artx[_a-z0-9][^/]*)$'
+    condition: selection
+falsepositives:
+    - 'A person who names files zz1_test.'
+level: high
+tags:
+    - attack.execution
+    - attack.t1059.004

@@ -1,0 +1,15 @@
+title: The network was scanned
+id: 93b00ae6-7079-56bc-b6e3-0e446362a17b
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        Image|endswith: [/nmap, /masscan, /zmap, /arp-scan, /netdiscover, /hydra, /nikto]
+    condition: selection
+level: medium
+tags:
+    - attack.discovery
+    - attack.t1046

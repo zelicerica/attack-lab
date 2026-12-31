@@ -1,0 +1,17 @@
+title: Saved passwords or tokens searched for
+id: 78779da6-abee-5fc5-a37a-95644d55d404
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    tool:
+        Image|endswith: [/cat, /cp, /find, /grep, /less, /head, /strings]
+    place:
+        CommandLine|contains: [.aws/credentials, .git-credentials, .docker/config.json, .netrc, .pgpass, wp-config.php, config/config.php, .bash_history, .kube/config, 'password', 'passwd=']
+    condition: tool and place
+level: medium
+tags:
+    - attack.credential-access
+    - attack.t1552.001

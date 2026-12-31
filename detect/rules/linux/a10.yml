@@ -1,0 +1,17 @@
+title: A second all-powerful account was made
+id: d032fec1-e91d-56b6-81d4-354769ce04dc
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    tool:
+        Image|endswith: [/useradd, /usermod]
+    zero:
+        CommandLine|contains: [' -u 0', ' --uid 0', ' -o ', ' --non-unique']
+    condition: tool and zero
+level: high
+tags:
+    - attack.persistence
+    - attack.t1136.001

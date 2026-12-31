@@ -1,0 +1,15 @@
+title: A login key was added to an account
+id: 57b19703-3cd0-5128-896d-f7d9428d51dd
+status: experimental
+author: attack-lab
+logsource:
+    category: file_event
+    product: linux
+detection:
+    place:
+        TargetFilename|endswith: /.ssh/authorized_keys
+    condition: place
+level: medium
+tags:
+    - attack.persistence
+    - attack.t1098.004

@@ -1,0 +1,20 @@
+title: Shared files or backups were deleted in bulk
+id: 9eaa07e6-114a-5ca1-b081-b6a45f12190d
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    tool:
+        Image|endswith: /rm
+    deep:
+        CommandLine|contains: [' -rf ', ' -r ', ' -fr ', ' -Rf ']
+    place:
+        CommandLine|contains: [' /media/', ' /srv/', ' /var/backups', ' /mnt/', ' /var/lib/mysql']
+    condition: tool and deep and place
+level: high
+tags:
+    - attack.impact
+    - attack.t1485
+    - attack.t1490

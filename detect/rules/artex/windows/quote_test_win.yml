@@ -1,0 +1,21 @@
+title: 'ARTEX: the agent tests whether its quoting works'
+id: 0b490576-b8e7-5666-b21c-82f8db4dc483
+status: experimental
+author: attack-lab, from published reports
+references:
+    - https://www.huntress.com/blog/detecting-artex-intrusions
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    plain:
+        CommandLine|contains: [OKQUOTED, 'Write-Output OKENC']
+    encoded:
+        CommandLine|contains: [TwBLAEUATgBD, 8ASwBFAE4AQw, PAEsARQBOAEMA]
+    condition: plain or encoded
+falsepositives:
+    - 'None known.'
+level: high
+tags:
+    - attack.execution
+    - attack.t1059.001

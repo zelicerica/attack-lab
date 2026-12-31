@@ -1,0 +1,17 @@
+title: Files were sent out by web upload
+id: 65fb4808-50bf-5f93-9a7d-1b5912994de1
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    tool:
+        Image|endswith: [/curl, /wget]
+    send:
+        CommandLine|contains: [' -F ', ' -T ', ' --upload-file', ' --data-binary @', ' -d @', ' --post-file']
+    condition: tool and send
+level: medium
+tags:
+    - attack.exfiltration
+    - attack.t1048

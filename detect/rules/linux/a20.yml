@@ -1,0 +1,22 @@
+title: Files were locked with a key
+id: 3314c5be-57ac-5d35-9ccd-bc0c4280ff3e
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    openssl:
+        Image|endswith: /openssl
+        CommandLine|contains: [' enc ', ' rsautl ', ' pkeyutl ']
+        CommandLine|contains|all: [' -in ']
+    gpg:
+        Image|endswith: [/gpg, /gpg2]
+        CommandLine|contains: [' -c ', ' --symmetric', ' -c']
+    word:
+        CommandLine|contains: ' encrypt /'
+    condition: openssl or gpg or word
+level: medium
+tags:
+    - attack.impact
+    - attack.t1486

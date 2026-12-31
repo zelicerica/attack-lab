@@ -1,0 +1,17 @@
+title: Files were packed into one archive
+id: aabde485-0d74-5400-bf3e-0b334bc9953c
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    tool:
+        Image|endswith: [/tar, /zip, /7z, /gzip]
+    place:
+        CommandLine|contains: [/home, /srv, /var/www, /media, /etc, /opt, /mnt]
+    condition: tool and place
+level: low
+tags:
+    - attack.collection
+    - attack.t1560.001

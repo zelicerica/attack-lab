@@ -1,0 +1,19 @@
+title: 'ARTEX: the tool names itself to the web server'
+id: efb971e2-6969-51b1-ba92-297adbb673ff
+status: experimental
+author: attack-lab, from published reports
+references:
+    - https://github.com/ThreatDefence/agentic-attack-detections/blob/main/frameworks/artex/README.md
+    - https://github.com/splunk/security_content/pull/4481
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-user-agent|re|i: '^(artex[-_/ ]|artex-(worker|enrich|pentest|readonly|auth)|norma/\d)'
+    condition: selection
+falsepositives:
+    - 'An approved security test.'
+level: high
+tags:
+    - attack.reconnaissance
+    - attack.t1595.002

@@ -1,0 +1,20 @@
+title: 'Section banners printed between commands (Linux)'
+id: 310f6028-cc7d-556a-9ad3-84e831f7819f
+status: experimental
+author: attack-lab, from published reports
+references:
+    - https://www.huntress.com/blog/detecting-artex-intrusions
+    - https://github.com/splunk/security_content/pull/4481
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        CommandLine|re|i: 'echo\s+["'']?(={2,3}|-{3})\s*[a-z0-9 _./-]{2,40}\s*(={2,3}|-{3})'
+    condition: selection
+falsepositives:
+    - 'Common in admin scripts too, so it only counts together with something else.'
+level: low
+tags:
+    - attack.execution
+    - attack.t1059.004

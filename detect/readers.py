@@ -28,6 +28,21 @@ def audit_records(lines, host):
     if group: yield from audit_group(group, host, procs)
 
 
+WRITE_CALLS = {"82", "264", "316", "87", "263", "90", "91", "268", "92", "93", "94", "260", "86", "88", "265", "266", "83", "258", "76", "188", "85"}
+
+
+def writes(call, path):
+    """Did this action change the file, rather than only open it to read?"""
+    if path.get("nametype") in ("CREATE", "DELETE"): return True
+    n = call.get("syscall"); f = int(call.get("a2" if n == "257" else "a1", "0") or "0", 16) if n in ("257", "2") else 0
+    return n in WRITE_CALLS or bool(f & 0x43)
+
+
+def account(q):
+    a = q.get("acct") or q.get("id") or ""
+    return a.strip('"') if a[:1] == '"' else unhex(a) if not a.isdigit() else a
+
+
 def audit_group(group, host, procs):
     recs = []
     for typ, t, body in group:
@@ -37,13 +52,14 @@ def audit_group(group, host, procs):
     base = {}
     for typ, t, d, quoted, body in recs:
         raw = dict(kind="auditd", time=t, Computer=host, type=typ, **{k: (unhex(v) if re.match(r"a\d+$|name|proctitle|cwd|cmd", k) and k not in quoted and typ != "SYSCALL" else v) for k, v in d.items() if k not in ("type", "time", "kind", "Computer")})
-        yield raw
         if typ == "SYSCALL": base = dict(d, time=t)
+        # file rules in Sigma expect only writes to be logged ("-p wa"); some recordings log every read as well
+        if typ != "PATH" or writes(base, raw): yield raw
         if typ in ("USER_LOGIN", "USER_AUTH") and "sshd" in body or typ == "USER_AUTH" and "ssh" in body:
             q = dict(KV.findall(body.split("msg='", 1)[-1].rstrip("'"))); a = (q.get("addr") or "").strip('"')
             if a not in ("", "?"):
-                yield dict(kind="login", time=t, Computer=host, service="sshd", Outcome="success" if typ == "USER_LOGIN" and "res=success" in body else "failure" if "res=failed" in body else "step",
-                           User=(q.get("acct") or q.get("id") or "").strip('"'), SourceIp=a, message=body)
+                yield dict(kind="login", time=t, Computer=host, service="sshd", Outcome="success" if "res=success" in body else "failure",
+                           User=account(q), SourceIp=a, message=body)
     if not base or base.get("success") == "no" and SHELL_CALLS.get(base.get("syscall")) != "connect": return
     call = SHELL_CALLS.get(base.get("syscall")); pid, ppid = base.get("pid"), base.get("ppid"); user = base.get("UID", base.get("uid", ""))
     get = lambda typ: [r[2] for r in recs if r[0] == typ]
@@ -91,7 +107,7 @@ def ait_zip(path):
         for n in z.namelist():
             p = n.split("/"); 
             if n.endswith("attackmate.json"): truth = attackmate_labels(z.read(n).decode())
-            elif n.endswith("facts.json") and len(p) >= 2:
+            elif n.endswith("facts.json") and len(p) >= 2 and p[-2] != "attacker":
                 for ip in facts_ips(z.read(n)): ips[ip] = p[-2]
             elif re.search(r"/audit/audit\.log(\.\d+)?$", n) and "attacker" not in n:
                 # one entry per line; the logs also hold an unusual separator character, so split on line ends only

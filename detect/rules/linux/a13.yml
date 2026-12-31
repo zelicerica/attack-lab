@@ -1,0 +1,20 @@
+title: The login check itself was changed
+id: c7e0ad56-b386-5fa6-a4fc-6da2f0a5ce1a
+status: experimental
+author: attack-lab
+logsource:
+    category: file_event
+    product: linux
+detection:
+    place:
+        TargetFilename|startswith: /etc/pam.d/
+    module:
+        TargetFilename|contains: /security/pam_
+    normal:
+        Image|endswith: [/dpkg, /apt, /pam-auth-update]
+    condition: (place or module) and not normal
+level: high
+tags:
+    - attack.persistence
+    - attack.credential-access
+    - attack.t1556.003

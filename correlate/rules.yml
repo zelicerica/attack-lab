@@ -1,0 +1,41 @@
+# How single alarms are joined into a story. Times are in minutes.
+# strong = an alarm of level medium or higher. Each kind of alarm can stand for one stage only.
+points: {informational: 1, low: 5, medium: 15, high: 40, critical: 60}
+window: 720               # alarms older than this no longer count
+fleet: {computers: 3, share: 0.5, within: 15}      # the same small alarm on this many computers at once = management work
+usual: {learn_hours: 24, seen_hours: 3}           # after a day: alarms seen in 3 different hours are ordinary, brand-new ones count one level higher
+correlations:
+  - id: foothold
+    title: Someone got in and started working
+    scope: computer
+    first: [initial-access]
+    then_any: [execution, persistence, privilege-escalation, credential-access, command-and-control]
+    within: 60
+  - id: takeover
+    title: Someone is taking over a computer
+    scope: computer
+    at_least: 2
+    of: [privilege-escalation, persistence, credential-access, defense-impairment]
+    within: 60
+  - id: spread
+    title: The trouble moved to another computer
+    scope: link           # a login (or a file taken) between two computers, then a strong alarm on the second one
+    from_strong_stages: 2
+    within: 60
+  - id: theft-or-damage
+    title: Data is being taken or broken
+    scope: story
+    last_any: [exfiltration, impact]
+    after_strong_stages: 3
+  - id: kill-chain
+    title: Kill chain
+    scope: story          # all computers joined by "spread", or one computer alone
+    stages: 6
+    strong_stages: 4
+    points: 150
+  - id: artex
+    title: The ARTEX agent may be at work
+    scope: family         # rules in detect/rules/artex, written from published reports
+    family: artex
+    weak_signs: 2
+    within: 60

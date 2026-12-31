@@ -1,0 +1,16 @@
+title: Code was loaded into the heart of the system
+id: 8c5781df-4bf9-5d53-b375-e98176d72a37
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        Image|endswith: [/insmod, /kmod]
+        CommandLine|contains: insmod
+    condition: selection
+level: high
+tags:
+    - attack.persistence
+    - attack.t1547.006

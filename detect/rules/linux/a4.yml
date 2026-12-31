@@ -1,0 +1,15 @@
+title: Network traffic captured
+id: e3732000-8997-5435-a68c-190324a2825c
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        Image|endswith: [/tcpdump, /tshark, /dumpcap, /bettercap, /ettercap]
+    condition: selection
+level: medium
+tags:
+    - attack.credential-access
+    - attack.t1040

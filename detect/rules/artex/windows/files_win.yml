@@ -1,0 +1,20 @@
+title: 'ARTEX: zz or artx files written (Windows)'
+id: 93297caa-fb2d-5768-a249-2d122486de39
+status: experimental
+author: attack-lab, from published reports
+references:
+    - https://www.huntress.com/blog/detecting-artex-intrusions
+    - https://github.com/ThreatDefence/agentic-attack-detections/blob/main/frameworks/artex/README.md
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection:
+        TargetFilename|re|i: '\\(zz\d+[_a-z][^\\]*|artx[_a-z0-9][^\\]*)$'
+    condition: selection
+falsepositives:
+    - 'A person who names files zz1_test.'
+level: high
+tags:
+    - attack.execution
+    - attack.t1059

@@ -1,0 +1,15 @@
+title: A shell kept another account's powers
+id: 12ec0475-6754-544f-b2dc-6b3c999ddd0f
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        CommandLine|re: '^(/usr)?(/bin/)?(ba|da|z|k)?sh -p$'
+    condition: selection
+level: high
+tags:
+    - attack.privilege-escalation
+    - attack.t1548.001

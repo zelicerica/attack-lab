@@ -1,0 +1,15 @@
+title: A shell or script tool opened a connection by itself
+id: 6b8ee289-26c5-558e-8521-ba0301a18c7e
+status: experimental
+author: attack-lab
+logsource:
+    category: network_connection
+    product: linux
+detection:
+    selection:
+        Image|endswith: [/bash, /dash, /sh, /nc, /nc.openbsd, /nc.traditional, /ncat, /socat, /perl]
+    condition: selection
+level: medium
+tags:
+    - attack.command-and-control
+    - attack.t1095

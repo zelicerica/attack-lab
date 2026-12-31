@@ -1,0 +1,17 @@
+title: A way out of a container was tried
+id: a052f169-65b5-5eee-831e-93008bd3d0fa
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    enter:
+        CommandLine|re: '^(/\S+/)?(nsenter|unshare) .*\b(ba|da)?sh( -i)?$'
+    host:
+        CommandLine|contains: ['-v /:/', '--privileged', '--pid=host', release_agent, /proc/1/root]
+    condition: enter or host
+level: high
+tags:
+    - attack.privilege-escalation
+    - attack.t1611

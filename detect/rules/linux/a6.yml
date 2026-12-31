@@ -1,0 +1,15 @@
+title: A program was run from a temporary folder
+id: a2a49efd-750a-5b48-a41d-0ef6d1bed3b6
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        Image|startswith: [/tmp/, /var/tmp/, /dev/shm/]
+    condition: selection
+level: medium
+tags:
+    - attack.execution
+    - attack.t1204.002

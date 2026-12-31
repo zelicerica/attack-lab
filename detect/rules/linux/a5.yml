@@ -1,0 +1,22 @@
+title: A shell was started by a program that serves pages or opens documents
+id: 6a5c2dd2-66a5-54cb-8919-52da77111398
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    parent:
+        ParentImage|endswith: [/apache2, /httpd, /nginx, /php-fpm, /php-fpm8.2, /soffice.bin, /firefox, /firefox-esr, /chrome, /evince, /java, /node, /tomcat]
+    child:
+        Image|endswith: [/sh, /bash, /dash, /zsh, /ksh]
+    normal:
+        CommandLine|contains: [paperconf, /usr/lib/libreoffice, lsb_release]
+    condition: parent and child and not normal
+level: high
+tags:
+    - attack.initial-access
+    - attack.execution
+    - attack.t1190
+    - attack.t1204.002
+    - attack.t1059.004

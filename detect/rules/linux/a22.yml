@@ -1,0 +1,16 @@
+title: A program was started by way of the system loader
+id: f1c70182-5806-5c9e-b004-bfc8491f169a
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        CommandLine|contains: [/ld-linux-x86-64.so.2 /, /ld-linux.so.2 /]
+    condition: selection
+level: high
+tags:
+    - attack.execution
+    - attack.stealth
+    - attack.t1574

@@ -1,0 +1,16 @@
+title: The firewall was changed
+id: e4f5aa38-646c-5f6c-8278-e8eb16655717
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection:
+        Image|endswith: [/iptables, /xtables-nft-multi, /nft, /ufw, /shorewall]
+        CommandLine|contains: [' -F', ' -P INPUT ACCEPT', ' -A ', ' -I ', ' -D ', ' stop', ' disable', ' allow', ' flush']
+    condition: selection
+level: medium
+tags:
+    - attack.defense-impairment
+    - attack.t1686

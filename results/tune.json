@@ -1,0 +1,975 @@
+[
+ {
+  "name": "lab-run-a",
+  "group": "tune",
+  "platform": "linux",
+  "events": 4089,
+  "computers": 3,
+  "alarms": 943,
+  "levels": {
+   "informational": 476,
+   "low": 342,
+   "medium": 103,
+   "high": 22
+  },
+  "steps": 21,
+  "attack_seconds": 241,
+  "fired": [
+   {
+    "at": 109,
+    "id": "takeover",
+    "hosts": [
+     "web01"
+    ],
+    "points": 127,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "collection",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 114,
+    "id": "foothold",
+    "hosts": [
+     "web01"
+    ],
+    "points": 147,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "collection",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "defense-impairment",
+     "credential-access"
+    ],
+    "why": "A login worked after many wrong passwords -> A scheduled job was added or changed"
+   },
+   {
+    "at": 122,
+    "id": "kill-chain",
+    "hosts": [
+     "web01"
+    ],
+    "points": 162,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "collection",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "defense-impairment",
+     "credential-access"
+    ],
+    "why": "Reconnaissance > Initial Access > Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Credential Access > Discovery > Collection > Command and Control"
+   },
+   {
+    "at": 222,
+    "id": "spread",
+    "hosts": [
+     "files01",
+     "web01"
+    ],
+    "points": 252,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "collection",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "web01 -> files01 (port 22), then \"Suspicious Curl File Upload - Linux\""
+   },
+   {
+    "at": 222,
+    "id": "theft-or-damage",
+    "hosts": [
+     "files01",
+     "web01"
+    ],
+    "points": 252,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "collection",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "Suspicious Curl File Upload - Linux"
+   },
+   {
+    "at": 222,
+    "id": "kill-chain",
+    "hosts": [
+     "files01",
+     "web01"
+    ],
+    "points": 252,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "collection",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Initial Access > Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Credential Access > Discovery > Collection > Command and Control > Exfiltration"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Credential-Access",
+   "Execution",
+   "Discovery",
+   "Privilege-Escalation",
+   "Persistence",
+   "Defense-Impairment",
+   "Lateral-Movement",
+   "Collection",
+   "Exfiltration",
+   "Impact"
+  ],
+  "stages_found": [
+   "Collection",
+   "Credential-Access",
+   "Defense-Impairment",
+   "Discovery",
+   "Execution",
+   "Exfiltration",
+   "Impact",
+   "Persistence",
+   "Privilege-Escalation"
+  ],
+  "story_hosts": [
+   "files01",
+   "web01"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "collection",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 104,
+   "initial-access": 77,
+   "execution": 22,
+   "persistence": 114,
+   "privilege-escalation": 114,
+   "stealth": 22,
+   "defense-impairment": 109,
+   "credential-access": 137,
+   "discovery": 98,
+   "collection": 22,
+   "command-and-control": 5,
+   "exfiltration": 227,
+   "impact": 242
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-6-macro-binary",
+  "group": "tune",
+  "platform": "linux",
+  "events": 75354,
+  "computers": 4,
+  "alarms": 1552,
+  "levels": {
+   "informational": 600,
+   "low": 856,
+   "medium": 93,
+   "high": 3
+  },
+  "steps": 23,
+  "attack_seconds": 468,
+  "fired": [
+   {
+    "at": 44,
+    "id": "foothold",
+    "hosts": [
+     "client"
+    ],
+    "points": 141,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "A shell was started by a program that serves pages or opens documents -> A file was downloaded to a temporary or hidden place"
+   },
+   {
+    "at": 124,
+    "id": "kill-chain",
+    "hosts": [
+     "client"
+    ],
+    "points": 156,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Persistence",
+   "Defense Evasion",
+   "Collection"
+  ],
+  "stages_found": [
+   "Collection",
+   "Command and Control",
+   "Defense Evasion",
+   "Discovery",
+   "Execution"
+  ],
+  "story_hosts": [
+   "client"
+  ],
+  "final_stages": [
+   "initial-access",
+   "execution",
+   "stealth",
+   "defense-impairment",
+   "discovery",
+   "collection",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "initial-access": 44,
+   "execution": -1634,
+   "stealth": 521,
+   "defense-impairment": -1404,
+   "discovery": -557,
+   "collection": 271,
+   "command-and-control": 521,
+   "impact": -1634
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-3-ssh-apt",
+  "group": "tune",
+  "platform": "linux",
+  "events": 138521,
+  "computers": 4,
+  "alarms": 1293,
+  "levels": {
+   "informational": 551,
+   "low": 664,
+   "medium": 70,
+   "high": 8
+  },
+  "steps": 32,
+  "attack_seconds": 1251,
+  "fired": [
+   {
+    "at": 3,
+    "id": "takeover",
+    "hosts": [
+     "reposerver"
+    ],
+    "points": 90,
+    "stages": [
+     "initial-access",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "defense-impairment",
+     "credential-access",
+     "impact"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 132,
+    "id": "foothold",
+    "hosts": [
+     "reposerver"
+    ],
+    "points": 135,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "defense-impairment",
+     "credential-access",
+     "impact"
+    ],
+    "why": "A login worked after many wrong passwords -> Password hashes read from the shadow file"
+   },
+   {
+    "at": 147,
+    "id": "kill-chain",
+    "hosts": [
+     "reposerver"
+    ],
+    "points": 150,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "defense-impairment",
+     "credential-access",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Impact"
+   },
+   {
+    "at": 999,
+    "id": "spread",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 265,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "reposerver -> linuxshare (port 21), then \"Potentially Suspicious Malware Callback Communication - Linux\""
+   },
+   {
+    "at": 999,
+    "id": "kill-chain",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 265,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Credential Access > Command and Control > Impact"
+   },
+   {
+    "at": 1152,
+    "id": "theft-or-damage",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 302,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Files were locked with a key"
+   },
+   {
+    "at": 1249,
+    "id": "takeover",
+    "hosts": [
+     "linuxshare"
+    ],
+    "points": 242,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "defense-impairment, persistence"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Initial Access",
+   "Credential Access",
+   "Privilege Escalation",
+   "Collection",
+   "Discovery",
+   "Execution",
+   "Defense Evasion",
+   "Persistence",
+   "Command and Control",
+   "Lateral Movement",
+   "Impact"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Impact",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation"
+  ],
+  "story_hosts": [
+   "linuxshare",
+   "reposerver"
+  ],
+  "final_stages": [
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "initial-access": 3,
+   "execution": 760,
+   "persistence": 760,
+   "privilege-escalation": 760,
+   "stealth": 999,
+   "defense-impairment": -468,
+   "credential-access": 132,
+   "discovery": 1039,
+   "command-and-control": 999,
+   "impact": 1152
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-cron-sshkey",
+  "missing": true
+ },
+ {
+  "name": "apt29-day1",
+  "group": "tune",
+  "platform": "windows",
+  "events": 196081,
+  "computers": 4,
+  "alarms": 2724,
+  "levels": {
+   "informational": 883,
+   "low": 63,
+   "high": 71,
+   "medium": 1707
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 302,
+    "id": "takeover",
+    "hosts": [
+     "SCRANTON"
+    ],
+    "points": 167,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth"
+    ],
+    "why": "persistence, privilege-escalation"
+   },
+   {
+    "at": 341,
+    "id": "kill-chain",
+    "hosts": [
+     "SCRANTON"
+    ],
+    "points": 213,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access"
+    ],
+    "why": "Execution > Persistence > Privilege Escalation > Stealth > Credential Access > Discovery"
+   },
+   {
+    "at": 401,
+    "id": "theft-or-damage",
+    "hosts": [
+     "SCRANTON"
+    ],
+    "points": 260,
+    "stages": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "impact"
+    ],
+    "why": "Potential File Overwrite Via Sysinternals SDelete"
+   },
+   {
+    "at": 474,
+    "id": "spread",
+    "hosts": [
+     "NEWYORK",
+     "SCRANTON"
+    ],
+    "points": 412,
+    "stages": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "impact"
+    ],
+    "why": "SCRANTON -> NEWYORK (port 135), then \"Password Policy Enumerated\""
+   },
+   {
+    "at": 474,
+    "id": "kill-chain",
+    "hosts": [
+     "NEWYORK",
+     "SCRANTON"
+    ],
+    "points": 412,
+    "stages": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "impact"
+    ],
+    "why": "Resource Development > Execution > Persistence > Privilege Escalation > Stealth > Credential Access > Discovery > Lateral Movement > Impact"
+   },
+   {
+    "at": 807,
+    "id": "theft-or-damage",
+    "hosts": [
+     "NEWYORK",
+     "SCRANTON"
+    ],
+    "points": 752,
+    "stages": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "exfiltration",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "exfiltration",
+     "impact"
+    ],
+    "why": "WebDav Client Execution Via Rundll32.EXE"
+   },
+   {
+    "at": 840,
+    "id": "spread",
+    "hosts": [
+     "NASHUA",
+     "NEWYORK",
+     "SCRANTON"
+    ],
+    "points": 782,
+    "stages": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "exfiltration",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "exfiltration",
+     "impact"
+    ],
+    "why": "SCRANTON -> NASHUA (port 5985), then \"Remote PowerShell Session Host Process (WinRM)\""
+   },
+   {
+    "at": 840,
+    "id": "kill-chain",
+    "hosts": [
+     "NASHUA",
+     "NEWYORK",
+     "SCRANTON"
+    ],
+    "points": 782,
+    "stages": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "exfiltration",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "exfiltration",
+     "impact"
+    ],
+    "why": "Resource Development > Execution > Persistence > Privilege Escalation > Stealth > Credential Access > Discovery > Lateral Movement > Collection > Exfiltration > Impact"
+   },
+   {
+    "at": 1289,
+    "id": "theft-or-damage",
+    "hosts": [
+     "NASHUA",
+     "NEWYORK",
+     "SCRANTON"
+    ],
+    "points": 1068,
+    "stages": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "exfiltration",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "exfiltration",
+     "impact"
+    ],
+    "why": "Potential File Overwrite Via Sysinternals SDelete"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "NASHUA",
+   "NEWYORK",
+   "SCRANTON"
+  ],
+  "final_stages": [
+   "resource-development",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "lateral-movement",
+   "collection",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "resource-development": 401,
+   "execution": 366,
+   "persistence": 302,
+   "privilege-escalation": 199,
+   "stealth": 366,
+   "defense-impairment": 1434,
+   "credential-access": 593,
+   "discovery": 474,
+   "lateral-movement": 760,
+   "collection": 680,
+   "command-and-control": 1568,
+   "exfiltration": 807,
+   "impact": 401
+  },
+  "rule_errors": {}
+ }
+]

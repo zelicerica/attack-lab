@@ -1,0 +1,16 @@
+title: A library was set to load into every program
+id: ea45027e-3d61-5871-803a-25764bbf4678
+status: experimental
+author: attack-lab
+logsource:
+    category: file_event
+    product: linux
+detection:
+    selection:
+        TargetFilename: /etc/ld.so.preload
+    condition: selection
+level: high
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1574.006

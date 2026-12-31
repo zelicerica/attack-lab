@@ -1,0 +1,205 @@
+[
+ {
+  "name": "shaw",
+  "days": 5.98,
+  "computers": 11,
+  "alarms": 68539,
+  "alarms_in_attack": 6012,
+  "levels": {
+   "informational": 45972,
+   "low": 21733,
+   "medium": 834
+  },
+  "steps": [
+   [
+    "service_stop",
+    93.03,
+    93.03
+   ],
+   [
+    "dnsteal",
+    93.03,
+    94.03
+   ],
+   [
+    "network_scans",
+    110.51,
+    110.54
+   ],
+   [
+    "service_scans",
+    110.54,
+    110.54
+   ],
+   [
+    "wpscan",
+    110.54,
+    110.55
+   ],
+   [
+    "dirb",
+    110.55,
+    110.56
+   ],
+   [
+    "webshell",
+    110.56,
+    110.56
+   ],
+   [
+    "cracking",
+    110.56,
+    111.23
+   ],
+   [
+    "reverse_shell",
+    111.23,
+    111.24
+   ],
+   [
+    "privilege_escalation",
+    111.24,
+    111.25
+   ]
+  ],
+  "fired": [
+   {
+    "hour": 110.54,
+    "id": "foothold",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "network_scans",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "privilege-escalation"
+    ],
+    "points": 100,
+    "why": "Apache: Attempt to access forbidden directory index. -> Suspicious URL access."
+   },
+   {
+    "hour": 111.25,
+    "id": "kill-chain",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "cracking",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "discovery"
+    ],
+    "points": 150,
+    "why": "Reconnaissance > Initial Access > Persistence > Privilege Escalation > Stealth > Discovery"
+   }
+  ],
+  "real": 2,
+  "false": 0,
+  "kill_chain": "cracking"
+ },
+ {
+  "name": "santos",
+  "days": 3.94,
+  "computers": 10,
+  "alarms": 126513,
+  "alarms_in_attack": 9806,
+  "levels": {
+   "low": 75259,
+   "medium": 2672,
+   "informational": 48582
+  },
+  "steps": [
+   [
+    "service_stop",
+    55.27,
+    55.27
+   ],
+   [
+    "dnsteal",
+    55.27,
+    56.27
+   ],
+   [
+    "network_scans",
+    83.25,
+    83.36
+   ],
+   [
+    "service_scans",
+    83.36,
+    83.36
+   ],
+   [
+    "dirb",
+    83.36,
+    83.37
+   ],
+   [
+    "wpscan",
+    83.37,
+    83.38
+   ],
+   [
+    "webshell",
+    83.38,
+    83.4
+   ],
+   [
+    "cracking",
+    83.4,
+    83.96
+   ],
+   [
+    "reverse_shell",
+    83.96,
+    83.97
+   ],
+   [
+    "privilege_escalation",
+    83.97,
+    83.98
+   ]
+  ],
+  "fired": [
+   {
+    "hour": 83.36,
+    "id": "foothold",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "network_scans",
+    "stages": [
+     "initial-access",
+     "discovery"
+    ],
+    "points": 85,
+    "why": "ET SCAN Possible Nmap User-Agent Observed -> Common web attack."
+   },
+   {
+    "hour": 83.97,
+    "id": "kill-chain",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "cracking",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "persistence",
+     "privilege-escalation",
+     "credential-access",
+     "discovery"
+    ],
+    "points": 228,
+    "why": "Reconnaissance > Initial Access > Persistence > Privilege Escalation > Credential Access > Discovery"
+   }
+  ],
+  "real": 2,
+  "false": 0,
+  "kill_chain": "cracking"
+ }
+]

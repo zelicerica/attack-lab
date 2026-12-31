@@ -1,0 +1,22 @@
+title: 'ARTEX: zz or artx names in a command (Windows)'
+id: fff458de-8e3a-5f7c-bc11-cdceb986e4cb
+status: experimental
+author: attack-lab, from published reports
+references:
+    - https://www.huntress.com/blog/detecting-artex-intrusions
+    - https://github.com/ThreatDefence/agentic-attack-detections/blob/main/frameworks/artex/README.md
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    zz:
+        CommandLine|re|i: '(^|[\\/\s\"''=])zz\d+[_a-z][a-z0-9_-]*'
+    artx:
+        CommandLine|contains: ['\Temp\artx', '\Public\artx', '/tmp/artx']
+    condition: zz or artx
+falsepositives:
+    - 'A person who names files zz1_test.'
+level: high
+tags:
+    - attack.execution
+    - attack.t1059
