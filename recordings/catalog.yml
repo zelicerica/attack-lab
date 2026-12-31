@@ -1,0 +1,51 @@
+# Public attack recordings used here. Fixed on 30 December 2026, before any correlation rule was written.
+# group: tune     = used to write and adjust the correlation rules
+#        sibling  = another version of an attack that was used for tuning (an easier test)
+#        unseen   = never looked at until the rules were frozen (the real test)
+sources:
+  cam-lds:    {by: "AIT Austrian Institute of Technology", url: "https://zenodo.org/records/18861762", license: CC-BY-4.0, platform: linux, reader: ait_zip}
+  attackmate: {by: "AIT Austrian Institute of Technology", url: "https://zenodo.org/records/19810174", license: CC-BY-4.0, platform: linux, reader: ait_zip}
+  mordor:     {by: "Open Threat Research (Roberto and Jose Rodriguez)", url: "https://github.com/OTRF/Security-Datasets", license: MIT, platform: windows, reader: windows_json}
+  splunk:     {by: "Splunk Threat Research Team", url: "https://github.com/splunk/attack_data", license: Apache-2.0, platform: windows, reader: splunk_xml}
+  lab:        {by: "this repository, with Atomic Red Team tests", platform: linux, reader: lab_run}
+multi_stage:
+  - {name: lab-run-a,             source: lab, group: tune, file: "logs/run-a"}
+  - {name: cam-6-macro-binary,    source: cam-lds, group: tune, file: scenario_6_macro_binary.zip}
+  - {name: cam-3-ssh-apt,         source: cam-lds, group: tune, file: scenario_3_ssh_apt.zip}
+  - {name: cam-1-cron-sshkey,     source: cam-lds, group: tune, file: scenario_1_cron_sshkey.zip}
+  - {name: apt29-day1,            source: mordor, group: tune, file: apt29/day1/apt29_evals_day1_manual.zip}
+  - {name: cam-6-macro-cron,      source: cam-lds, group: sibling, file: scenario_6_macro_cron.zip}
+  - {name: cam-6-plugin,          source: cam-lds, group: sibling, file: scenario_6_plugin.zip}
+  - {name: cam-6-screensharing-binary, source: cam-lds, group: sibling, file: scenario_6_screensharing_binary.zip}
+  - {name: cam-6-screensharing-cron,   source: cam-lds, group: sibling, file: scenario_6_screensharing_cron.zip}
+  - {name: cam-3-ssh-healthcheck, source: cam-lds, group: sibling, file: scenario_3_ssh_healthcheck.zip}
+  - {name: cam-3-ssh-puppet,      source: cam-lds, group: sibling, file: scenario_3_ssh_puppet.zip}
+  - {name: cam-3-vnc-apt,         source: cam-lds, group: sibling, file: scenario_3_vnc_apt.zip}
+  - {name: cam-3-vnc-healthcheck, source: cam-lds, group: sibling, file: scenario_3_vnc_healthcheck.zip}
+  - {name: cam-3-vnc-puppet,      source: cam-lds, group: sibling, file: scenario_3_vnc_puppet.zip}
+  # the other 17 versions of scenario 1 are added by the runner, as siblings
+  - {name: cam-2-cron,            source: cam-lds, group: unseen, file: scenario_2_cron.zip}
+  - {name: cam-2-rootkit,         source: cam-lds, group: unseen, file: scenario_2_rootkit.zip}
+  - {name: cam-4,                 source: cam-lds, group: unseen, file: scenario_4.zip}
+  - {name: cam-5,                 source: cam-lds, group: unseen, file: scenario_5.zip}
+  - {name: cam-7,                 source: cam-lds, group: unseen, file: scenario_7.zip}
+  - {name: attackmate-lateral,    source: attackmate, group: unseen, file: lateral_movement_attackmate.zip}
+  - {name: caldera-lateral-scp,   source: attackmate, group: unseen, file: lateral_movement_caldera_scp.zip}
+  - {name: caldera-lateral-ssh,   source: attackmate, group: unseen, file: lateral_movement_caldera_ssh.zip}
+  - {name: atomic-lateral,        source: attackmate, group: unseen, file: lateral_movement_atomic.zip}
+  - {name: attackmate-privesc,    source: attackmate, group: unseen, file: privilege_escalation_attackmate.zip}
+  - {name: caldera-privesc,       source: attackmate, group: unseen, file: privilege_escalation_caldera_www_data.zip}
+  - {name: apt29-day2,            source: mordor, group: unseen, file: apt29/day2/apt29_evals_day2_manual.zip}
+  - {name: apt3-empire,           source: mordor, group: unseen, file: windows/apt3/empire_apt3.tar.gz}
+  - {name: apt3-caldera,          source: mordor, group: unseen, file: windows/apt3/caldera_attack_evals_round1_day1_2019-10-20201108.tar.gz}
+  - {name: lsass-campaign-1,      source: mordor, group: unseen, file: LSASS_campaign_01/metasploit_logonpasswords_lsass_memory_dump.zip}
+  - {name: lsass-campaign-2,      source: mordor, group: unseen, file: LSASS_campaign_02/metasploit_procdump_lsass_memory_dump.zip}
+  - {name: lsass-campaign-3,      source: mordor, group: unseen, file: LSASS_campaign_03/metasploit_comsvcs_lsass_memory_dump.zip}
+  - {name: lsass-campaign-4,      source: mordor, group: unseen, file: LSASS_campaign_04/metasploit_out-minidump_lsass_memory_dump.zip}
+  - {name: lsass-campaign-5,      source: mordor, group: unseen, file: LSASS_campaign_05/metasploit_sharpdump_lsass_memory_dump.zip}
+  - {name: lsass-campaign-6,      source: mordor, group: unseen, file: LSASS_campaign_06/metasploit_outflank-dumpert_lsass_memory_dump.zip}
+  - {name: lsass-campaign-7,      source: mordor, group: unseen, file: LSASS_campaign_07/metasploit_nanodump_lsass_memory_dump.zip}
+  - {name: activemq-lockbit,      source: splunk, group: unseen, file: datasets/apt_simulations/ActiveMQ_exploit_Lockbit_Ransomware}
+normal_work:
+  # Days of ordinary office work on eight small company networks, with one short attack in each. Alarms are Wazuh's own.
+  - {name: ait-ads, by: "AIT Austrian Institute of Technology", url: "https://zenodo.org/records/8263181", license: CC-BY-4.0, tune: [santos, shaw], unseen: [fox, harrison, russellmitchell, wardbeck, wheeler, wilson]}

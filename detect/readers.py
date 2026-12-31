@@ -1,0 +1,149 @@
+"""Read many kinds of attack recordings into one simple list of events.
+
+Every event has: kind (process, network, file, login, auditd, windows), time (seconds, UTC), Computer, and the
+field names Sigma rules use (Image, CommandLine, ParentImage, User, TargetFilename, DestinationIp ...).
+A recording is only ever read as data. Nothing in it is run.
+"""
+import datetime as dt, io, json, re, tarfile, zipfile, collections
+
+KV = re.compile(r'([\w-]+)=("(?:[^"]*)"|\'(?:[^\']*)\'|\{[^}]*\}|\S*)')
+HEX = re.compile(r"^(?:[0-9A-F]{2})+$")
+SHELL_CALLS = {"59": "execve", "322": "execveat", "42": "connect", "257": "openat", "2": "open", "85": "creat"}
+
+
+def unhex(s):
+    s = s.strip('"')
+    return bytes.fromhex(s).replace(b"\0", b" ").decode("utf-8", "replace") if HEX.match(s) and len(s) > 1 else s
+
+
+def audit_records(lines, host):
+    """auditd log -> events. Several log lines share one number and describe one action, so they are joined first."""
+    procs, group, last = {}, [], None
+    for line in lines:
+        m = re.match(r"(?:node=\S+ )?type=(\S+) msg=audit\((\d+\.\d+):(\d+)\):\s?(.*)$", line, re.S)
+        if not m: continue
+        if m[3] != last and group:
+            yield from audit_group(group, host, procs); group = []
+        last = m[3]; group.append((m[1], float(m[2]), m[4]))
+    if group: yield from audit_group(group, host, procs)
+
+
+def audit_group(group, host, procs):
+    recs = []
+    for typ, t, body in group:
+        d = {k: v if v[:1] in "{'" else v.strip('"') for k, v in KV.findall(body.replace("\x1d", " "))}
+        quoted = {k for k, v in KV.findall(body) if v[:1] == '"'}
+        recs.append((typ, t, d, quoted, body))
+    base = {}
+    for typ, t, d, quoted, body in recs:
+        raw = dict(kind="auditd", time=t, Computer=host, type=typ, **{k: (unhex(v) if re.match(r"a\d+$|name|proctitle|cwd|cmd", k) and k not in quoted and typ != "SYSCALL" else v) for k, v in d.items() if k not in ("type", "time", "kind", "Computer")})
+        yield raw
+        if typ == "SYSCALL": base = dict(d, time=t)
+        if typ in ("USER_LOGIN", "USER_AUTH") and "sshd" in body or typ == "USER_AUTH" and "ssh" in body:
+            q = dict(KV.findall(body.split("msg='", 1)[-1].rstrip("'"))); a = (q.get("addr") or "").strip('"')
+            if a not in ("", "?"):
+                yield dict(kind="login", time=t, Computer=host, service="sshd", Outcome="success" if typ == "USER_LOGIN" and "res=success" in body else "failure" if "res=failed" in body else "step",
+                           User=(q.get("acct") or q.get("id") or "").strip('"'), SourceIp=a, message=body)
+    if not base or base.get("success") == "no" and SHELL_CALLS.get(base.get("syscall")) != "connect": return
+    call = SHELL_CALLS.get(base.get("syscall")); pid, ppid = base.get("pid"), base.get("ppid"); user = base.get("UID", base.get("uid", ""))
+    get = lambda typ: [r[2] for r in recs if r[0] == typ]
+    if call in ("execve", "execveat"):
+        x = get("EXECVE"); q = [r[3] for r in recs if r[0] == "EXECVE"]
+        args = [unhex(v) if k not in q[0] else v for k, v in sorted(((k, v) for k, v in x[0].items() if re.match(r"a\d+$", k)), key=lambda kv: int(kv[0][1:]))] if x else []
+        cwd = next((unhex(d.get("cwd", "")) for d in get("CWD")), ""); cmd = " ".join(args); par = procs.get(ppid, ("", ""))
+        ev = dict(kind="process", time=base["time"], Computer=host, Image=base.get("exe", ""), CommandLine=cmd, ParentImage=par[0], ParentCommandLine=par[1], User=user,
+                  AuditUser=base.get("AUID", base.get("auid", "")), CurrentDirectory=cwd, ProcessId=pid, ParentProcessId=ppid, args=args)
+        # the program file itself (a script's own path is the first file named in the call)
+        procs[pid] = (ev["Image"], cmd); yield ev
+    elif call == "connect" and base.get("success") == "yes" or call == "connect" and base.get("exit") == "-115":
+        m = re.search(r"saddr_fam=inet6? laddr=(\S+) lport=(\d+)", " ".join(r[4] for r in recs))
+        if m and m[2] != "0": yield dict(kind="network", time=base["time"], Computer=host, Image=base.get("exe", ""), User=user, DestinationIp=m[1].replace("::ffff:", ""), DestinationPort=int(m[2]), Initiated="true", ProcessId=pid)
+    elif call in ("openat", "open", "creat"):
+        flags = int(base.get("a2" if call == "openat" else "a1", "0"), 16)
+        if call == "creat" or flags & 0x43:
+            cwd = next((unhex(d.get("cwd", "")) for d in get("CWD")), "")
+            for r in recs:
+                if r[0] == "PATH" and r[2].get("nametype") in ("CREATE", "NORMAL"):
+                    n = r[2].get("name", ""); n = n if "name" in r[3] else unhex(n)
+                    if n.startswith("/dev/") or n.startswith("/proc/"): continue
+                    yield dict(kind="file", time=base["time"], Computer=host, Image=base.get("exe", ""), User=user, TargetFilename=n if n.startswith("/") else f"{cwd.rstrip('/')}/{n}", ProcessId=pid)
+
+
+def attackmate_labels(text):
+    """The attacker's own diary: what was done, when, and which ATT&CK technique it was."""
+    out = []
+    for l in text.splitlines():
+        d = json.loads(l); m = (d.get("parameters") or {}).get("metadata") or {}
+        t = dt.datetime.fromisoformat(d["start-datetime"]).replace(tzinfo=dt.timezone.utc).timestamp()
+        out.append(dict(time=t, cmd=d.get("cmd", ""), techniques=[x.strip() for x in (m.get("techniques") or "").split(",") if x.strip()], tactics=[x.strip() for x in (m.get("tactics") or "").split(",") if x.strip()]))
+    return sorted(out, key=lambda d: d["time"])
+
+
+def facts_ips(text):
+    d = json.loads(text); d = d.get("ansible_facts", d)
+    return d.get("all_ipv4_addresses") or d.get("ansible_all_ipv4_addresses") or []
+
+
+def ait_zip(path):
+    """CAM-LDS and AttackMate evaluation archives (Austrian Institute of Technology): one folder per computer."""
+    ev, truth, ips = [], [], {}
+    with zipfile.ZipFile(path) as z:
+        for n in z.namelist():
+            p = n.split("/"); 
+            if n.endswith("attackmate.json"): truth = attackmate_labels(z.read(n).decode())
+            elif n.endswith("facts.json") and len(p) >= 2:
+                for ip in facts_ips(z.read(n)): ips[ip] = p[-2]
+            elif re.search(r"/audit/audit\.log(\.\d+)?$", n) and "attacker" not in n:
+                # one entry per line; the logs also hold an unusual separator character, so split on line ends only
+                ev += audit_records(z.read(n).decode("utf-8", "replace").split("\n"), n.split("/logs/")[0].split("/")[-1])
+    ev.sort(key=lambda e: e["time"])
+    return ev, truth, ips
+
+
+SKIP_WIN = {"Message", "tags", "@version", "host", "port"}
+FIX = {"security": "Security", "system": "System", "application": "Application"}
+
+
+def wtime(d):
+    s = d.get("UtcTime") or d.get("@timestamp") or d.get("EventTime") or d.get("TimeCreated")
+    s = str(s).replace("Z", "").replace("T", " ")[:26].rstrip(".")
+    for f in ("%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d %H:%M:%S"):
+        try: return dt.datetime.strptime(s, f).replace(tzinfo=dt.timezone.utc).timestamp()
+        except ValueError: pass
+    return None
+
+
+def windows_json(path):
+    """Security-Datasets (Open Threat Research): Windows events, one JSON object per line, inside a zip or tar."""
+    def files():
+        if path.endswith(".zip"):
+            with zipfile.ZipFile(path) as z:
+                for n in z.namelist():
+                    if n.endswith(".json"):
+                        with z.open(n) as f: yield io.TextIOWrapper(f, "utf-8", "replace")
+        else:
+            with tarfile.open(path) as t:
+                for m in t:
+                    if m.isfile() and m.name.endswith(".json") and "/._" not in m.name and not m.name.startswith("._"): yield io.TextIOWrapper(t.extractfile(m), "utf-8", "replace")
+    ev, ips = [], collections.defaultdict(collections.Counter)
+    for f in files():
+        for l in f:
+            try: d = json.loads(l)
+            except ValueError: continue
+            if "EventID" not in d and isinstance(d.get("event_data"), dict): d = dict(d["event_data"], EventID=d.get("event_id"), Channel=d.get("log_name"), Hostname=d.get("computer_name"), **{"@timestamp": d.get("@timestamp")})
+            t = wtime(d); h = str(d.get("Hostname") or d.get("Computer") or d.get("host") or "").split(".")[0].upper()
+            if t is None or not h: continue
+            e = {k: v for k, v in d.items() if k not in SKIP_WIN and v not in (None, "", "-")}
+            try: e["EventID"] = int(e.get("EventID"))
+            except (TypeError, ValueError): continue
+            e.update(kind="windows", time=t, Computer=h, Channel=FIX.get(e.get("Channel"), e.get("Channel"))); ev.append(e)
+            if e["EventID"] == 3 and str(e.get("Initiated")).lower() == "true" and ":" not in str(e.get("SourceIp", ":")) and not str(e.get("SourceIp")).startswith("127."): ips[e["SourceIp"]][h] += 1
+    ev.sort(key=lambda e: e["time"])
+    return ev, [], {ip: c.most_common(1)[0][0] for ip, c in ips.items()}
+
+
+def lab_run(folder):
+    """A run of this repository's own sealed lab."""
+    ev = [json.loads(l) for l in open(f"{folder}/events.jsonl")]
+    truth = [dict(time=d["start"], cmd=d["name"], techniques=[d["technique"]], tactics=[]) for d in map(json.loads, open(f"{folder}/steps.jsonl")) if d["kind"] == "attack"]
+    return ev, truth, {"10.77.0.10": "web01", "10.77.0.20": "files01", "10.77.0.30": "build01"}
