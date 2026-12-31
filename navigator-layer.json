@@ -1,0 +1,412 @@
+{
+ "name": "ATT&CK 20.2: network-devices",
+ "versions": {
+  "attack": "20",
+  "navigator": "5.1.0",
+  "layer": "4.5"
+ },
+ "domain": "enterprise-attack",
+ "description": "Routers, switches and firewalls",
+ "techniques": [
+  {
+   "techniqueID": "T1005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1016",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1018",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1020",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1020.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1027",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1027.008",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1033",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1037",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1037.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1040",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1046",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1048",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1048.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1049",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1053",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1056",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1056.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1057",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059.008",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059.011",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070.010",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1071",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1071.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1071.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1071.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1071.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1071.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1072",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1082",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1083",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1090",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1090.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1090.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1090.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1095",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1105",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1124",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1136",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1136.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1190",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1201",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1205",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1205.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1490",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1495",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1505",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1505.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1529",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1542",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1542.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1542.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1542.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1547",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1552",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1552.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1556",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1556.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1557",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1557.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1561",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1561.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1561.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1573",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1573.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1573.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1599",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1599.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1600",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1600.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1600.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1601",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1601.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1601.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1602",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1602.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1602.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1653",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1665",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1669",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1685",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1686",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1686.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1690",
+   "score": 1
+  }
+ ]
+}

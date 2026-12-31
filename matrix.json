@@ -1,0 +1,246 @@
+{
+ "meta": {
+  "name": "network-devices",
+  "description": "Routers, switches and firewalls",
+  "source": "MITRE ATT&CK",
+  "version": "20.2",
+  "source_commit": "1a83e72713353005cd271abcf6a7ff18dae2e80f",
+  "source_file": "enterprise-attack/enterprise-attack-20.2.json",
+  "source_sha256": "3c1241303e9bac247574e1754c37cb0c21358b322fa95e6475c454c279b0a577",
+  "platforms": [
+   "Network Devices"
+  ],
+  "counts": {
+   "tactics": 13,
+   "techniques": 53,
+   "sub_techniques": 47
+  }
+ },
+ "tactics": [
+  {
+   "id": "TA0001",
+   "name": "Initial Access",
+   "short": "initial-access",
+   "techniques": [
+    "T1078",
+    "T1078.001",
+    "T1078.003",
+    "T1190",
+    "T1669"
+   ]
+  },
+  {
+   "id": "TA0002",
+   "name": "Execution",
+   "short": "execution",
+   "techniques": [
+    "T1053",
+    "T1059",
+    "T1059.004",
+    "T1059.008",
+    "T1059.011",
+    "T1072"
+   ]
+  },
+  {
+   "id": "TA0003",
+   "name": "Persistence",
+   "short": "persistence",
+   "techniques": [
+    "T1037",
+    "T1037.004",
+    "T1053",
+    "T1078",
+    "T1078.001",
+    "T1078.003",
+    "T1098",
+    "T1098.004",
+    "T1136",
+    "T1136.001",
+    "T1205",
+    "T1205.001",
+    "T1505",
+    "T1505.003",
+    "T1542",
+    "T1542.001",
+    "T1542.004",
+    "T1542.005",
+    "T1547",
+    "T1556",
+    "T1556.004",
+    "T1653"
+   ]
+  },
+  {
+   "id": "TA0004",
+   "name": "Privilege Escalation",
+   "short": "privilege-escalation",
+   "techniques": [
+    "T1037",
+    "T1037.004",
+    "T1053",
+    "T1078",
+    "T1078.001",
+    "T1078.003",
+    "T1098",
+    "T1098.004",
+    "T1547"
+   ]
+  },
+  {
+   "id": "TA0005",
+   "name": "Stealth",
+   "short": "stealth",
+   "techniques": [
+    "T1006",
+    "T1027",
+    "T1027.008",
+    "T1070",
+    "T1070.003",
+    "T1070.007",
+    "T1070.010",
+    "T1078",
+    "T1078.001",
+    "T1078.003",
+    "T1205",
+    "T1205.001",
+    "T1542",
+    "T1542.001",
+    "T1542.004",
+    "T1542.005"
+   ]
+  },
+  {
+   "id": "TA0112",
+   "name": "Defense Impairment",
+   "short": "defense-impairment",
+   "techniques": [
+    "T1556",
+    "T1556.004",
+    "T1599",
+    "T1599.001",
+    "T1600",
+    "T1600.001",
+    "T1600.002",
+    "T1601",
+    "T1601.001",
+    "T1601.002",
+    "T1685",
+    "T1686",
+    "T1686.002",
+    "T1690"
+   ]
+  },
+  {
+   "id": "TA0006",
+   "name": "Credential Access",
+   "short": "credential-access",
+   "techniques": [
+    "T1040",
+    "T1056",
+    "T1056.001",
+    "T1110",
+    "T1110.001",
+    "T1110.002",
+    "T1110.003",
+    "T1110.004",
+    "T1552",
+    "T1552.004",
+    "T1556",
+    "T1556.004",
+    "T1557",
+    "T1557.004"
+   ]
+  },
+  {
+   "id": "TA0007",
+   "name": "Discovery",
+   "short": "discovery",
+   "techniques": [
+    "T1016",
+    "T1018",
+    "T1033",
+    "T1040",
+    "T1046",
+    "T1049",
+    "T1057",
+    "T1082",
+    "T1083",
+    "T1124",
+    "T1201"
+   ]
+  },
+  {
+   "id": "TA0008",
+   "name": "Lateral Movement",
+   "short": "lateral-movement",
+   "techniques": [
+    "T1072"
+   ]
+  },
+  {
+   "id": "TA0009",
+   "name": "Collection",
+   "short": "collection",
+   "techniques": [
+    "T1005",
+    "T1056",
+    "T1056.001",
+    "T1557",
+    "T1557.004",
+    "T1602",
+    "T1602.001",
+    "T1602.002"
+   ]
+  },
+  {
+   "id": "TA0011",
+   "name": "Command and Control",
+   "short": "command-and-control",
+   "techniques": [
+    "T1071",
+    "T1071.001",
+    "T1071.002",
+    "T1071.003",
+    "T1071.004",
+    "T1071.005",
+    "T1090",
+    "T1090.001",
+    "T1090.002",
+    "T1090.003",
+    "T1095",
+    "T1105",
+    "T1205",
+    "T1205.001",
+    "T1573",
+    "T1573.001",
+    "T1573.002",
+    "T1665"
+   ]
+  },
+  {
+   "id": "TA0010",
+   "name": "Exfiltration",
+   "short": "exfiltration",
+   "techniques": [
+    "T1020",
+    "T1020.001",
+    "T1048",
+    "T1048.003"
+   ]
+  },
+  {
+   "id": "TA0040",
+   "name": "Impact",
+   "short": "impact",
+   "techniques": [
+    "T1490",
+    "T1495",
+    "T1529",
+    "T1561",
+    "T1561.001",
+    "T1561.002"
+   ]
+  }
+ ]
+}
