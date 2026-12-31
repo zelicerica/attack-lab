@@ -630,7 +630,140 @@
  },
  {
   "name": "cam-1-cron-sshkey",
-  "missing": true
+  "group": "tune",
+  "platform": "linux",
+  "events": 83601,
+  "computers": 3,
+  "alarms": 1677,
+  "levels": {
+   "informational": 636,
+   "low": 691,
+   "medium": 257,
+   "high": 93
+  },
+  "steps": 30,
+  "attack_seconds": 1989,
+  "fired": [
+   {
+    "at": 333,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 389,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 171,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "defense-impairment, persistence"
+   },
+   {
+    "at": 389,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 171,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Persistence",
+   "Privilege Escalation",
+   "Defense Evasion",
+   "Credential Access"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 449,
+   "initial-access": 333,
+   "execution": -837,
+   "privilege-escalation": 456,
+   "stealth": 389,
+   "defense-impairment": 389,
+   "credential-access": 432,
+   "discovery": 446,
+   "command-and-control": -833,
+   "impact": -840
+  },
+  "rule_errors": {}
  },
  {
   "name": "apt29-day1",

@@ -1,0 +1,21 @@
+title: A server program's own account typed like a person
+id: a74cd907-b281-524c-92fa-e7e01babccc3
+status: experimental
+author: attack-lab
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    who:
+        User: [www-data, apache, nginx, http, tomcat, postgres, mysql, redis]
+    typed:
+        Image|endswith: [/whoami, /id, /stty, /sudo, /su, /w, /last, /passwd]
+    commands:
+        CommandLine|contains: [pty.spawn, cat /etc/passwd, 'bash -i', 'sudo -l', 'uname -a', /dev/tcp/]
+    condition: who and (typed or commands)
+level: high
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.persistence
+    - attack.t1505.003
