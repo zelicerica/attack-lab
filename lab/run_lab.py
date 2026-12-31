@@ -102,11 +102,16 @@ class Lab:
             time.sleep(st.get("wait", 1) * scale); s.run(who, st)
         [t.join() for t in th]
 
+    @staticmethod
+    def login_log(h):
+        """The login log, with the part that "rotate the logs" has renamed. We once forgot that part, and lost every login on the file server."""
+        return sh("docker", "exec", f"lab-{h}", "bash", "-c", "cat /var/log/auth.log.1 /var/log/auth.log 2>/dev/null; true", check=False).stdout
+
     def down(s):
         for h, c in s.cfg["hosts"].items():
             if c.get("watched", True):
                 open(f"{s.out}/{h}.passwd", "w").write(sh("docker", "exec", f"lab-{h}", "cat", "/etc/passwd", check=False).stdout)
-                open(f"{s.out}/{h}.auth.log", "w").write(sh("docker", "exec", f"lab-{h}", "cat", "/var/log/auth.log", check=False).stdout)
+                open(f"{s.out}/{h}.auth.log", "w").write(s.login_log(h))
         open(f"{s.out}/received.log", "w").write(sh("docker", "exec", "lab-outside", "cat", "/srv/received.log", check=False).stdout)
         for h in s.cfg["hosts"]:
             sh("docker", "rm", "-f", f"lab-{h}", check=False)

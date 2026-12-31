@@ -20,10 +20,14 @@ The steps have the same numbers as in the video.
 ```bash
 git clone https://github.com/zelicerica/attack-lab && cd attack-lab
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-tools/fetch_rules.sh ../rules
 ```
 
-The last line downloads the public rules straight from the people who made them. The list of where to look comes from [Michael Haag's setup guide](https://github.com/MHaggis/Security-Detections-MCP#getting-detection-content).
+**Now the rules. Why do you need them, if Michael's tool exists?** His tool arrives empty, like a librarian without books. You bring the rules, and it helps you search them. It also doesn't read logs, so step 3 needs the rule files as well. (His [hosted version](https://detect.michaelhaag.org) has the rules loaded already. It needs an account, and your questions leave your computer.)
+
+There are two ways to get them. Both download the same collections, straight from the people who made them:
+
+- **Michael's way, as in the video:** the block of commands under [Getting Detection Content](https://github.com/MHaggis/Security-Detections-MCP#getting-detection-content) in his guide. You get today's rules in a folder called `detections`. Run it next to `attack-lab`, and write `../detections` where this page says `../rules`.
+- **Our script:** `tools/fetch_rules.sh ../rules`. It follows his list, but takes the exact versions from the video, so your numbers match ours.
 
 The rules are plain text files. Have a look at the one from the video:
 

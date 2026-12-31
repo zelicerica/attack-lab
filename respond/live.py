@@ -35,7 +35,7 @@ class Responder(threading.Thread):
             if h not in s.names:
                 s.names[h] = {int(l.split(":")[2]): l.split(":")[0] for l in s.sh("docker", "exec", f"lab-{h}", "cat", "/etc/passwd").splitlines() if l.count(":") > 3}
             out += parse_logs.host_events(f"{s.lab.out}/{h}.strace", h, s.names[h])
-            p = f"{s.lab.out}/{h}.auth.live"; open(p, "w").write(s.sh("docker", "exec", f"lab-{h}", "cat", "/var/log/auth.log")); out += parse_logs.logins(p, h)
+            p = f"{s.lab.out}/{h}.auth.live"; open(p, "w").write(s.lab.login_log(h)); out += parse_logs.logins(p, h)
         return sorted((e for e in out if e["time"] >= s.lab.t0 - 1), key=lambda e: e["time"])
 
     @staticmethod

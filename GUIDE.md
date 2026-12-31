@@ -212,7 +212,7 @@ It runs for about six minutes and prints each step as it finishes:
 
 `exit 2` isn't a mistake in the lab. Some attack steps fail, as they do in real life, and a good detector should notice the try.
 
-**How the recording works.** From *outside* the containers, a tool called `strace` writes down every program that starts, every connection that opens and every file that is written. The attacker can't see it or switch it off. In a real company, a Linux audit log or an EDR agent does this job.
+**How the recording works.** From *outside* the containers, a tool called `strace` writes down every program that starts, every connection that opens and every file that is written. It runs on the computer that hosts the containers. They share its kernel, so their programs are visible from there, and each computer gets its own file. The attacker can't see it or switch it off. The login logs are different: they're written inside each computer and copied out at the end, so somebody inside could change them. In a real company, a Linux audit log or an EDR agent does this job.
 
 Everything lands in `logs/run-a/`:
 
@@ -335,6 +335,8 @@ python3 correlate/tell.py --run logs/run-a --rules ../rules
 
 Alarms per computer: build01 626, web01 255, files01 62
 ```
+
+*This is our first run. Yours will differ a little. When we ran the same attack again, the kill chain rang 24 seconds later, because one small clue showed up on three computers at once and stopped counting. And since a fix on 31 December 2026, the "moved" line says `(login)` instead of `(port 22)`.*
 
 **943 alarms, and the busiest computer is innocent.** `build01` raised 626 of them just by doing its job. If you sort by "most alarms", you start in the wrong place. That's why single alarms aren't enough.
 
@@ -670,6 +672,7 @@ These all happened to us.
 5. **We left out innocent causes** in our own rules.
 6. **A rule matched the lab owner's own test**, not the attacker. Always read what your rule really caught, line by line.
 7. **We checked too few normal days.** Nearly all public recordings show attacks. Ordinary days are the harder and more useful test.
+8. **We lost a whole login log, and didn't notice.** One of the honest jobs in the lab is "rotate the logs". It renames `auth.log` to `auth.log.1` and starts a new, empty one. Our script only collected the new one, so the file server's logins were missing. Erica asked how the recording works, and that's how we found it. `strace`, watching from outside, still had the connection. Fixed on 31 December 2026. The alarms stayed the same, 943, but they might not next time. **Don't trust just one log.**
 
 ---
 
