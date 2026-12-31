@@ -10,7 +10,7 @@ echo 'MaxStartups 200' >> /etc/ssh/sshd_config
 sed -i 's/pam_unix.so nullok/pam_unix.so nullok nodelay/' /etc/pam.d/common-auth   # wrong passwords answer at once, so runs are short
 printf 'StrictHostKeyChecking no\nUserKnownHostsFile /dev/null\nLogLevel ERROR\n' >> /etc/ssh/ssh_config
 printf '10.77.0.66 outside updates.example.test file.io\n10.77.0.50 desk01\n10.77.0.10 web01\n10.77.0.20 files01\n10.77.0.30 build01\n' >> /etc/hosts
-cp /keys/site.crt /usr/local/share/ca-certificates/lab-site.crt && update-ca-certificates >/dev/null 2>&1   # the stand-in for file.io
+mkdir -p /etc/ssl/certs; cp /keys/site.crt /etc/ssl/certs/ca-certificates.crt   # trust the lab stand-in for file.io
 mk() { useradd -m -s /bin/bash "$1"; echo "$1:$2" | chpasswd; }
 mk maya "$(openssl rand -hex 12)"; echo 'maya ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/maya
 mkdir -p /home/maya/.ssh; cp /keys/maya.pub /home/maya/.ssh/authorized_keys
