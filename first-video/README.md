@@ -2,16 +2,18 @@
 
 2,725 alarms in 33 minutes, on four computers. The loudest computer was innocent. This page repeats everything in the video, on an ordinary laptop, in about 20 minutes. **Nothing is attacked:** you read a recording that somebody else made and shared.
 
-You need: Python 3.10 or newer, Node.js 20 or newer, git, about 4 GB of free memory and 600 MB of disk space. Linux, macOS, or Windows with WSL.
+You need: Python 3.11 or newer, Node.js 20 or newer, git, about 4 GB of free memory and 600 MB of disk space. Linux, macOS, or Windows with WSL.
 
 | Step | What you do | Script |
 |---|---|---|
 | [1](#step-1-get-the-code-and-the-rules) | Get the code and the public rules | `tools/fetch_rules.sh` |
 | [2](#step-2-get-the-recording) | Get the recorded attack | |
-| [3](#step-3-count-the-alarms) | Run 2,414 rules, count the alarms, give them points | `first-video/points.py` |
-| [4](#step-4-ask-michaels-server) | Ask Michael Haag's server what an alarm means | `first-video/questions.py` |
-| [5](#step-5-give-the-server-to-your-ai-agent-safely) | Give the server to your AI agent, safely | `first-video/settings.example.json` |
-| [6](#step-6-move-the-line-yourself) | Move the line and see what breaks | `points.py --line` |
+| [3](#step-3-run-the-rules) | Hold 196,081 log lines against 2,414 rules | `first-video/points.py` |
+| [4](#step-4-ask-michaels-server) | Ask Michael Haag's server what an alarm means, then check your own log | `first-video/questions.py` |
+| [5](#step-5-points-and-a-line) | Give each kind of alarm points, and draw a line | `points.py --clues --line` |
+| [6](#step-6-give-the-server-to-your-own-ai-safely) | Give the server to your AI agent, safely | `first-video/settings.example.json` |
+
+The steps have the same numbers as in the video.
 
 ## Step 1: get the code and the rules
 
@@ -47,13 +49,31 @@ It should be 14 MB, and the long number should start with `98a073140860` (on a M
 | `NEWYORK` | computer 3, the loudest | Innocent. |
 | `UTICA` | computer 4 | Innocent. |
 
-## Step 3: count the alarms
+## Step 3: run the rules
 
 ```bash
 python3 first-video/points.py --recording ../recordings/apt29_evals_day1_manual.zip --sigma ../rules/sigma
 ```
 
-After about half a minute you should see this:
+A **log line** says what happened: which computer, which program, and what it did. A **rule** says what to look for. This is the log line behind the first serious alarm, and the part of the rule that matches it:
+
+| In the log | |
+|---|---|
+| Computer | `SCRANTON` |
+| Time | `02:58:30.649`, which is 3 minutes and 7 seconds into the recording |
+| Program (`Image`) | `C:\windows\System32\WindowsPowerShell\v1.0\powershell.exe` |
+| Setting (`TargetObject`) | `HKU\...\Folder\shell\open\command\DelegateExecute` |
+| New value (`Details`) | `(Empty)` |
+
+```yaml
+detection:
+    selection:
+        TargetObject|endswith: '\open\command\DelegateExecute'
+        Details: '(Empty)'
+    condition: selection
+```
+
+The script asks every rule the same question about every line. After about half a minute you should see this:
 
 ```
 196,081 log lines, 33 minutes, 2,414 rules
@@ -71,16 +91,7 @@ The noisiest alarms:
     348  NASHUA     Python Initiated Connection (medium)
 ```
 
-How to read it:
-
-- **alarms** is the loud way to count. By that number, `NEWYORK` is the worst computer.
-- **kinds** counts each rule once for each computer. 954 copies of one alarm are still one clue.
-- **points** adds up the kinds: 1 point for "informational", 5 for "low", 15 for "medium", 40 for "high". These four numbers are our choice, at the top of the script. Change them.
-- **crosses** is the minute in the recording when the points reach the line. A line at 100 rings for three computers, and one of them is innocent. A line at 200 rings for the two that were really broken into, but later.
-
-Add `--clues` to print every clue with its time and its points. This is the list a responder would want to see.
-
-**How the script works, in five lines:** it reads each log line, translates each Sigma rule into a database question ([pySigma](https://github.com/SigmaHQ/pySigma) does that), asks all 2,414 questions, keeps the first time each rule rang on each computer, and adds up the points in order of time. The part that counts is 12 lines long: `first-video/points.py`, from `first = {}` down.
+**alarms** is the loud way to count. By that number, `NEWYORK` is the worst computer. The other columns are step 5.
 
 ## Step 4: ask Michael's server
 
@@ -102,7 +113,51 @@ The first start takes up to half a minute, because the server downloads and then
 
 The last answer is the clue to the innocent computer. All 954 alarms on `NEWYORK` came from `wmiprvse.exe`, running as SYSTEM: Windows checking its own settings.
 
-## Step 5: give the server to your AI agent, safely
+**Then check your own log.** A rule can only say "this looks like a trick". Whether it is one, you see in what happened next on the same computer:
+
+| Time | Program | What the log says |
+|---|---|---|
+| 3:07 | `powershell.exe` | Changes the setting (Sysmon event 13) |
+| 3:18 | `sdclt.exe` | Windows' own backup tool starts (event 1) |
+| 3:19 | `consent.exe` | The program that asks "do you want to allow this?" starts (event 1) and ends (event 5) after 0.115 seconds. No person clicks that fast. |
+| 3:20 | `powershell.exe` | A hidden window, now with full rights (event 1, `IntegrityLevel: High`) |
+
+So this alarm is real. Fifteen seconds of log settled it.
+
+## Step 5: points and a line
+
+It's the same script. Now ask it to show its work:
+
+```bash
+python3 first-video/points.py --recording ../recordings/apt29_evals_day1_manual.zip --sigma ../rules/sigma --clues --line 100 200
+```
+
+- **kinds** counts each rule once for each computer. 954 copies of one alarm are still one clue.
+- **points** adds up the kinds: 1 point for "informational", 5 for "low", 15 for "medium", 40 for "high". These four numbers are our choice, at the top of the script. Change them.
+- **crosses** is the minute in the recording when the points reach the line. A line at 100 rings for three computers, and one of them is innocent. A line at 200 rings for the two that were really broken into, but later: by 1 minute 45 seconds, and by 5 minutes 37 seconds.
+- `--clues` prints every clue with its time and its points. This is the list a responder would want to see. On `SCRANTON` it starts like this:
+
+```
+      0:51  +5   Non Interactive PowerShell Process Spawned
+      0:51  +1   New PowerShell Instance Created
+      3:07  +40  Bypass UAC Using DelegateExecute
+      3:19  +15  Potential UAC Bypass Via Sdclt.EXE
+      3:19  +15  Sdclt Child Processes
+      3:20  +15  Change PowerShell Policies to an Insecure Level
+      3:20  +40  Suspicious PowerShell Parameter Substring        <- past 100
+```
+
+**How the script works, in five lines:** it reads each log line, translates each Sigma rule into a database question ([pySigma](https://github.com/SigmaHQ/pySigma) does that), asks all 2,414 questions, keeps the first time each rule rang on each computer, and adds up the points in order of time. The part that counts is 12 lines long: `first-video/points.py`, from `first = {}` down.
+
+**Now the fair test.** We chose 200 after we had seen the answer for day 1. So try day 2 of the same recording: replace every `day1` with `day2` in the download command of step 2, and use the new file. On day 2, three computers are attacked: `UTICA`, `NEWYORK` and, near the end, `SCRANTON`.
+
+- How many of the three does a line at 200 catch? And a line at 100?
+- Try `--line 50 100 150 200 400` on both days. Is there a number that is right for both?
+- Change `"medium": 15` to `5` in the script. Who is first now?
+
+**What this does not prove.** Four computers, one lab, two days. A real network is busier. The [main guide](../GUIDE.md) tests the idea on 21 recordings that it had never seen, and on eight networks with ordinary office work.
+
+## Step 6: give the server to your own AI, safely
 
 1. **Your own machine, one exact version.** Copy `.mcp.json.example` to `.mcp.json` and replace `/FULL/PATH`. It asks for `security-detections-mcp@3.3.4`, not "the newest". Any app that speaks MCP can use the same block.
 2. **Only rules from people you trust.** The words in a rule go straight to your AI. A bad rule could hide instructions there.
@@ -132,17 +187,5 @@ Now ask your agent, in your own words. These work well:
 **Want to prove that it doesn't phone home?** On Linux, run it once so that it's downloaded, then start it with no network at all: `unshare -rn npx --offline security-detections-mcp@3.3.4`. It still reads its rules and answers.
 
 **A bug we found in 3.3.4:** `log_decision` saves your note, but `get_relevant_decisions` can't find it again (`no such table: kg_decisions_fts`). Until that's fixed, keep your notes in a file of your own.
-
-## Step 6: move the line yourself
-
-```bash
-python3 first-video/points.py --recording ../recordings/apt29_evals_day1_manual.zip --sigma ../rules/sigma --line 50 100 150 200 400
-```
-
-- At which line does the innocent computer stop ringing? How much later do the real ones ring?
-- Change `"medium": 15` to `5` in the script. Who is first now?
-- Try day 2 of the same attack: replace every `day1` with `day2` in the download command, and use the new file. We chose the line at 200 after we had seen the answer for day 1, so this is the fair test. On day 2, three computers are attacked: `UTICA`, `NEWYORK` and, near the end, `SCRANTON`. How many does a line at 200 catch? And a line at 100?
-
-**What this does not prove.** Four computers, one lab, one recording. A real network is busier. The [main guide](../GUIDE.md) tests the idea on 21 recordings that it had never seen, and on eight networks with ordinary office work.
 
 Next: [the big guide](../GUIDE.md), where you build your own sealed lab, and points turn into whole stories.
