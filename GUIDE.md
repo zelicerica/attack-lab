@@ -336,7 +336,7 @@ python3 correlate/tell.py --run logs/run-a --rules ../rules
 Alarms per computer: build01 626, web01 255, files01 62
 ```
 
-*This is our first run. Yours will differ a little. When we ran the same attack again, the kill chain rang 24 seconds later, because one small clue showed up on three computers at once and stopped counting. And since a fix on 31 December 2026, the "moved" line says `(login)` instead of `(port 22)`.*
+*This is our first run. Yours will differ a little. When we ran the same attack again, the kill chain rang 24 seconds later: guessing the password took longer, and one small clue showed up on three computers at once and stopped counting. And since a fix on 31 December 2026, the "moved" line says `(login)` instead of `(port 22)`.*
 
 **943 alarms, and the busiest computer is innocent.** `build01` raised 626 of them just by doing its job. If you sort by "most alarms", you start in the wrong place. That's why single alarms aren't enough.
 
