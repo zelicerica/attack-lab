@@ -43,6 +43,10 @@ def account(q):
     return a.strip('"') if a[:1] == '"' else unhex(a) if not a.isdigit() else a
 
 
+def line(procs, pid):
+    w = procs.get(pid, ("", "", ())); return " <- ".join(((w[0] + " " + w[1])[:200],) + tuple(reversed(w[2])))
+
+
 def audit_group(group, host, procs):
     recs = []
     for typ, t, body in group:
@@ -51,7 +55,9 @@ def audit_group(group, host, procs):
         recs.append((typ, t, d, quoted, body))
     base = {}
     for typ, t, d, quoted, body in recs:
-        raw = dict(kind="auditd", time=t, Computer=host, type=typ, **{k: (unhex(v) if re.match(r"a\d+$|name|proctitle|cwd|cmd", k) and k not in quoted and typ != "SYSCALL" else v) for k, v in d.items() if k not in ("type", "time", "kind", "Computer")})
+        if typ == "SYSTEM_BOOT": yield dict(kind="boot", time=t, Computer=host)
+        who = procs.get(base.get("pid"), ("", "", ())) if base else ("", "", ())
+        raw = dict(kind="auditd", time=t, Computer=host, type=typ, **(dict(Session=base.get("ses"), AuditUser=base.get("AUID", base.get("auid", "")), Ancestry=" <- ".join(((who[0] + " " + who[1])[:200],) + tuple(reversed(who[2])))) if base else {}), **{k: (unhex(v) if re.match(r"a\d+$|name|proctitle|cwd|cmd", k) and k not in quoted and typ != "SYSCALL" else v) for k, v in d.items() if k not in ("type", "time", "kind", "Computer", "Session", "AuditUser", "Ancestry")})
         if typ == "SYSCALL": base = dict(d, time=t)
         # file rules in Sigma expect only writes to be logged ("-p wa"); some recordings log every read as well
         if typ != "PATH" or writes(base, raw): yield raw
@@ -66,14 +72,16 @@ def audit_group(group, host, procs):
     if call in ("execve", "execveat"):
         x = get("EXECVE"); q = [r[3] for r in recs if r[0] == "EXECVE"]
         args = [unhex(v) if k not in q[0] else v for k, v in sorted(((k, v) for k, v in x[0].items() if re.match(r"a\d+$", k)), key=lambda kv: int(kv[0][1:]))] if x else []
-        cwd = next((unhex(d.get("cwd", "")) for d in get("CWD")), ""); cmd = " ".join(args); par = procs.get(ppid, ("", ""))
+        cwd = next((unhex(d.get("cwd", "")) for d in get("CWD")), ""); cmd = " ".join(args); par = procs.get(ppid, ("", "", ()))
         ev = dict(kind="process", time=base["time"], Computer=host, Image=base.get("exe", ""), CommandLine=cmd, ParentImage=par[0], ParentCommandLine=par[1], User=user,
-                  AuditUser=base.get("AUID", base.get("auid", "")), CurrentDirectory=cwd, ProcessId=pid, ParentProcessId=ppid, args=args)
+                  AuditUser=base.get("AUID", base.get("auid", "")), Session=base.get("ses"), CurrentDirectory=cwd, ProcessId=pid, ParentProcessId=ppid, args=args)
         # the program file itself (a script's own path is the first file named in the call)
-        procs[pid] = (ev["Image"], cmd); yield ev
+        old = procs.get(pid)                       # the same process can start a second program in its place
+        chain = (par[2] + ((par[0] + " " + par[1])[:200],) if par[0] else old[2] + ((old[0] + " " + old[1])[:200],) if old else ())[-8:]
+        procs[pid] = (ev["Image"], cmd, chain); ev["Ancestry"] = " <- ".join(reversed(chain)); yield ev
     elif call == "connect" and base.get("success") == "yes" or call == "connect" and base.get("exit") == "-115":
         m = re.search(r"saddr_fam=inet6? laddr=(\S+) lport=(\d+)", " ".join(r[4] for r in recs))
-        if m and m[2] != "0": yield dict(kind="network", time=base["time"], Computer=host, Image=base.get("exe", ""), User=user, DestinationIp=m[1].replace("::ffff:", ""), DestinationPort=int(m[2]), Initiated="true", ProcessId=pid)
+        if m and m[2] != "0": yield dict(kind="network", time=base["time"], Session=base.get("ses"), AuditUser=base.get("AUID", base.get("auid", "")), Ancestry=line(procs, pid), Computer=host, Image=base.get("exe", ""), User=user, DestinationIp=m[1].replace("::ffff:", ""), DestinationPort=int(m[2]), Initiated="true", ProcessId=pid)
     elif call in ("openat", "open", "creat"):
         flags = int(base.get("a2" if call == "openat" else "a1", "0"), 16)
         if call == "creat" or flags & 0x43:
@@ -82,7 +90,53 @@ def audit_group(group, host, procs):
                 if r[0] == "PATH" and r[2].get("nametype") in ("CREATE", "NORMAL"):
                     n = r[2].get("name", ""); n = n if "name" in r[3] else unhex(n)
                     if n.startswith("/dev/") or n.startswith("/proc/"): continue
-                    yield dict(kind="file", time=base["time"], Computer=host, Image=base.get("exe", ""), User=user, TargetFilename=n if n.startswith("/") else f"{cwd.rstrip('/')}/{n}", ProcessId=pid)
+                    yield dict(kind="file", time=base["time"], Session=base.get("ses"), AuditUser=base.get("AUID", base.get("auid", "")), Ancestry=line(procs, pid), Computer=host, Image=base.get("exe", ""), User=user, TargetFilename=n if n.startswith("/") else f"{cwd.rstrip('/')}/{n}", ProcessId=pid)
+
+
+SERIAL = re.compile(r"type=(\S+) msg=audit\((\d+\.\d+):(\d+)\)")
+KEEP_CALLS = WRITE_CALLS | {"59", "322", "42"}
+
+
+def thin(lines):
+    """Very large audit logs: drop the entries about files that were only opened to be read."""
+    skip = None
+    for l in lines:
+        m = SERIAL.search(l, 0, 90)
+        if not m or m[1] == "PROCTITLE" or m[3] == skip: continue
+        if m[1] == "SYSCALL":
+            c = re.search(r" syscall=(\d+) ", l); c = c[1] if c else ""
+            if c not in KEEP_CALLS:
+                f = re.search(r" a2=([0-9a-f]+)" if c == "257" else r" a1=([0-9a-f]+)", l) if c in ("257", "2") else None
+                if not f or not int(f[1][-8:], 16) & 0x43: skip = m[3]; continue
+        yield l
+
+
+def casino(path, labels, name):
+    """CasinoLimit (Inria): one team's try at a hacking contest. Returns events, true steps (time and technique) and addresses."""
+    ev, truth, ips, when = [], [], {}, {}
+    with zipfile.ZipFile(labels) as z:
+        n = f"system_labels/{name}.json"; lab = json.loads(z.read(n)) if n in z.namelist() else {}
+    need = collections.defaultdict(set); [need[h.split(".")[0].rsplit("-", 1)[0]].update(ids) for v in lab.values() for h, ids in v["auditd_events"].items()]
+    with zipfile.ZipFile(path) as z:
+        for n in z.namelist():
+            p = n.split("/")
+            if len(p) < 4 or p[1] != name: continue
+            h = p[2].split(".")[0].rsplit("-", 1)[0]
+            if p[3] == "cloud-init-output.log":
+                for ip in re.findall(r"\|\s+\w+\s+\|\s+True\s+\|\s+(\d+\.\d+\.\d+\.\d+)", z.read(n).decode("utf-8", "replace")):
+                    if not ip.startswith("127."): ips[ip] = h
+            elif p[3] == "audit.log":
+                def lines():
+                    with z.open(n) as f:
+                        for b in f:
+                            l = b.decode("utf-8", "replace").rstrip("\n"); m = SERIAL.search(l, 0, 90)
+                            if m and m[3] in need[h]: when[(h, m[3])] = float(m[2])
+                            yield l
+                ev += audit_records(thin(lines()), h)
+    for v in lab.values():
+        t = [when[(h.split(".")[0].rsplit("-", 1)[0], i)] for h, ids in v["auditd_events"].items() for i in ids if (h.split(".")[0].rsplit("-", 1)[0], i) in when]
+        if t: truth.append(dict(time=min(t), cmd=v["technique"], techniques=[v["technique"].split(":")[0]], tactics=[]))
+    ev.sort(key=lambda e: e["time"]); return ev, sorted(truth, key=lambda x: x["time"]), ips
 
 
 def attackmate_labels(text):

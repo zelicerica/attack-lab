@@ -4,6 +4,10 @@ points: {informational: 1, low: 5, medium: 15, high: 40, critical: 60}
 window: 720               # alarms older than this no longer count
 fleet: {computers: 3, share: 0.5, within: 15}      # the same small alarm on this many computers at once = management work
 usual: {learn_hours: 24, seen_hours: 3}           # after a day: alarms seen in 3 different hours are ordinary, brand-new ones count one level higher
+setup:                    # work by these tools counts less. Put your own management tools here; an attacker could hide behind them, so it is never ignored
+  tools: ["cloud-init", "/dpkg( |$)", "/var/lib/dpkg/info/", "/apt(-get)?( |$)", "unattended-upgrade", "/snapd( |$)", "/snap( |$)", "/augenrules"]
+  remote_tools: ["BECOME-SUCCESS", "\\.ansible/tmp"]     # tools that log in and work; add Puppet, Chef or your own
+  after_start: 5          # minutes after a computer starts in which its own services (nobody logged in) count less
 correlations:
   - id: foothold
     title: Someone got in and started working

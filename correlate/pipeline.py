@@ -1,5 +1,5 @@
 """Recording -> events -> alarms -> correlations."""
-import collections, os, sys
+import collections, os, re, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from detect import readers, sigma_run
 from correlate.engine import Engine, Stages
@@ -42,18 +42,39 @@ def net_links(events, ips, every=60):
             if b and kind and b != e["Computer"] and e["time"] - last.get(k, -1e18) > every: last[k] = e["time"]; yield e["time"], e["Computer"], b, f"port {port}", kind
 
 
+def setup_work(events, cfg):
+    """Mark what installers and management tools do, and what a computer does by itself just after it starts.
+    Building a new server looks a lot like breaking into one."""
+    tools = re.compile("|".join(cfg["tools"])); remote = re.compile("|".join(cfg["remote_tools"])); boots, managed = collections.defaultdict(list), set(); out = {}
+    for i, e in enumerate(events):
+        h = e["Computer"]
+        if e["kind"] == "boot": boots[h].append(e["time"]); continue
+        if e["kind"] in ("windows", "login"): continue
+        ses = e.get("Session"); logged_in = ses not in (None, "", "4294967295", "unset")
+        text = (e.get("Ancestry") or "") + " | " + (e.get("CommandLine") or "" if e["kind"] == "process" else "")
+        if remote.search(text):                       # a management tool logged in: its whole session is management work
+            out[i] = "installer"
+            if logged_in: managed.add((h, ses))
+        elif tools.search(text): out[i] = "installer"  # an installer: only what the installer itself starts
+        elif logged_in and (h, ses) in managed: out[i] = "installer"
+        elif not logged_in and any(0 <= e["time"] - b <= cfg["after_start"] * 60 for b in boots[h][-1:]): out[i] = "start-up"
+    return out
+
+
 class Pipeline:
     def __init__(s, sigma, stages=None):
         """sigma: folder of the public Sigma repository."""
-        s.stages = stages or Stages(); own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "detect", "rules")
+        s.cfg = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rules.yml"))); s.stages = stages or Stages(); own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "detect", "rules")
         s.sets = {"linux": sigma_run.load([f"{sigma}/rules/linux", f"{own}/linux", f"{own}/artex/linux"], "linux"), "windows": sigma_run.load([f"{sigma}/rules/windows", f"{own}/artex/windows"], "windows")}
         s.tags = {p: [s.stages.for_tags(r["tags"]) for r in rs] for p, (rs, _) in s.sets.items()}
 
     def alarms(s, events, platform, ips):
         rules = s.sets[platform][0]; hits, errors = sigma_run.run(events, rules); out = []
+        quiet = setup_work(events, s.cfg["setup"]) if s.cfg.get("setup") else {}
         for r, n in hits:
-            e = events[n]; st, tech = s.tags[platform][r]
-            out.append(dict(time=e["time"], host=e["Computer"], rule=rules[r]["id"], title=rules[r]["title"], level=rules[r]["level"], family=rules[r]["family"], stages=st, techniques=tech, detail=str(e.get("CommandLine") or e.get("TargetFilename") or e.get("DestinationIp") or e.get("Image") or "")[:160]))
+            e = events[n]; st, tech = s.tags[platform][r]; level = rules[r]["level"]
+            if n in quiet and not rules[r]["family"] and (quiet[n] == "installer" or level == "medium"): level = {"high": "low", "critical": "medium"}.get(level, "informational")
+            out.append(dict(time=e["time"], host=e["Computer"], rule=rules[r]["id"], title=rules[r]["title"], level=level, family=rules[r]["family"], stages=st, techniques=tech, detail=str(e.get("CommandLine") or e.get("TargetFilename") or e.get("DestinationIp") or e.get("Image") or "")[:160]))
         la, links = login_alarms(events, ips)
         return sorted(out + la, key=lambda a: (a["time"], a["host"], a["rule"])), sorted(links + list(net_links(events, ips)), key=lambda l: l[0]), errors
 
