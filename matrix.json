@@ -1,0 +1,248 @@
+{
+ "meta": {
+  "name": "mobile",
+  "description": "Android and iOS",
+  "source": "MITRE ATT&CK",
+  "version": "20.2",
+  "source_commit": "1a83e72713353005cd271abcf6a7ff18dae2e80f",
+  "source_file": "mobile-attack/mobile-attack-20.2.json",
+  "source_sha256": "1b080278cec6e4bbff99dd033df55aac3103bbcda1cb3ffe34277178c9c73288",
+  "platforms": "all",
+  "counts": {
+   "tactics": 12,
+   "techniques": 78,
+   "sub_techniques": 47
+  }
+ },
+ "tactics": [
+  {
+   "id": "TA0027",
+   "name": "Initial Access",
+   "short": "initial-access",
+   "techniques": [
+    "T1451",
+    "T1456",
+    "T1458",
+    "T1461",
+    "T1474",
+    "T1474.001",
+    "T1474.002",
+    "T1474.003",
+    "T1476",
+    "T1660",
+    "T1661",
+    "T1664"
+   ]
+  },
+  {
+   "id": "TA0041",
+   "name": "Execution",
+   "short": "execution",
+   "techniques": [
+    "T1575",
+    "T1603",
+    "T1623",
+    "T1623.001",
+    "T1658"
+   ]
+  },
+  {
+   "id": "TA0028",
+   "name": "Persistence",
+   "short": "persistence",
+   "techniques": [
+    "T1398",
+    "T1541",
+    "T1577",
+    "T1603",
+    "T1624",
+    "T1624.001",
+    "T1625",
+    "T1625.001",
+    "T1645",
+    "T1676"
+   ]
+  },
+  {
+   "id": "TA0029",
+   "name": "Privilege Escalation",
+   "short": "privilege-escalation",
+   "techniques": [
+    "T1404",
+    "T1626",
+    "T1626.001",
+    "T1631",
+    "T1631.001"
+   ]
+  },
+  {
+   "id": "TA0030",
+   "name": "Defense Evasion",
+   "short": "defense-evasion",
+   "techniques": [
+    "T1406",
+    "T1406.001",
+    "T1406.002",
+    "T1407",
+    "T1516",
+    "T1541",
+    "T1575",
+    "T1604",
+    "T1617",
+    "T1627",
+    "T1627.001",
+    "T1628",
+    "T1628.001",
+    "T1628.002",
+    "T1628.003",
+    "T1629",
+    "T1629.001",
+    "T1629.002",
+    "T1629.003",
+    "T1630",
+    "T1630.001",
+    "T1630.002",
+    "T1630.003",
+    "T1631",
+    "T1631.001",
+    "T1632",
+    "T1632.001",
+    "T1633",
+    "T1633.001",
+    "T1655",
+    "T1655.001",
+    "T1661",
+    "T1670"
+   ]
+  },
+  {
+   "id": "TA0031",
+   "name": "Credential Access",
+   "short": "credential-access",
+   "techniques": [
+    "T1414",
+    "T1417",
+    "T1417.001",
+    "T1417.002",
+    "T1453",
+    "T1517",
+    "T1634",
+    "T1634.001",
+    "T1635",
+    "T1635.001"
+   ]
+  },
+  {
+   "id": "TA0032",
+   "name": "Discovery",
+   "short": "discovery",
+   "techniques": [
+    "T1418",
+    "T1418.001",
+    "T1420",
+    "T1421",
+    "T1422",
+    "T1422.001",
+    "T1422.002",
+    "T1423",
+    "T1424",
+    "T1426",
+    "T1430",
+    "T1430.001",
+    "T1430.002"
+   ]
+  },
+  {
+   "id": "TA0033",
+   "name": "Lateral Movement",
+   "short": "lateral-movement",
+   "techniques": [
+    "T1428",
+    "T1458"
+   ]
+  },
+  {
+   "id": "TA0035",
+   "name": "Collection",
+   "short": "collection",
+   "techniques": [
+    "T1409",
+    "T1414",
+    "T1417",
+    "T1417.001",
+    "T1417.002",
+    "T1429",
+    "T1430",
+    "T1430.001",
+    "T1430.002",
+    "T1453",
+    "T1512",
+    "T1513",
+    "T1517",
+    "T1532",
+    "T1533",
+    "T1616",
+    "T1636",
+    "T1636.001",
+    "T1636.002",
+    "T1636.003",
+    "T1636.004",
+    "T1636.005",
+    "T1638",
+    "T1676"
+   ]
+  },
+  {
+   "id": "TA0037",
+   "name": "Command and Control",
+   "short": "command-and-control",
+   "techniques": [
+    "T1437",
+    "T1437.001",
+    "T1481",
+    "T1481.001",
+    "T1481.002",
+    "T1481.003",
+    "T1509",
+    "T1521",
+    "T1521.001",
+    "T1521.002",
+    "T1521.003",
+    "T1544",
+    "T1616",
+    "T1637",
+    "T1637.001",
+    "T1644",
+    "T1663"
+   ]
+  },
+  {
+   "id": "TA0036",
+   "name": "Exfiltration",
+   "short": "exfiltration",
+   "techniques": [
+    "T1639",
+    "T1639.001",
+    "T1646"
+   ]
+  },
+  {
+   "id": "TA0034",
+   "name": "Impact",
+   "short": "impact",
+   "techniques": [
+    "T1464",
+    "T1471",
+    "T1516",
+    "T1582",
+    "T1616",
+    "T1640",
+    "T1641",
+    "T1641.001",
+    "T1642",
+    "T1643",
+    "T1662"
+   ]
+  }
+ ]
+}

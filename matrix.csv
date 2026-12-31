@@ -1,0 +1,146 @@
+tactic_id,tactic,technique_id,technique,sub_technique_of,platforms,url
+TA0027,Initial Access,T1451,SIM Card Swap,,Android;iOS,https://attack.mitre.org/techniques/T1451
+TA0027,Initial Access,T1456,Drive-By Compromise,,Android;iOS,https://attack.mitre.org/techniques/T1456
+TA0027,Initial Access,T1458,Replication Through Removable Media,,Android;iOS,https://attack.mitre.org/techniques/T1458
+TA0027,Initial Access,T1461,Lockscreen Bypass,,Android;iOS,https://attack.mitre.org/techniques/T1461
+TA0027,Initial Access,T1474,Supply Chain Compromise,,Android;iOS,https://attack.mitre.org/techniques/T1474
+TA0027,Initial Access,T1474.001,Compromise Software Dependencies and Development Tools,T1474,Android;iOS,https://attack.mitre.org/techniques/T1474/001
+TA0027,Initial Access,T1474.002,Compromise Hardware Supply Chain,T1474,Android;iOS,https://attack.mitre.org/techniques/T1474/002
+TA0027,Initial Access,T1474.003,Compromise Software Supply Chain,T1474,Android;iOS,https://attack.mitre.org/techniques/T1474/003
+TA0027,Initial Access,T1476,Deliver Malicious Application via Other Means,,Android;iOS,https://attack.mitre.org/techniques/T1476
+TA0027,Initial Access,T1660,Phishing,,Android;iOS,https://attack.mitre.org/techniques/T1660
+TA0027,Initial Access,T1661,Application Versioning,,Android;iOS,https://attack.mitre.org/techniques/T1661
+TA0027,Initial Access,T1664,Exploitation for Initial Access,,Android;iOS,https://attack.mitre.org/techniques/T1664
+TA0041,Execution,T1575,Native API,,Android,https://attack.mitre.org/techniques/T1575
+TA0041,Execution,T1603,Scheduled Task/Job,,Android;iOS,https://attack.mitre.org/techniques/T1603
+TA0041,Execution,T1623,Command and Scripting Interpreter,,Android;iOS,https://attack.mitre.org/techniques/T1623
+TA0041,Execution,T1623.001,Unix Shell,T1623,Android;iOS,https://attack.mitre.org/techniques/T1623/001
+TA0041,Execution,T1658,Exploitation for Client Execution,,Android;iOS,https://attack.mitre.org/techniques/T1658
+TA0028,Persistence,T1398,Boot or Logon Initialization Scripts,,Android;iOS,https://attack.mitre.org/techniques/T1398
+TA0028,Persistence,T1541,Foreground Persistence,,Android,https://attack.mitre.org/techniques/T1541
+TA0028,Persistence,T1577,Compromise Application Executable,,Android,https://attack.mitre.org/techniques/T1577
+TA0028,Persistence,T1603,Scheduled Task/Job,,Android;iOS,https://attack.mitre.org/techniques/T1603
+TA0028,Persistence,T1624,Event Triggered Execution,,Android,https://attack.mitre.org/techniques/T1624
+TA0028,Persistence,T1624.001,Broadcast Receivers,T1624,Android,https://attack.mitre.org/techniques/T1624/001
+TA0028,Persistence,T1625,Hijack Execution Flow,,Android,https://attack.mitre.org/techniques/T1625
+TA0028,Persistence,T1625.001,System Runtime API Hijacking,T1625,Android,https://attack.mitre.org/techniques/T1625/001
+TA0028,Persistence,T1645,Compromise Client Software Binary,,Android;iOS,https://attack.mitre.org/techniques/T1645
+TA0028,Persistence,T1676,Linked Devices,,Android;iOS,https://attack.mitre.org/techniques/T1676
+TA0029,Privilege Escalation,T1404,Exploitation for Privilege Escalation,,Android;iOS,https://attack.mitre.org/techniques/T1404
+TA0029,Privilege Escalation,T1626,Abuse Elevation Control Mechanism,,Android,https://attack.mitre.org/techniques/T1626
+TA0029,Privilege Escalation,T1626.001,Device Administrator Permissions,T1626,Android,https://attack.mitre.org/techniques/T1626/001
+TA0029,Privilege Escalation,T1631,Process Injection,,Android;iOS,https://attack.mitre.org/techniques/T1631
+TA0029,Privilege Escalation,T1631.001,Ptrace System Calls,T1631,Android;iOS,https://attack.mitre.org/techniques/T1631/001
+TA0030,Defense Evasion,T1406,Obfuscated Files or Information,,Android;iOS,https://attack.mitre.org/techniques/T1406
+TA0030,Defense Evasion,T1406.001,Steganography,T1406,Android,https://attack.mitre.org/techniques/T1406/001
+TA0030,Defense Evasion,T1406.002,Software Packing,T1406,Android;iOS,https://attack.mitre.org/techniques/T1406/002
+TA0030,Defense Evasion,T1407,Download New Code at Runtime,,Android;iOS,https://attack.mitre.org/techniques/T1407
+TA0030,Defense Evasion,T1516,Input Injection,,Android,https://attack.mitre.org/techniques/T1516
+TA0030,Defense Evasion,T1541,Foreground Persistence,,Android,https://attack.mitre.org/techniques/T1541
+TA0030,Defense Evasion,T1575,Native API,,Android,https://attack.mitre.org/techniques/T1575
+TA0030,Defense Evasion,T1604,Proxy Through Victim,,Android,https://attack.mitre.org/techniques/T1604
+TA0030,Defense Evasion,T1617,Hooking,,Android,https://attack.mitre.org/techniques/T1617
+TA0030,Defense Evasion,T1627,Execution Guardrails,,Android;iOS,https://attack.mitre.org/techniques/T1627
+TA0030,Defense Evasion,T1627.001,Geofencing,T1627,Android;iOS,https://attack.mitre.org/techniques/T1627/001
+TA0030,Defense Evasion,T1628,Hide Artifacts,,Android,https://attack.mitre.org/techniques/T1628
+TA0030,Defense Evasion,T1628.001,Suppress Application Icon,T1628,Android,https://attack.mitre.org/techniques/T1628/001
+TA0030,Defense Evasion,T1628.002,User Evasion,T1628,Android,https://attack.mitre.org/techniques/T1628/002
+TA0030,Defense Evasion,T1628.003,Conceal Multimedia Files,T1628,Android,https://attack.mitre.org/techniques/T1628/003
+TA0030,Defense Evasion,T1629,Impair Defenses,,Android,https://attack.mitre.org/techniques/T1629
+TA0030,Defense Evasion,T1629.001,Prevent Application Removal,T1629,Android,https://attack.mitre.org/techniques/T1629/001
+TA0030,Defense Evasion,T1629.002,Device Lockout,T1629,Android,https://attack.mitre.org/techniques/T1629/002
+TA0030,Defense Evasion,T1629.003,Disable or Modify Tools,T1629,Android,https://attack.mitre.org/techniques/T1629/003
+TA0030,Defense Evasion,T1630,Indicator Removal on Host,,Android;iOS,https://attack.mitre.org/techniques/T1630
+TA0030,Defense Evasion,T1630.001,Uninstall Malicious Application,T1630,Android,https://attack.mitre.org/techniques/T1630/001
+TA0030,Defense Evasion,T1630.002,File Deletion,T1630,Android,https://attack.mitre.org/techniques/T1630/002
+TA0030,Defense Evasion,T1630.003,Disguise Root/Jailbreak Indicators,T1630,Android;iOS,https://attack.mitre.org/techniques/T1630/003
+TA0030,Defense Evasion,T1631,Process Injection,,Android;iOS,https://attack.mitre.org/techniques/T1631
+TA0030,Defense Evasion,T1631.001,Ptrace System Calls,T1631,Android;iOS,https://attack.mitre.org/techniques/T1631/001
+TA0030,Defense Evasion,T1632,Subvert Trust Controls,,Android;iOS,https://attack.mitre.org/techniques/T1632
+TA0030,Defense Evasion,T1632.001,Code Signing Policy Modification,T1632,Android;iOS,https://attack.mitre.org/techniques/T1632/001
+TA0030,Defense Evasion,T1633,Virtualization/Sandbox Evasion,,Android;iOS,https://attack.mitre.org/techniques/T1633
+TA0030,Defense Evasion,T1633.001,System Checks,T1633,Android;iOS,https://attack.mitre.org/techniques/T1633/001
+TA0030,Defense Evasion,T1655,Masquerading,,Android;iOS,https://attack.mitre.org/techniques/T1655
+TA0030,Defense Evasion,T1655.001,Match Legitimate Name or Location,T1655,Android;iOS,https://attack.mitre.org/techniques/T1655/001
+TA0030,Defense Evasion,T1661,Application Versioning,,Android;iOS,https://attack.mitre.org/techniques/T1661
+TA0030,Defense Evasion,T1670,Virtualization Solution,,Android,https://attack.mitre.org/techniques/T1670
+TA0031,Credential Access,T1414,Clipboard Data,,Android;iOS,https://attack.mitre.org/techniques/T1414
+TA0031,Credential Access,T1417,Input Capture,,Android;iOS,https://attack.mitre.org/techniques/T1417
+TA0031,Credential Access,T1417.001,Keylogging,T1417,Android;iOS,https://attack.mitre.org/techniques/T1417/001
+TA0031,Credential Access,T1417.002,GUI Input Capture,T1417,Android;iOS,https://attack.mitre.org/techniques/T1417/002
+TA0031,Credential Access,T1453,Abuse Accessibility Features,,Android,https://attack.mitre.org/techniques/T1453
+TA0031,Credential Access,T1517,Access Notifications,,Android,https://attack.mitre.org/techniques/T1517
+TA0031,Credential Access,T1634,Credentials from Password Store,,iOS,https://attack.mitre.org/techniques/T1634
+TA0031,Credential Access,T1634.001,Keychain,T1634,iOS,https://attack.mitre.org/techniques/T1634/001
+TA0031,Credential Access,T1635,Steal Application Access Token,,Android;iOS,https://attack.mitre.org/techniques/T1635
+TA0031,Credential Access,T1635.001,URI Hijacking,T1635,Android;iOS,https://attack.mitre.org/techniques/T1635/001
+TA0032,Discovery,T1418,Software Discovery,,Android;iOS,https://attack.mitre.org/techniques/T1418
+TA0032,Discovery,T1418.001,Security Software Discovery,T1418,Android;iOS,https://attack.mitre.org/techniques/T1418/001
+TA0032,Discovery,T1420,File and Directory Discovery,,Android;iOS,https://attack.mitre.org/techniques/T1420
+TA0032,Discovery,T1421,System Network Connections Discovery,,Android,https://attack.mitre.org/techniques/T1421
+TA0032,Discovery,T1422,System Network Configuration Discovery,,Android;iOS,https://attack.mitre.org/techniques/T1422
+TA0032,Discovery,T1422.001,Internet Connection Discovery,T1422,Android;iOS,https://attack.mitre.org/techniques/T1422/001
+TA0032,Discovery,T1422.002,Wi-Fi Discovery,T1422,Android;iOS,https://attack.mitre.org/techniques/T1422/002
+TA0032,Discovery,T1423,Network Service Scanning,,Android;iOS,https://attack.mitre.org/techniques/T1423
+TA0032,Discovery,T1424,Process Discovery,,Android;iOS,https://attack.mitre.org/techniques/T1424
+TA0032,Discovery,T1426,System Information Discovery,,Android;iOS,https://attack.mitre.org/techniques/T1426
+TA0032,Discovery,T1430,Location Tracking,,Android;iOS,https://attack.mitre.org/techniques/T1430
+TA0032,Discovery,T1430.001,Remote Device Management Services,T1430,Android;iOS,https://attack.mitre.org/techniques/T1430/001
+TA0032,Discovery,T1430.002,Impersonate SS7 Nodes,T1430,Android;iOS,https://attack.mitre.org/techniques/T1430/002
+TA0033,Lateral Movement,T1428,Exploitation of Remote Services,,Android;iOS,https://attack.mitre.org/techniques/T1428
+TA0033,Lateral Movement,T1458,Replication Through Removable Media,,Android;iOS,https://attack.mitre.org/techniques/T1458
+TA0035,Collection,T1409,Stored Application Data,,Android;iOS,https://attack.mitre.org/techniques/T1409
+TA0035,Collection,T1414,Clipboard Data,,Android;iOS,https://attack.mitre.org/techniques/T1414
+TA0035,Collection,T1417,Input Capture,,Android;iOS,https://attack.mitre.org/techniques/T1417
+TA0035,Collection,T1417.001,Keylogging,T1417,Android;iOS,https://attack.mitre.org/techniques/T1417/001
+TA0035,Collection,T1417.002,GUI Input Capture,T1417,Android;iOS,https://attack.mitre.org/techniques/T1417/002
+TA0035,Collection,T1429,Audio Capture,,Android;iOS,https://attack.mitre.org/techniques/T1429
+TA0035,Collection,T1430,Location Tracking,,Android;iOS,https://attack.mitre.org/techniques/T1430
+TA0035,Collection,T1430.001,Remote Device Management Services,T1430,Android;iOS,https://attack.mitre.org/techniques/T1430/001
+TA0035,Collection,T1430.002,Impersonate SS7 Nodes,T1430,Android;iOS,https://attack.mitre.org/techniques/T1430/002
+TA0035,Collection,T1453,Abuse Accessibility Features,,Android,https://attack.mitre.org/techniques/T1453
+TA0035,Collection,T1512,Video Capture,,Android;iOS,https://attack.mitre.org/techniques/T1512
+TA0035,Collection,T1513,Screen Capture,,Android,https://attack.mitre.org/techniques/T1513
+TA0035,Collection,T1517,Access Notifications,,Android,https://attack.mitre.org/techniques/T1517
+TA0035,Collection,T1532,Archive Collected Data,,Android;iOS,https://attack.mitre.org/techniques/T1532
+TA0035,Collection,T1533,Data from Local System,,Android;iOS,https://attack.mitre.org/techniques/T1533
+TA0035,Collection,T1616,Call Control,,Android,https://attack.mitre.org/techniques/T1616
+TA0035,Collection,T1636,Protected User Data,,Android;iOS,https://attack.mitre.org/techniques/T1636
+TA0035,Collection,T1636.001,Calendar Entries,T1636,Android;iOS,https://attack.mitre.org/techniques/T1636/001
+TA0035,Collection,T1636.002,Call Log,T1636,Android;iOS,https://attack.mitre.org/techniques/T1636/002
+TA0035,Collection,T1636.003,Contact List,T1636,Android;iOS,https://attack.mitre.org/techniques/T1636/003
+TA0035,Collection,T1636.004,SMS Messages,T1636,Android;iOS,https://attack.mitre.org/techniques/T1636/004
+TA0035,Collection,T1636.005,Accounts,T1636,Android;iOS,https://attack.mitre.org/techniques/T1636/005
+TA0035,Collection,T1638,Adversary-in-the-Middle,,Android;iOS,https://attack.mitre.org/techniques/T1638
+TA0035,Collection,T1676,Linked Devices,,Android;iOS,https://attack.mitre.org/techniques/T1676
+TA0037,Command and Control,T1437,Application Layer Protocol,,Android;iOS,https://attack.mitre.org/techniques/T1437
+TA0037,Command and Control,T1437.001,Web Protocols,T1437,Android;iOS,https://attack.mitre.org/techniques/T1437/001
+TA0037,Command and Control,T1481,Web Service,,Android;iOS,https://attack.mitre.org/techniques/T1481
+TA0037,Command and Control,T1481.001,Dead Drop Resolver,T1481,Android;iOS,https://attack.mitre.org/techniques/T1481/001
+TA0037,Command and Control,T1481.002,Bidirectional Communication,T1481,Android;iOS,https://attack.mitre.org/techniques/T1481/002
+TA0037,Command and Control,T1481.003,One-Way Communication,T1481,Android;iOS,https://attack.mitre.org/techniques/T1481/003
+TA0037,Command and Control,T1509,Non-Standard Port,,Android;iOS,https://attack.mitre.org/techniques/T1509
+TA0037,Command and Control,T1521,Encrypted Channel,,Android;iOS,https://attack.mitre.org/techniques/T1521
+TA0037,Command and Control,T1521.001,Symmetric Cryptography,T1521,Android;iOS,https://attack.mitre.org/techniques/T1521/001
+TA0037,Command and Control,T1521.002,Asymmetric Cryptography,T1521,Android;iOS,https://attack.mitre.org/techniques/T1521/002
+TA0037,Command and Control,T1521.003,SSL Pinning,T1521,Android;iOS,https://attack.mitre.org/techniques/T1521/003
+TA0037,Command and Control,T1544,Ingress Tool Transfer,,Android;iOS,https://attack.mitre.org/techniques/T1544
+TA0037,Command and Control,T1616,Call Control,,Android,https://attack.mitre.org/techniques/T1616
+TA0037,Command and Control,T1637,Dynamic Resolution,,Android;iOS,https://attack.mitre.org/techniques/T1637
+TA0037,Command and Control,T1637.001,Domain Generation Algorithms,T1637,Android;iOS,https://attack.mitre.org/techniques/T1637/001
+TA0037,Command and Control,T1644,Out of Band Data,,Android;iOS,https://attack.mitre.org/techniques/T1644
+TA0037,Command and Control,T1663,Remote Access Software,,Android;iOS,https://attack.mitre.org/techniques/T1663
+TA0036,Exfiltration,T1639,Exfiltration Over Alternative Protocol,,Android;iOS,https://attack.mitre.org/techniques/T1639
+TA0036,Exfiltration,T1639.001,Exfiltration Over Unencrypted Non-C2 Protocol,T1639,Android;iOS,https://attack.mitre.org/techniques/T1639/001
+TA0036,Exfiltration,T1646,Exfiltration Over C2 Channel,,Android;iOS,https://attack.mitre.org/techniques/T1646
+TA0034,Impact,T1464,Network Denial of Service,,Android;iOS,https://attack.mitre.org/techniques/T1464
+TA0034,Impact,T1471,Data Encrypted for Impact,,Android,https://attack.mitre.org/techniques/T1471
+TA0034,Impact,T1516,Input Injection,,Android,https://attack.mitre.org/techniques/T1516
+TA0034,Impact,T1582,SMS Control,,Android,https://attack.mitre.org/techniques/T1582
+TA0034,Impact,T1616,Call Control,,Android,https://attack.mitre.org/techniques/T1616
+TA0034,Impact,T1640,Account Access Removal,,Android,https://attack.mitre.org/techniques/T1640
+TA0034,Impact,T1641,Data Manipulation,,Android,https://attack.mitre.org/techniques/T1641
+TA0034,Impact,T1641.001,Transmitted Data Manipulation,T1641,Android,https://attack.mitre.org/techniques/T1641/001
+TA0034,Impact,T1642,Endpoint Denial of Service,,Android;iOS,https://attack.mitre.org/techniques/T1642
+TA0034,Impact,T1643,Generate Traffic from Victim,,Android;iOS,https://attack.mitre.org/techniques/T1643
+TA0034,Impact,T1662,Data Destruction,,Android,https://attack.mitre.org/techniques/T1662
