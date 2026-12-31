@@ -1,0 +1,662 @@
+[
+ {
+  "name": "fox",
+  "days": 4.89,
+  "computers": 11,
+  "alarms": 462523,
+  "alarms_in_attack": 412515,
+  "levels": {
+   "informational": 40238,
+   "low": 392625,
+   "medium": 29660
+  },
+  "steps": [
+   [
+    "service_stop",
+    54.54,
+    54.54
+   ],
+   [
+    "dnsteal",
+    54.54,
+    55.46
+   ],
+   [
+    "network_scans",
+    81.44,
+    81.74
+   ],
+   [
+    "service_scans",
+    81.74,
+    81.75
+   ],
+   [
+    "wpscan",
+    81.75,
+    81.77
+   ],
+   [
+    "dirb",
+    81.77,
+    82.09
+   ],
+   [
+    "webshell",
+    82.09,
+    82.1
+   ],
+   [
+    "cracking",
+    82.1,
+    82.69
+   ],
+   [
+    "reverse_shell",
+    82.69,
+    82.7
+   ],
+   [
+    "privilege_escalation",
+    82.7,
+    82.71
+   ]
+  ],
+  "fired": [
+   {
+    "hour": 81.76,
+    "id": "foothold",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "network_scans",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "privilege-escalation"
+    ],
+    "points": 195,
+    "why": "ET SCAN Possible Nmap User-Agent Observed -> Suspicious URL access."
+   },
+   {
+    "hour": 82.7,
+    "id": "kill-chain",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "cracking",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "persistence",
+     "privilege-escalation",
+     "credential-access",
+     "discovery"
+    ],
+    "points": 213,
+    "why": "Reconnaissance > Initial Access > Persistence > Privilege Escalation > Credential Access > Discovery"
+   }
+  ],
+  "real": 2,
+  "false": 0,
+  "kill_chain": "cracking"
+ },
+ {
+  "name": "harrison",
+  "days": 4.99,
+  "computers": 9,
+  "alarms": 583754,
+  "alarms_in_attack": 422628,
+  "levels": {
+   "low": 497173,
+   "medium": 33183,
+   "informational": 53398
+  },
+  "steps": [
+   [
+    "network_scans",
+    103.08,
+    103.27
+   ],
+   [
+    "service_scans",
+    103.27,
+    103.47
+   ],
+   [
+    "wpscan",
+    103.47,
+    103.49
+   ],
+   [
+    "dirb",
+    103.49,
+    103.93
+   ],
+   [
+    "webshell",
+    103.93,
+    103.94
+   ],
+   [
+    "cracking",
+    103.94,
+    104.6
+   ],
+   [
+    "reverse_shell",
+    104.6,
+    104.61
+   ],
+   [
+    "privilege_escalation",
+    104.61,
+    104.62
+   ],
+   [
+    "service_stop",
+    105.25,
+    105.25
+   ],
+   [
+    "dnsteal",
+    105.25,
+    107.25
+   ]
+  ],
+  "fired": [
+   {
+    "hour": 103.49,
+    "id": "foothold",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "service_scans",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "privilege-escalation",
+     "lateral-movement"
+    ],
+    "points": 210,
+    "why": "ET SCAN Possible Nmap User-Agent Observed -> Suspicious URL access."
+   },
+   {
+    "hour": 103.49,
+    "id": "kill-chain",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "service_scans",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "privilege-escalation",
+     "credential-access",
+     "discovery",
+     "lateral-movement"
+    ],
+    "points": 226,
+    "why": "Reconnaissance > Initial Access > Privilege Escalation > Credential Access > Discovery > Lateral Movement"
+   }
+  ],
+  "real": 2,
+  "false": 0,
+  "kill_chain": "service_scans"
+ },
+ {
+  "name": "russellmitchell",
+  "days": 3.98,
+  "computers": 10,
+  "alarms": 41488,
+  "alarms_in_attack": 8705,
+  "levels": {
+   "informational": 24410,
+   "medium": 810,
+   "low": 16268
+  },
+  "steps": [
+   [
+    "network_scans",
+    74.98,
+    75.91
+   ],
+   [
+    "service_scans",
+    75.91,
+    75.92
+   ],
+   [
+    "dirb",
+    75.92,
+    75.92
+   ],
+   [
+    "wpscan",
+    75.92,
+    75.93
+   ],
+   [
+    "webshell",
+    75.93,
+    75.95
+   ],
+   [
+    "cracking",
+    75.95,
+    76.57
+   ],
+   [
+    "reverse_shell",
+    76.57,
+    76.59
+   ],
+   [
+    "privilege_escalation",
+    76.59,
+    76.6
+   ],
+   [
+    "service_stop",
+    85.8,
+    85.8
+   ],
+   [
+    "dnsteal",
+    85.8,
+    86.8
+   ]
+  ],
+  "fired": [
+   {
+    "hour": 75.92,
+    "id": "foothold",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "network_scans",
+    "stages": [
+     "initial-access",
+     "discovery"
+    ],
+    "points": 55,
+    "why": "ET SCAN Possible Nmap User-Agent Observed -> Common web attack."
+   },
+   {
+    "hour": 75.92,
+    "id": "kill-chain",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "network_scans",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "persistence",
+     "privilege-escalation",
+     "discovery",
+     "lateral-movement"
+    ],
+    "points": 161,
+    "why": "Reconnaissance > Initial Access > Persistence > Privilege Escalation > Discovery > Lateral Movement"
+   }
+  ],
+  "real": 2,
+  "false": 0,
+  "kill_chain": "network_scans"
+ },
+ {
+  "name": "wardbeck",
+  "days": 4.95,
+  "computers": 10,
+  "alarms": 88204,
+  "alarms_in_attack": 6321,
+  "levels": {
+   "informational": 58121,
+   "low": 29085,
+   "medium": 998
+  },
+  "steps": [
+   [
+    "service_stop",
+    45.57,
+    45.57
+   ],
+   [
+    "dnsteal",
+    45.57,
+    46.57
+   ],
+   [
+    "network_scans",
+    107.53,
+    107.55
+   ],
+   [
+    "service_scans",
+    107.55,
+    107.56
+   ],
+   [
+    "wpscan",
+    107.56,
+    107.56
+   ],
+   [
+    "dirb",
+    107.56,
+    107.57
+   ],
+   [
+    "webshell",
+    107.57,
+    107.6
+   ],
+   [
+    "cracking",
+    107.6,
+    108.27
+   ],
+   [
+    "reverse_shell",
+    108.27,
+    108.28
+   ],
+   [
+    "privilege_escalation",
+    108.28,
+    108.29
+   ]
+  ],
+  "fired": [
+   {
+    "hour": 107.56,
+    "id": "foothold",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "network_scans",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "privilege-escalation",
+     "lateral-movement"
+    ],
+    "points": 235,
+    "why": "ET SCAN Possible Nmap User-Agent Observed -> Suspicious URL access."
+   },
+   {
+    "hour": 107.56,
+    "id": "takeover",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "network_scans",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "privilege-escalation",
+     "credential-access",
+     "lateral-movement"
+    ],
+    "points": 275,
+    "why": "credential-access, privilege-escalation"
+   },
+   {
+    "hour": 107.56,
+    "id": "kill-chain",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "network_scans",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "privilege-escalation",
+     "credential-access",
+     "discovery",
+     "lateral-movement"
+    ],
+    "points": 294,
+    "why": "Reconnaissance > Initial Access > Privilege Escalation > Credential Access > Discovery > Lateral Movement"
+   }
+  ],
+  "real": 3,
+  "false": 0,
+  "kill_chain": "network_scans"
+ },
+ {
+  "name": "wheeler",
+  "days": 4.96,
+  "computers": 11,
+  "alarms": 603939,
+  "alarms_in_attack": 421734,
+  "levels": {
+   "informational": 96558,
+   "medium": 32641,
+   "low": 474740
+  },
+  "steps": [
+   [
+    "service_stop",
+    77.03,
+    77.03
+   ],
+   [
+    "dnsteal",
+    77.03,
+    78.03
+   ],
+   [
+    "network_scans",
+    103.16,
+    103.23
+   ],
+   [
+    "service_scans",
+    103.23,
+    103.23
+   ],
+   [
+    "dirb",
+    103.23,
+    103.51
+   ],
+   [
+    "wpscan",
+    103.51,
+    103.52
+   ],
+   [
+    "webshell",
+    103.52,
+    103.53
+   ],
+   [
+    "reverse_shell",
+    113.43,
+    113.44
+   ],
+   [
+    "privilege_escalation",
+    113.44,
+    113.45
+   ]
+  ],
+  "fired": [
+   {
+    "hour": 103.23,
+    "id": "foothold",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "network_scans",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "privilege-escalation"
+    ],
+    "points": 111,
+    "why": "ET SCAN Possible Nmap User-Agent Observed -> Suspicious URL access."
+   },
+   {
+    "hour": 103.52,
+    "id": "takeover",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "dirb",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "privilege-escalation",
+     "credential-access",
+     "discovery"
+    ],
+    "points": 212,
+    "why": "credential-access, privilege-escalation"
+   },
+   {
+    "hour": 113.44,
+    "id": "kill-chain",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "reverse_shell",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "persistence",
+     "privilege-escalation",
+     "credential-access",
+     "discovery"
+    ],
+    "points": 217,
+    "why": "Reconnaissance > Initial Access > Persistence > Privilege Escalation > Credential Access > Discovery"
+   }
+  ],
+  "real": 3,
+  "false": 0,
+  "kill_chain": "reverse_shell"
+ },
+ {
+  "name": "wilson",
+  "days": 5.96,
+  "computers": 10,
+  "alarms": 625303,
+  "alarms_in_attack": 433222,
+  "levels": {
+   "informational": 132779,
+   "low": 459604,
+   "medium": 32920
+  },
+  "steps": [
+   [
+    "service_stop",
+    82.04,
+    82.04
+   ],
+   [
+    "dnsteal",
+    82.04,
+    83.04
+   ],
+   [
+    "network_scans",
+    106.2,
+    106.24
+   ],
+   [
+    "service_scans",
+    106.24,
+    106.24
+   ],
+   [
+    "dirb",
+    106.24,
+    106.58
+   ],
+   [
+    "wpscan",
+    106.58,
+    106.59
+   ],
+   [
+    "webshell",
+    106.59,
+    106.59
+   ],
+   [
+    "cracking",
+    106.59,
+    107.04
+   ],
+   [
+    "reverse_shell",
+    107.04,
+    107.05
+   ],
+   [
+    "privilege_escalation",
+    107.05,
+    107.06
+   ]
+  ],
+  "fired": [
+   {
+    "hour": 106.24,
+    "id": "foothold",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "network_scans",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery"
+    ],
+    "points": 137,
+    "why": "ET SCAN Possible Nmap User-Agent Observed -> Common web attack."
+   },
+   {
+    "hour": 106.59,
+    "id": "takeover",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "dirb",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "privilege-escalation",
+     "credential-access",
+     "discovery"
+    ],
+    "points": 236,
+    "why": "credential-access, privilege-escalation"
+   },
+   {
+    "hour": 107.05,
+    "id": "kill-chain",
+    "hosts": [
+     "intranet-server"
+    ],
+    "during": "cracking",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "persistence",
+     "privilege-escalation",
+     "credential-access",
+     "discovery"
+    ],
+    "points": 238,
+    "why": "Reconnaissance > Initial Access > Persistence > Privilege Escalation > Credential Access > Discovery"
+   }
+  ],
+  "real": 3,
+  "false": 0,
+  "kill_chain": "cracking"
+ }
+]

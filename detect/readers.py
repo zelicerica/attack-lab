@@ -147,6 +147,8 @@ def windows_json(path):
             try: d = json.loads(l)
             except ValueError: continue
             if "EventID" not in d and isinstance(d.get("event_data"), dict): d = dict(d["event_data"], EventID=d.get("event_id"), Channel=d.get("log_name"), Hostname=d.get("computer_name"), **{"@timestamp": d.get("@timestamp")})
+            if isinstance(d.get("winlog"), dict):      # the newer Winlogbeat layout
+                w = d["winlog"]; d = dict(w.get("event_data") or {}, EventID=w.get("event_id") or (d.get("event") or {}).get("code"), Channel=w.get("channel"), Hostname=w.get("computer_name"), **{"@timestamp": d.get("@timestamp")})
             t = wtime(d); h = str(d.get("Hostname") or d.get("Computer") or d.get("host") or "").split(".")[0].upper()
             if t is None or not h: continue
             e = {k: v for k, v in d.items() if k not in SKIP_WIN and v not in (None, "", "-")}
@@ -156,6 +158,28 @@ def windows_json(path):
             if e["EventID"] == 3 and str(e.get("Initiated")).lower() == "true" and ":" not in str(e.get("SourceIp", ":")) and not str(e.get("SourceIp")).startswith("127."): ips[e["SourceIp"]][h] += 1
     ev.sort(key=lambda e: e["time"])
     return ev, [], {ip: c.most_common(1)[0][0] for ip, c in ips.items()}
+
+
+XEV = re.compile(r"<Event\b.*?</Event>", re.S)
+
+
+def splunk_xml(folder):
+    """Splunk's attack_data: Windows events kept as XML. A file stored in Git LFS and not downloaded is skipped."""
+    import html, os
+    ev, ips = [], collections.defaultdict(collections.Counter)
+    for n in sorted(os.listdir(folder)):
+        if not n.endswith(".log"): continue
+        text = open(f"{folder}/{n}", encoding="utf-8", errors="replace").read()
+        if text.startswith("version https://git-lfs"): continue
+        for x in XEV.findall(text):
+            g = lambda rx: (re.search(rx, x) or [None, ""])[1]
+            d = {k: html.unescape(v) for k, v in re.findall(r"<Data Name=['\"]([^'\"]+)['\"]>(.*?)</Data>", x, re.S) if v not in ("", "-")}
+            d.update({"EventID": g(r"<EventID[^>]*>(\d+)"), "Channel": g(r"<Channel>([^<]*)"), "Hostname": g(r"<Computer>([^<]*)"), "@timestamp": g(r"SystemTime=['\"]([^'\"]+)")})
+            t = wtime(d)
+            if not d["EventID"] or t is None: continue
+            h = d["Hostname"].split(".")[0].upper(); e = dict(d, EventID=int(d["EventID"]), kind="windows", time=t, Computer=h, Channel=FIX.get(d["Channel"], d["Channel"])); ev.append(e)
+            if e["EventID"] == 3 and str(e.get("Initiated")).lower() == "true" and ":" not in str(e.get("SourceIp", ":")): ips[e["SourceIp"]][h] += 1
+    ev.sort(key=lambda e: e["time"]); return ev, [], {ip: c.most_common(1)[0][0] for ip, c in ips.items()}
 
 
 def lab_run(folder):
