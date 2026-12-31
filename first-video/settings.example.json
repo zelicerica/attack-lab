@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__security-detections__search",
+      "mcp__security-detections__get_*",
+      "mcp__security-detections__list_*"
+    ]
+  }
+}

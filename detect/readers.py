@@ -183,8 +183,10 @@ def wtime(d):
     return None
 
 
-def windows_json(path):
-    """Security-Datasets (Open Threat Research): Windows events, one JSON object per line, inside a zip or tar."""
+def windows_json(path, keep_dashes=False):
+    """Security-Datasets (Open Threat Research): Windows events, one JSON object per line, inside a zip or tar.
+    Sysmon writes "-" where it knows nothing. Those are left out, unless you ask for the log exactly as written."""
+    empty = (None,) if keep_dashes else (None, "", "-")
     def files():
         if path.endswith(".zip"):
             with zipfile.ZipFile(path) as z:
@@ -205,7 +207,7 @@ def windows_json(path):
                 w = d["winlog"]; d = dict(w.get("event_data") or {}, EventID=w.get("event_id") or (d.get("event") or {}).get("code"), Channel=w.get("channel"), Hostname=w.get("computer_name"), **{"@timestamp": d.get("@timestamp")})
             t = wtime(d); h = str(d.get("Hostname") or d.get("Computer") or d.get("host") or "").split(".")[0].upper()
             if t is None or not h: continue
-            e = {k: v for k, v in d.items() if k not in SKIP_WIN and v not in (None, "", "-")}
+            e = {k: v for k, v in d.items() if k not in SKIP_WIN and v not in empty}
             try: e["EventID"] = int(e.get("EventID"))
             except (TypeError, ValueError): continue
             e.update(kind="windows", time=t, Computer=h, Channel=FIX.get(e.get("Channel"), e.get("Channel"))); ev.append(e)

@@ -5,6 +5,8 @@
 ![Kill chain on one recorded attack](results/kill-chain-one-attack.png)
 
 > **New here? Open [GUIDE.md](GUIDE.md).** It explains every step in plain words, with every command, what you should see, and the mistakes we made. You don't need a security background.
+>
+> **Only 20 minutes?** Start with [first-video/](first-video/README.md): count 2,725 alarms on four computers, and find out why the loudest one was innocent. It runs on any laptop, and nothing is attacked.
 
 ## What you can do with it
 
@@ -51,6 +53,7 @@ recordings ──> detect/ ──> alarms ──> correlate/ ──> a story ─
 | `ask/` | Questions for Michael Haag's server, and the case file it fills in |
 | `respond/` | Automatic quarantine and its policy |
 | `recordings/` | Public attack recordings: who made them, what's inside, which license |
+| `first-video/` | The small version: one recording, two scripts, 20 minutes |
 | `results/` | [The numbers](results/README.md), good and bad |
 
 ## What we learned
