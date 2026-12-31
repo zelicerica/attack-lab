@@ -1,0 +1,480 @@
+{
+ "name": "ATT&CK 20.2: esxi",
+ "versions": {
+  "attack": "20",
+  "navigator": "5.1.0",
+  "layer": "4.5"
+ },
+ "domain": "enterprise-attack",
+ "description": "VMware ESXi hosts",
+ "techniques": [
+  {
+   "techniqueID": "T1001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1001.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1001.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1001.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1008",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1016",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1016.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1018",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1021",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1021.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1027",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1030",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1036",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1036.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1037",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1037.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1041",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1048",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1048.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1048.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1048.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1049",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1053",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1053.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1057",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059.012",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070.009",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1071",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1071.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1071.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1071.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1074",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1074.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1074.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1082",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1083",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1087",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1087.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1090",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1090.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1090.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1090.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1090.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1095",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1102",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1102.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1102.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1102.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1104",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1105",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1124",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1132",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1132.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1132.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1136",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1136.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1140",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1190",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1210",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1222",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1480",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1485",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1486",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1489",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1490",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1491",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1491.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1505",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1505.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1518",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1529",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1531",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1554",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1564",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1564.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1567",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1567.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1567.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1567.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1567.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1568",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1568.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1568.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1568.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1570",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1571",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1572",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1573",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1573.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1573.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1611",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1654",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1665",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1673",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1675",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1680",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1685",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1686",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1690",
+   "score": 1
+  }
+ ]
+}
