@@ -1,0 +1,204 @@
+{
+ "name": "ATT&CK 20.2: containers",
+ "versions": {
+  "attack": "20",
+  "navigator": "5.1.0",
+  "layer": "4.5"
+ },
+ "domain": "enterprise-attack",
+ "description": "Docker and Kubernetes",
+ "techniques": [
+  {
+   "techniqueID": "T1036",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1036.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1036.010",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1046",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1053",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1053.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059.013",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1068",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1069",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1133",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1136",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1136.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1190",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1204",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1204.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1485",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1490",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1496",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1496.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1496.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1498",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1499",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1525",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1528",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1543",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1543.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1550",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1550.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1552",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1552.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1552.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1609",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1610",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1611",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1612",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1613",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1685",
+   "score": 1
+  }
+ ]
+}
