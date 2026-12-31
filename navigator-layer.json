@@ -1,0 +1,208 @@
+{
+ "name": "ATT&CK 20.2: identity-provider",
+ "versions": {
+  "attack": "20",
+  "navigator": "5.1.0",
+  "layer": "4.5"
+ },
+ "domain": "enterprise-attack",
+ "description": "Cloud sign-in services",
+ "techniques": [
+  {
+   "techniqueID": "T1021.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1036.010",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059.009",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1069",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1069.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1087",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1087.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1136",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1136.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1189",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1199",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1201",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1212",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1484",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1484.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1526",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1528",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1538",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1548",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1548.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1550",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1550.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1552",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1556",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1556.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1556.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1556.009",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1566",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1566.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1566.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1606",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1606.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1621",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1649",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1685.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1697",
+   "score": 1
+  }
+ ]
+}
