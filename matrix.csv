@@ -1,0 +1,432 @@
+tactic_id,tactic,technique_id,technique,sub_technique_of,platforms,url
+TA0001,Initial Access,T1078,Valid Accounts,,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1078
+TA0001,Initial Access,T1078.001,Default Accounts,T1078,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1078/001
+TA0001,Initial Access,T1078.002,Domain Accounts,T1078,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1078/002
+TA0001,Initial Access,T1078.003,Local Accounts,T1078,Containers;ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1078/003
+TA0001,Initial Access,T1133,External Remote Services,,Containers;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1133
+TA0001,Initial Access,T1189,Drive-by Compromise,,Identity Provider;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1189
+TA0001,Initial Access,T1190,Exploit Public-Facing Application,,Containers;ESXi;IaaS;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1190
+TA0001,Initial Access,T1195,Supply Chain Compromise,,Linux;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1195
+TA0001,Initial Access,T1195.001,Compromise Software Dependencies and Development Tools,T1195,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1195/001
+TA0001,Initial Access,T1195.002,Compromise Software Supply Chain,T1195,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1195/002
+TA0001,Initial Access,T1195.003,Compromise Hardware Supply Chain,T1195,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1195/003
+TA0001,Initial Access,T1199,Trusted Relationship,,IaaS;Identity Provider;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1199
+TA0001,Initial Access,T1200,Hardware Additions,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1200
+TA0001,Initial Access,T1566,Phishing,,Identity Provider;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1566
+TA0001,Initial Access,T1566.001,Spearphishing Attachment,T1566,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1566/001
+TA0001,Initial Access,T1566.002,Spearphishing Link,T1566,Identity Provider;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1566/002
+TA0001,Initial Access,T1566.003,Spearphishing via Service,T1566,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1566/003
+TA0001,Initial Access,T1566.004,Spearphishing Voice,T1566,Identity Provider;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1566/004
+TA0001,Initial Access,T1659,Content Injection,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1659
+TA0001,Initial Access,T1669,Wi-Fi Networks,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1669
+TA0002,Execution,T1053,Scheduled Task/Job,,Containers;ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1053
+TA0002,Execution,T1053.002,At,T1053,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1053/002
+TA0002,Execution,T1053.003,Cron,T1053,ESXi;Linux;macOS,https://attack.mitre.org/techniques/T1053/003
+TA0002,Execution,T1053.006,Systemd Timers,T1053,Linux,https://attack.mitre.org/techniques/T1053/006
+TA0002,Execution,T1059,Command and Scripting Interpreter,,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1059
+TA0002,Execution,T1059.001,PowerShell,T1059,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1059/001
+TA0002,Execution,T1059.004,Unix Shell,T1059,ESXi;Linux;Network Devices;macOS,https://attack.mitre.org/techniques/T1059/004
+TA0002,Execution,T1059.005,Visual Basic,T1059,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1059/005
+TA0002,Execution,T1059.006,Python,T1059,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1059/006
+TA0002,Execution,T1059.007,JavaScript,T1059,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1059/007
+TA0002,Execution,T1059.011,Lua,T1059,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1059/011
+TA0002,Execution,T1072,Software Deployment Tools,,Linux;Network Devices;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1072
+TA0002,Execution,T1106,Native API,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1106
+TA0002,Execution,T1129,Shared Modules,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1129
+TA0002,Execution,T1203,Exploitation for Client Execution,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1203
+TA0002,Execution,T1204,User Execution,,Containers;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1204
+TA0002,Execution,T1204.001,Malicious Link,T1204,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1204/001
+TA0002,Execution,T1204.002,Malicious File,T1204,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1204/002
+TA0002,Execution,T1204.004,Malicious Copy and Paste,T1204,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1204/004
+TA0002,Execution,T1204.005,Malicious Library,T1204,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1204/005
+TA0002,Execution,T1559,Inter-Process Communication,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1559
+TA0002,Execution,T1569,System Services,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1569
+TA0002,Execution,T1569.003,Systemctl,T1569,Linux,https://attack.mitre.org/techniques/T1569/003
+TA0002,Execution,T1574,Hijack Execution Flow,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1574
+TA0002,Execution,T1574.006,Dynamic Linker Hijacking,T1574,Linux;macOS,https://attack.mitre.org/techniques/T1574/006
+TA0002,Execution,T1574.007,Path Interception by PATH Environment Variable,T1574,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1574/007
+TA0002,Execution,T1674,Input Injection,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1674
+TA0003,Persistence,T1037,Boot or Logon Initialization Scripts,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1037
+TA0003,Persistence,T1037.004,RC Scripts,T1037,ESXi;Linux;Network Devices;macOS,https://attack.mitre.org/techniques/T1037/004
+TA0003,Persistence,T1053,Scheduled Task/Job,,Containers;ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1053
+TA0003,Persistence,T1053.002,At,T1053,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1053/002
+TA0003,Persistence,T1053.003,Cron,T1053,ESXi;Linux;macOS,https://attack.mitre.org/techniques/T1053/003
+TA0003,Persistence,T1053.006,Systemd Timers,T1053,Linux,https://attack.mitre.org/techniques/T1053/006
+TA0003,Persistence,T1078,Valid Accounts,,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1078
+TA0003,Persistence,T1078.001,Default Accounts,T1078,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1078/001
+TA0003,Persistence,T1078.002,Domain Accounts,T1078,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1078/002
+TA0003,Persistence,T1078.003,Local Accounts,T1078,Containers;ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1078/003
+TA0003,Persistence,T1098,Account Manipulation,,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1098
+TA0003,Persistence,T1098.004,SSH Authorized Keys,T1098,ESXi;IaaS;Linux;Network Devices;macOS,https://attack.mitre.org/techniques/T1098/004
+TA0003,Persistence,T1098.007,Additional Local or Domain Groups,T1098,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1098/007
+TA0003,Persistence,T1133,External Remote Services,,Containers;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1133
+TA0003,Persistence,T1136,Create Account,,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1136
+TA0003,Persistence,T1136.001,Local Account,T1136,Containers;ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1136/001
+TA0003,Persistence,T1136.002,Domain Account,T1136,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1136/002
+TA0003,Persistence,T1176,Software Extensions,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1176
+TA0003,Persistence,T1176.001,Browser Extensions,T1176,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1176/001
+TA0003,Persistence,T1176.002,IDE Extensions,T1176,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1176/002
+TA0003,Persistence,T1205,Traffic Signaling,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1205
+TA0003,Persistence,T1205.001,Port Knocking,T1205,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1205/001
+TA0003,Persistence,T1205.002,Socket Filters,T1205,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1205/002
+TA0003,Persistence,T1505,Server Software Component,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1505
+TA0003,Persistence,T1505.001,SQL Stored Procedures,T1505,Linux;Windows,https://attack.mitre.org/techniques/T1505/001
+TA0003,Persistence,T1505.002,Transport Agent,T1505,Linux;Windows,https://attack.mitre.org/techniques/T1505/002
+TA0003,Persistence,T1505.003,Web Shell,T1505,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1505/003
+TA0003,Persistence,T1542,Pre-OS Boot,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1542
+TA0003,Persistence,T1542.002,Component Firmware,T1542,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1542/002
+TA0003,Persistence,T1542.003,Bootkit,T1542,Linux;Windows,https://attack.mitre.org/techniques/T1542/003
+TA0003,Persistence,T1543,Create or Modify System Process,,Containers;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1543
+TA0003,Persistence,T1543.002,Systemd Service,T1543,Linux,https://attack.mitre.org/techniques/T1543/002
+TA0003,Persistence,T1546,Event Triggered Execution,,IaaS;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1546
+TA0003,Persistence,T1546.004,Unix Shell Configuration Modification,T1546,Linux;macOS,https://attack.mitre.org/techniques/T1546/004
+TA0003,Persistence,T1546.005,Trap,T1546,Linux;macOS,https://attack.mitre.org/techniques/T1546/005
+TA0003,Persistence,T1546.016,Installer Packages,T1546,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1546/016
+TA0003,Persistence,T1546.017,Udev Rules,T1546,Linux,https://attack.mitre.org/techniques/T1546/017
+TA0003,Persistence,T1546.018,Python Startup Hooks,T1546,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1546/018
+TA0003,Persistence,T1547,Boot or Logon Autostart Execution,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1547
+TA0003,Persistence,T1547.006,Kernel Modules and Extensions,T1547,Linux;macOS,https://attack.mitre.org/techniques/T1547/006
+TA0003,Persistence,T1547.013,XDG Autostart Entries,T1547,Linux,https://attack.mitre.org/techniques/T1547/013
+TA0003,Persistence,T1554,Compromise Host Software Binary,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1554
+TA0003,Persistence,T1556,Modify Authentication Process,,IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1556
+TA0003,Persistence,T1556.003,Pluggable Authentication Modules,T1556,Linux;macOS,https://attack.mitre.org/techniques/T1556/003
+TA0003,Persistence,T1556.006,Multi-Factor Authentication,T1556,IaaS;Identity Provider;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1556/006
+TA0003,Persistence,T1653,Power Settings,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1653
+TA0003,Persistence,T1668,Exclusive Control,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1668
+TA0004,Privilege Escalation,T1037,Boot or Logon Initialization Scripts,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1037
+TA0004,Privilege Escalation,T1037.004,RC Scripts,T1037,ESXi;Linux;Network Devices;macOS,https://attack.mitre.org/techniques/T1037/004
+TA0004,Privilege Escalation,T1053,Scheduled Task/Job,,Containers;ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1053
+TA0004,Privilege Escalation,T1053.002,At,T1053,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1053/002
+TA0004,Privilege Escalation,T1053.003,Cron,T1053,ESXi;Linux;macOS,https://attack.mitre.org/techniques/T1053/003
+TA0004,Privilege Escalation,T1053.006,Systemd Timers,T1053,Linux,https://attack.mitre.org/techniques/T1053/006
+TA0004,Privilege Escalation,T1055,Process Injection,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1055
+TA0004,Privilege Escalation,T1055.008,Ptrace System Calls,T1055,Linux,https://attack.mitre.org/techniques/T1055/008
+TA0004,Privilege Escalation,T1055.009,Proc Memory,T1055,Linux,https://attack.mitre.org/techniques/T1055/009
+TA0004,Privilege Escalation,T1055.014,VDSO Hijacking,T1055,Linux,https://attack.mitre.org/techniques/T1055/014
+TA0004,Privilege Escalation,T1068,Exploitation for Privilege Escalation,,Containers;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1068
+TA0004,Privilege Escalation,T1078,Valid Accounts,,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1078
+TA0004,Privilege Escalation,T1078.001,Default Accounts,T1078,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1078/001
+TA0004,Privilege Escalation,T1078.002,Domain Accounts,T1078,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1078/002
+TA0004,Privilege Escalation,T1078.003,Local Accounts,T1078,Containers;ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1078/003
+TA0004,Privilege Escalation,T1098,Account Manipulation,,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1098
+TA0004,Privilege Escalation,T1098.004,SSH Authorized Keys,T1098,ESXi;IaaS;Linux;Network Devices;macOS,https://attack.mitre.org/techniques/T1098/004
+TA0004,Privilege Escalation,T1098.007,Additional Local or Domain Groups,T1098,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1098/007
+TA0004,Privilege Escalation,T1543,Create or Modify System Process,,Containers;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1543
+TA0004,Privilege Escalation,T1543.002,Systemd Service,T1543,Linux,https://attack.mitre.org/techniques/T1543/002
+TA0004,Privilege Escalation,T1546,Event Triggered Execution,,IaaS;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1546
+TA0004,Privilege Escalation,T1546.004,Unix Shell Configuration Modification,T1546,Linux;macOS,https://attack.mitre.org/techniques/T1546/004
+TA0004,Privilege Escalation,T1546.005,Trap,T1546,Linux;macOS,https://attack.mitre.org/techniques/T1546/005
+TA0004,Privilege Escalation,T1546.016,Installer Packages,T1546,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1546/016
+TA0004,Privilege Escalation,T1546.017,Udev Rules,T1546,Linux,https://attack.mitre.org/techniques/T1546/017
+TA0004,Privilege Escalation,T1546.018,Python Startup Hooks,T1546,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1546/018
+TA0004,Privilege Escalation,T1547,Boot or Logon Autostart Execution,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1547
+TA0004,Privilege Escalation,T1547.006,Kernel Modules and Extensions,T1547,Linux;macOS,https://attack.mitre.org/techniques/T1547/006
+TA0004,Privilege Escalation,T1547.013,XDG Autostart Entries,T1547,Linux,https://attack.mitre.org/techniques/T1547/013
+TA0004,Privilege Escalation,T1548,Abuse Elevation Control Mechanism,,IaaS;Identity Provider;Linux;Office Suite;Windows;macOS,https://attack.mitre.org/techniques/T1548
+TA0004,Privilege Escalation,T1548.001,Setuid and Setgid,T1548,Linux;macOS,https://attack.mitre.org/techniques/T1548/001
+TA0004,Privilege Escalation,T1548.003,Sudo and Sudo Caching,T1548,Linux;macOS,https://attack.mitre.org/techniques/T1548/003
+TA0004,Privilege Escalation,T1611,Escape to Host,,Containers;ESXi;Linux;Windows,https://attack.mitre.org/techniques/T1611
+TA0005,Stealth,T1014,Rootkit,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1014
+TA0005,Stealth,T1027,Obfuscated Files or Information,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1027
+TA0005,Stealth,T1027.001,Binary Padding,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/001
+TA0005,Stealth,T1027.002,Software Packing,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/002
+TA0005,Stealth,T1027.003,Steganography,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/003
+TA0005,Stealth,T1027.004,Compile After Delivery,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/004
+TA0005,Stealth,T1027.005,Indicator Removal from Tools,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/005
+TA0005,Stealth,T1027.006,HTML Smuggling,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/006
+TA0005,Stealth,T1027.008,Stripped Payloads,T1027,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1027/008
+TA0005,Stealth,T1027.009,Embedded Payloads,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/009
+TA0005,Stealth,T1027.010,Command Obfuscation,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/010
+TA0005,Stealth,T1027.011,Fileless Storage,T1027,Linux;Windows,https://attack.mitre.org/techniques/T1027/011
+TA0005,Stealth,T1027.013,Encrypted/Encoded File,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/013
+TA0005,Stealth,T1027.014,Polymorphic Code,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/014
+TA0005,Stealth,T1027.015,Compression,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/015
+TA0005,Stealth,T1027.016,Junk Code Insertion,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/016
+TA0005,Stealth,T1027.017,SVG Smuggling,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/017
+TA0005,Stealth,T1027.018,Invisible Unicode,T1027,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1027/018
+TA0005,Stealth,T1036,Masquerading,,Containers;ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1036
+TA0005,Stealth,T1036.002,Right-to-Left Override,T1036,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1036/002
+TA0005,Stealth,T1036.003,Rename Legitimate Utilities,T1036,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1036/003
+TA0005,Stealth,T1036.004,Masquerade Task or Service,T1036,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1036/004
+TA0005,Stealth,T1036.005,Match Legitimate Resource Name or Location,T1036,Containers;ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1036/005
+TA0005,Stealth,T1036.006,Space after Filename,T1036,Linux;macOS,https://attack.mitre.org/techniques/T1036/006
+TA0005,Stealth,T1036.008,Masquerade File Type,T1036,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1036/008
+TA0005,Stealth,T1036.009,Break Process Trees,T1036,Linux;macOS,https://attack.mitre.org/techniques/T1036/009
+TA0005,Stealth,T1036.010,Masquerade Account Name,T1036,Containers;IaaS;Identity Provider;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1036/010
+TA0005,Stealth,T1036.011,Overwrite Process Arguments,T1036,Linux,https://attack.mitre.org/techniques/T1036/011
+TA0005,Stealth,T1036.012,Browser Fingerprint,T1036,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1036/012
+TA0005,Stealth,T1055,Process Injection,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1055
+TA0005,Stealth,T1055.008,Ptrace System Calls,T1055,Linux,https://attack.mitre.org/techniques/T1055/008
+TA0005,Stealth,T1055.009,Proc Memory,T1055,Linux,https://attack.mitre.org/techniques/T1055/009
+TA0005,Stealth,T1055.014,VDSO Hijacking,T1055,Linux,https://attack.mitre.org/techniques/T1055/014
+TA0005,Stealth,T1070,Indicator Removal,,Containers;ESXi;Linux;Network Devices;Office Suite;Windows;macOS,https://attack.mitre.org/techniques/T1070
+TA0005,Stealth,T1070.003,Clear Command History,T1070,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1070/003
+TA0005,Stealth,T1070.004,File Deletion,T1070,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1070/004
+TA0005,Stealth,T1070.006,Timestomp,T1070,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1070/006
+TA0005,Stealth,T1070.007,Clear Network Connection History and Configurations,T1070,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1070/007
+TA0005,Stealth,T1070.008,Clear Mailbox Data,T1070,Linux;Office Suite;Windows;macOS,https://attack.mitre.org/techniques/T1070/008
+TA0005,Stealth,T1070.009,Clear Persistence,T1070,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1070/009
+TA0005,Stealth,T1070.010,Relocate Malware,T1070,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1070/010
+TA0005,Stealth,T1078,Valid Accounts,,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1078
+TA0005,Stealth,T1078.001,Default Accounts,T1078,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1078/001
+TA0005,Stealth,T1078.002,Domain Accounts,T1078,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1078/002
+TA0005,Stealth,T1078.003,Local Accounts,T1078,Containers;ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1078/003
+TA0005,Stealth,T1140,Deobfuscate/Decode Files or Information,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1140
+TA0005,Stealth,T1205,Traffic Signaling,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1205
+TA0005,Stealth,T1205.001,Port Knocking,T1205,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1205/001
+TA0005,Stealth,T1205.002,Socket Filters,T1205,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1205/002
+TA0005,Stealth,T1211,Exploitation for Stealth,,IaaS;Linux;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1211
+TA0005,Stealth,T1218,System Binary Proxy Execution,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1218
+TA0005,Stealth,T1218.015,Electron Applications,T1218,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1218/015
+TA0005,Stealth,T1480,Execution Guardrails,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1480
+TA0005,Stealth,T1480.001,Environmental Keying,T1480,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1480/001
+TA0005,Stealth,T1480.002,Mutual Exclusion,T1480,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1480/002
+TA0005,Stealth,T1497,Virtualization/Sandbox Evasion,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1497
+TA0005,Stealth,T1497.001,System Checks,T1497,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1497/001
+TA0005,Stealth,T1497.002,User Activity Based Checks,T1497,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1497/002
+TA0005,Stealth,T1497.003,Time Based Checks,T1497,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1497/003
+TA0005,Stealth,T1542,Pre-OS Boot,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1542
+TA0005,Stealth,T1542.002,Component Firmware,T1542,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1542/002
+TA0005,Stealth,T1542.003,Bootkit,T1542,Linux;Windows,https://attack.mitre.org/techniques/T1542/003
+TA0005,Stealth,T1564,Hide Artifacts,,ESXi;Linux;Office Suite;Windows;macOS,https://attack.mitre.org/techniques/T1564
+TA0005,Stealth,T1564.001,Hidden Files and Directories,T1564,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1564/001
+TA0005,Stealth,T1564.002,Hidden Users,T1564,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1564/002
+TA0005,Stealth,T1564.003,Hidden Window,T1564,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1564/003
+TA0005,Stealth,T1564.005,Hidden File System,T1564,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1564/005
+TA0005,Stealth,T1564.006,Run Virtual Instance,T1564,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1564/006
+TA0005,Stealth,T1564.007,VBA Stomping,T1564,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1564/007
+TA0005,Stealth,T1564.008,Email Hiding Rules,T1564,Linux;Office Suite;Windows;macOS,https://attack.mitre.org/techniques/T1564/008
+TA0005,Stealth,T1564.011,Ignore Process Interrupts,T1564,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1564/011
+TA0005,Stealth,T1564.012,File/Path Exclusions,T1564,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1564/012
+TA0005,Stealth,T1564.013,Bind Mounts,T1564,Linux,https://attack.mitre.org/techniques/T1564/013
+TA0005,Stealth,T1564.014,Extended Attributes,T1564,Linux;macOS,https://attack.mitre.org/techniques/T1564/014
+TA0005,Stealth,T1574,Hijack Execution Flow,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1574
+TA0005,Stealth,T1574.006,Dynamic Linker Hijacking,T1574,Linux;macOS,https://attack.mitre.org/techniques/T1574/006
+TA0005,Stealth,T1574.007,Path Interception by PATH Environment Variable,T1574,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1574/007
+TA0005,Stealth,T1620,Reflective Code Loading,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1620
+TA0005,Stealth,T1622,Debugger Evasion,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1622
+TA0005,Stealth,T1678,Delay Execution,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1678
+TA0005,Stealth,T1684,Social Engineering,,Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1684
+TA0005,Stealth,T1684.001,Impersonation,T1684,Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1684/001
+TA0005,Stealth,T1684.002,Email Spoofing,T1684,Linux;Office Suite;Windows;macOS,https://attack.mitre.org/techniques/T1684/002
+TA0112,Defense Impairment,T1222,File and Directory Permissions Modification,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1222
+TA0112,Defense Impairment,T1222.002,Linux and Mac Permissions,T1222,Linux;macOS,https://attack.mitre.org/techniques/T1222/002
+TA0112,Defense Impairment,T1553,Subvert Trust Controls,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1553
+TA0112,Defense Impairment,T1553.004,Install Root Certificate,T1553,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1553/004
+TA0112,Defense Impairment,T1556,Modify Authentication Process,,IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1556
+TA0112,Defense Impairment,T1556.003,Pluggable Authentication Modules,T1556,Linux;macOS,https://attack.mitre.org/techniques/T1556/003
+TA0112,Defense Impairment,T1556.006,Multi-Factor Authentication,T1556,IaaS;Identity Provider;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1556/006
+TA0112,Defense Impairment,T1685,Disable or Modify Tools,,Containers;ESXi;IaaS;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1685
+TA0112,Defense Impairment,T1685.003,Modify or Spoof Tool UI,T1685,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1685/003
+TA0112,Defense Impairment,T1685.004,Disable or Modify Linux Audit System Log,T1685,Linux,https://attack.mitre.org/techniques/T1685/004
+TA0112,Defense Impairment,T1685.006,Clear Linux or Mac System Logs,T1685,Linux;macOS,https://attack.mitre.org/techniques/T1685/006
+TA0112,Defense Impairment,T1686,Disable or Modify System Firewall,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1686
+TA0112,Defense Impairment,T1687,Exploitation for Defense Impairment,,IaaS;Linux;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1687
+TA0112,Defense Impairment,T1689,Downgrade Attack,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1689
+TA0112,Defense Impairment,T1690,Prevent Command History Logging,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1690
+TA0006,Credential Access,T1003,OS Credential Dumping,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1003
+TA0006,Credential Access,T1003.005,Cached Domain Credentials,T1003,Linux;Windows,https://attack.mitre.org/techniques/T1003/005
+TA0006,Credential Access,T1003.007,Proc Filesystem,T1003,Linux,https://attack.mitre.org/techniques/T1003/007
+TA0006,Credential Access,T1003.008,/etc/passwd and /etc/shadow,T1003,Linux,https://attack.mitre.org/techniques/T1003/008
+TA0006,Credential Access,T1040,Network Sniffing,,IaaS;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1040
+TA0006,Credential Access,T1056,Input Capture,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1056
+TA0006,Credential Access,T1056.001,Keylogging,T1056,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1056/001
+TA0006,Credential Access,T1056.002,GUI Input Capture,T1056,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1056/002
+TA0006,Credential Access,T1056.003,Web Portal Capture,T1056,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1056/003
+TA0006,Credential Access,T1056.004,Credential API Hooking,T1056,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1056/004
+TA0006,Credential Access,T1110,Brute Force,,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1110
+TA0006,Credential Access,T1110.001,Password Guessing,T1110,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1110/001
+TA0006,Credential Access,T1110.002,Password Cracking,T1110,Identity Provider;Linux;Network Devices;Office Suite;Windows;macOS,https://attack.mitre.org/techniques/T1110/002
+TA0006,Credential Access,T1110.003,Password Spraying,T1110,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1110/003
+TA0006,Credential Access,T1110.004,Credential Stuffing,T1110,Containers;ESXi;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1110/004
+TA0006,Credential Access,T1111,Multi-Factor Authentication Interception,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1111
+TA0006,Credential Access,T1212,Exploitation for Credential Access,,Identity Provider;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1212
+TA0006,Credential Access,T1539,Steal Web Session Cookie,,Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1539
+TA0006,Credential Access,T1552,Unsecured Credentials,,Containers;IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1552
+TA0006,Credential Access,T1552.001,Credentials In Files,T1552,Containers;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1552/001
+TA0006,Credential Access,T1552.003,Shell History,T1552,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1552/003
+TA0006,Credential Access,T1552.004,Private Keys,T1552,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1552/004
+TA0006,Credential Access,T1555,Credentials from Password Stores,,IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1555
+TA0006,Credential Access,T1555.002,Securityd Memory,T1555,Linux;macOS,https://attack.mitre.org/techniques/T1555/002
+TA0006,Credential Access,T1555.003,Credentials from Web Browsers,T1555,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1555/003
+TA0006,Credential Access,T1555.005,Password Managers,T1555,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1555/005
+TA0006,Credential Access,T1556,Modify Authentication Process,,IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1556
+TA0006,Credential Access,T1556.003,Pluggable Authentication Modules,T1556,Linux;macOS,https://attack.mitre.org/techniques/T1556/003
+TA0006,Credential Access,T1556.006,Multi-Factor Authentication,T1556,IaaS;Identity Provider;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1556/006
+TA0006,Credential Access,T1557,Adversary-in-the-Middle,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1557
+TA0006,Credential Access,T1557.002,ARP Cache Poisoning,T1557,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1557/002
+TA0006,Credential Access,T1557.003,DHCP Spoofing,T1557,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1557/003
+TA0006,Credential Access,T1558,Steal or Forge Kerberos Tickets,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1558
+TA0006,Credential Access,T1558.005,Ccache Files,T1558,Linux;macOS,https://attack.mitre.org/techniques/T1558/005
+TA0006,Credential Access,T1606,Forge Web Credentials,,IaaS;Identity Provider;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1606
+TA0006,Credential Access,T1606.001,Web Cookies,T1606,IaaS;Linux;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1606/001
+TA0006,Credential Access,T1621,Multi-Factor Authentication Request Generation,,IaaS;Identity Provider;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1621
+TA0006,Credential Access,T1649,Steal or Forge Authentication Certificates,,Identity Provider;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1649
+TA0007,Discovery,T1007,System Service Discovery,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1007
+TA0007,Discovery,T1010,Application Window Discovery,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1010
+TA0007,Discovery,T1016,System Network Configuration Discovery,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1016
+TA0007,Discovery,T1016.001,Internet Connection Discovery,T1016,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1016/001
+TA0007,Discovery,T1016.002,Wi-Fi Discovery,T1016,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1016/002
+TA0007,Discovery,T1018,Remote System Discovery,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1018
+TA0007,Discovery,T1033,System Owner/User Discovery,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1033
+TA0007,Discovery,T1040,Network Sniffing,,IaaS;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1040
+TA0007,Discovery,T1046,Network Service Discovery,,Containers;IaaS;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1046
+TA0007,Discovery,T1049,System Network Connections Discovery,,ESXi;IaaS;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1049
+TA0007,Discovery,T1057,Process Discovery,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1057
+TA0007,Discovery,T1069,Permission Groups Discovery,,Containers;IaaS;Identity Provider;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1069
+TA0007,Discovery,T1069.001,Local Groups,T1069,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1069/001
+TA0007,Discovery,T1069.002,Domain Groups,T1069,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1069/002
+TA0007,Discovery,T1082,System Information Discovery,,ESXi;IaaS;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1082
+TA0007,Discovery,T1083,File and Directory Discovery,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1083
+TA0007,Discovery,T1087,Account Discovery,,ESXi;IaaS;Identity Provider;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1087
+TA0007,Discovery,T1087.001,Local Account,T1087,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1087/001
+TA0007,Discovery,T1087.002,Domain Account,T1087,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1087/002
+TA0007,Discovery,T1120,Peripheral Device Discovery,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1120
+TA0007,Discovery,T1124,System Time Discovery,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1124
+TA0007,Discovery,T1135,Network Share Discovery,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1135
+TA0007,Discovery,T1201,Password Policy Discovery,,IaaS;Identity Provider;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1201
+TA0007,Discovery,T1217,Browser Information Discovery,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1217
+TA0007,Discovery,T1497,Virtualization/Sandbox Evasion,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1497
+TA0007,Discovery,T1497.001,System Checks,T1497,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1497/001
+TA0007,Discovery,T1497.002,User Activity Based Checks,T1497,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1497/002
+TA0007,Discovery,T1497.003,Time Based Checks,T1497,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1497/003
+TA0007,Discovery,T1518,Software Discovery,,ESXi;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1518
+TA0007,Discovery,T1518.001,Security Software Discovery,T1518,IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1518/001
+TA0007,Discovery,T1518.002,Backup Software Discovery,T1518,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1518/002
+TA0007,Discovery,T1614,System Location Discovery,,IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1614
+TA0007,Discovery,T1614.001,System Language Discovery,T1614,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1614/001
+TA0007,Discovery,T1622,Debugger Evasion,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1622
+TA0007,Discovery,T1652,Device Driver Discovery,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1652
+TA0007,Discovery,T1654,Log Enumeration,,ESXi;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1654
+TA0007,Discovery,T1673,Virtual Machine Discovery,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1673
+TA0007,Discovery,T1680,Local Storage Discovery,,ESXi;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1680
+TA0008,Lateral Movement,T1021,Remote Services,,ESXi;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1021
+TA0008,Lateral Movement,T1021.004,SSH,T1021,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1021/004
+TA0008,Lateral Movement,T1021.005,VNC,T1021,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1021/005
+TA0008,Lateral Movement,T1072,Software Deployment Tools,,Linux;Network Devices;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1072
+TA0008,Lateral Movement,T1080,Taint Shared Content,,Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1080
+TA0008,Lateral Movement,T1210,Exploitation of Remote Services,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1210
+TA0008,Lateral Movement,T1534,Internal Spearphishing,,Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1534
+TA0008,Lateral Movement,T1550,Use Alternate Authentication Material,,Containers;IaaS;Identity Provider;Linux;Office Suite;SaaS;Windows,https://attack.mitre.org/techniques/T1550
+TA0008,Lateral Movement,T1563,Remote Service Session Hijacking,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1563
+TA0008,Lateral Movement,T1563.001,SSH Hijacking,T1563,Linux;macOS,https://attack.mitre.org/techniques/T1563/001
+TA0008,Lateral Movement,T1570,Lateral Tool Transfer,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1570
+TA0009,Collection,T1005,Data from Local System,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1005
+TA0009,Collection,T1025,Data from Removable Media,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1025
+TA0009,Collection,T1039,Data from Network Shared Drive,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1039
+TA0009,Collection,T1056,Input Capture,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1056
+TA0009,Collection,T1056.001,Keylogging,T1056,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1056/001
+TA0009,Collection,T1056.002,GUI Input Capture,T1056,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1056/002
+TA0009,Collection,T1056.003,Web Portal Capture,T1056,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1056/003
+TA0009,Collection,T1056.004,Credential API Hooking,T1056,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1056/004
+TA0009,Collection,T1074,Data Staged,,ESXi;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1074
+TA0009,Collection,T1074.001,Local Data Staging,T1074,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1074/001
+TA0009,Collection,T1074.002,Remote Data Staging,T1074,ESXi;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1074/002
+TA0009,Collection,T1113,Screen Capture,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1113
+TA0009,Collection,T1114,Email Collection,,Linux;Office Suite;Windows;macOS,https://attack.mitre.org/techniques/T1114
+TA0009,Collection,T1114.003,Email Forwarding Rule,T1114,Linux;Office Suite;Windows;macOS,https://attack.mitre.org/techniques/T1114/003
+TA0009,Collection,T1115,Clipboard Data,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1115
+TA0009,Collection,T1119,Automated Collection,,IaaS;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1119
+TA0009,Collection,T1123,Audio Capture,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1123
+TA0009,Collection,T1125,Video Capture,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1125
+TA0009,Collection,T1213,Data from Information Repositories,,IaaS;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1213
+TA0009,Collection,T1213.006,Databases,T1213,IaaS;Linux;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1213/006
+TA0009,Collection,T1557,Adversary-in-the-Middle,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1557
+TA0009,Collection,T1557.002,ARP Cache Poisoning,T1557,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1557/002
+TA0009,Collection,T1557.003,DHCP Spoofing,T1557,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1557/003
+TA0009,Collection,T1560,Archive Collected Data,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1560
+TA0009,Collection,T1560.001,Archive via Utility,T1560,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1560/001
+TA0009,Collection,T1560.002,Archive via Library,T1560,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1560/002
+TA0009,Collection,T1560.003,Archive via Custom Method,T1560,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1560/003
+TA0011,Command and Control,T1001,Data Obfuscation,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1001
+TA0011,Command and Control,T1001.001,Junk Data,T1001,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1001/001
+TA0011,Command and Control,T1001.002,Steganography,T1001,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1001/002
+TA0011,Command and Control,T1001.003,Protocol or Service Impersonation,T1001,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1001/003
+TA0011,Command and Control,T1008,Fallback Channels,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1008
+TA0011,Command and Control,T1071,Application Layer Protocol,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1071
+TA0011,Command and Control,T1071.001,Web Protocols,T1071,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1071/001
+TA0011,Command and Control,T1071.002,File Transfer Protocols,T1071,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1071/002
+TA0011,Command and Control,T1071.003,Mail Protocols,T1071,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1071/003
+TA0011,Command and Control,T1071.004,DNS,T1071,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1071/004
+TA0011,Command and Control,T1071.005,Publish/Subscribe Protocols,T1071,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1071/005
+TA0011,Command and Control,T1090,Proxy,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1090
+TA0011,Command and Control,T1090.001,Internal Proxy,T1090,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1090/001
+TA0011,Command and Control,T1090.002,External Proxy,T1090,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1090/002
+TA0011,Command and Control,T1090.003,Multi-hop Proxy,T1090,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1090/003
+TA0011,Command and Control,T1090.004,Domain Fronting,T1090,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1090/004
+TA0011,Command and Control,T1092,Communication Through Removable Media,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1092
+TA0011,Command and Control,T1095,Non-Application Layer Protocol,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1095
+TA0011,Command and Control,T1102,Web Service,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1102
+TA0011,Command and Control,T1102.001,Dead Drop Resolver,T1102,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1102/001
+TA0011,Command and Control,T1102.002,Bidirectional Communication,T1102,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1102/002
+TA0011,Command and Control,T1102.003,One-Way Communication,T1102,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1102/003
+TA0011,Command and Control,T1104,Multi-Stage Channels,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1104
+TA0011,Command and Control,T1105,Ingress Tool Transfer,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1105
+TA0011,Command and Control,T1132,Data Encoding,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1132
+TA0011,Command and Control,T1132.001,Standard Encoding,T1132,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1132/001
+TA0011,Command and Control,T1132.002,Non-Standard Encoding,T1132,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1132/002
+TA0011,Command and Control,T1205,Traffic Signaling,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1205
+TA0011,Command and Control,T1205.001,Port Knocking,T1205,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1205/001
+TA0011,Command and Control,T1205.002,Socket Filters,T1205,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1205/002
+TA0011,Command and Control,T1219,Remote Access Tools,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1219
+TA0011,Command and Control,T1219.001,IDE Tunneling,T1219,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1219/001
+TA0011,Command and Control,T1219.002,Remote Desktop Software,T1219,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1219/002
+TA0011,Command and Control,T1219.003,Remote Access Hardware,T1219,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1219/003
+TA0011,Command and Control,T1568,Dynamic Resolution,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1568
+TA0011,Command and Control,T1568.001,Fast Flux DNS,T1568,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1568/001
+TA0011,Command and Control,T1568.002,Domain Generation Algorithms,T1568,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1568/002
+TA0011,Command and Control,T1568.003,DNS Calculation,T1568,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1568/003
+TA0011,Command and Control,T1571,Non-Standard Port,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1571
+TA0011,Command and Control,T1572,Protocol Tunneling,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1572
+TA0011,Command and Control,T1573,Encrypted Channel,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1573
+TA0011,Command and Control,T1573.001,Symmetric Cryptography,T1573,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1573/001
+TA0011,Command and Control,T1573.002,Asymmetric Cryptography,T1573,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1573/002
+TA0011,Command and Control,T1659,Content Injection,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1659
+TA0011,Command and Control,T1665,Hide Infrastructure,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1665
+TA0010,Exfiltration,T1011,Exfiltration Over Other Network Medium,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1011
+TA0010,Exfiltration,T1011.001,Exfiltration Over Bluetooth,T1011,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1011/001
+TA0010,Exfiltration,T1020,Automated Exfiltration,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1020
+TA0010,Exfiltration,T1029,Scheduled Transfer,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1029
+TA0010,Exfiltration,T1030,Data Transfer Size Limits,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1030
+TA0010,Exfiltration,T1041,Exfiltration Over C2 Channel,,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1041
+TA0010,Exfiltration,T1048,Exfiltration Over Alternative Protocol,,ESXi;IaaS;Linux;Network Devices;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1048
+TA0010,Exfiltration,T1048.001,Exfiltration Over Symmetric Encrypted Non-C2 Protocol,T1048,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1048/001
+TA0010,Exfiltration,T1048.002,Exfiltration Over Asymmetric Encrypted Non-C2 Protocol,T1048,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1048/002
+TA0010,Exfiltration,T1048.003,Exfiltration Over Unencrypted Non-C2 Protocol,T1048,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1048/003
+TA0010,Exfiltration,T1052,Exfiltration Over Physical Medium,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1052
+TA0010,Exfiltration,T1052.001,Exfiltration over USB,T1052,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1052/001
+TA0010,Exfiltration,T1567,Exfiltration Over Web Service,,ESXi;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1567
+TA0010,Exfiltration,T1567.001,Exfiltration to Code Repository,T1567,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1567/001
+TA0010,Exfiltration,T1567.002,Exfiltration to Cloud Storage,T1567,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1567/002
+TA0010,Exfiltration,T1567.003,Exfiltration to Text Storage Sites,T1567,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1567/003
+TA0010,Exfiltration,T1567.004,Exfiltration Over Webhook,T1567,ESXi;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1567/004
+TA0040,Impact,T1485,Data Destruction,,Containers;ESXi;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1485
+TA0040,Impact,T1486,Data Encrypted for Impact,,ESXi;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1486
+TA0040,Impact,T1489,Service Stop,,ESXi;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1489
+TA0040,Impact,T1490,Inhibit System Recovery,,Containers;ESXi;IaaS;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1490
+TA0040,Impact,T1491,Defacement,,ESXi;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1491
+TA0040,Impact,T1491.001,Internal Defacement,T1491,ESXi;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1491/001
+TA0040,Impact,T1491.002,External Defacement,T1491,IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1491/002
+TA0040,Impact,T1495,Firmware Corruption,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1495
+TA0040,Impact,T1496,Resource Hijacking,,Containers;IaaS;Linux;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1496
+TA0040,Impact,T1496.001,Compute Hijacking,T1496,Containers;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1496/001
+TA0040,Impact,T1496.002,Bandwidth Hijacking,T1496,Containers;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1496/002
+TA0040,Impact,T1498,Network Denial of Service,,Containers;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1498
+TA0040,Impact,T1498.001,Direct Network Flood,T1498,IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1498/001
+TA0040,Impact,T1498.002,Reflection Amplification,T1498,IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1498/002
+TA0040,Impact,T1499,Endpoint Denial of Service,,Containers;IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1499
+TA0040,Impact,T1499.001,OS Exhaustion Flood,T1499,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1499/001
+TA0040,Impact,T1499.002,Service Exhaustion Flood,T1499,IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1499/002
+TA0040,Impact,T1499.003,Application Exhaustion Flood,T1499,IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1499/003
+TA0040,Impact,T1499.004,Application or System Exploitation,T1499,IaaS;Linux;Windows;macOS,https://attack.mitre.org/techniques/T1499/004
+TA0040,Impact,T1529,System Shutdown/Reboot,,ESXi;Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1529
+TA0040,Impact,T1531,Account Access Removal,,ESXi;IaaS;Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1531
+TA0040,Impact,T1561,Disk Wipe,,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1561
+TA0040,Impact,T1561.001,Disk Content Wipe,T1561,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1561/001
+TA0040,Impact,T1561.002,Disk Structure Wipe,T1561,Linux;Network Devices;Windows;macOS,https://attack.mitre.org/techniques/T1561/002
+TA0040,Impact,T1565,Data Manipulation,,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1565
+TA0040,Impact,T1565.001,Stored Data Manipulation,T1565,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1565/001
+TA0040,Impact,T1565.002,Transmitted Data Manipulation,T1565,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1565/002
+TA0040,Impact,T1565.003,Runtime Data Manipulation,T1565,Linux;Windows;macOS,https://attack.mitre.org/techniques/T1565/003
+TA0040,Impact,T1657,Financial Theft,,Linux;Office Suite;SaaS;Windows;macOS,https://attack.mitre.org/techniques/T1657
+TA0040,Impact,T1667,Email Bombing,,Linux;Office Suite;Windows;macOS,https://attack.mitre.org/techniques/T1667
