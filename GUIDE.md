@@ -100,7 +100,7 @@ This makes a folder **next to** `attack-lab`, about 500 MB. It takes the exact v
 
 | Folder | What it is | Made by |
 |---|---|---|
-| `sigma` | About 3,300 rules in a format that works with any product | the Sigma community |
+| `sigma` | About 3,800 rules in a format that works with any product | the Sigma community |
 | `detection-rules` | About 2,500 rules for Elastic | Elastic |
 | `security_content` | About 2,300 rules for Splunk | Splunk |
 | `lolrmm` | 358 remote-control tools and how to recognize them | the LOLRMM project |
@@ -366,7 +366,7 @@ python3 ask/case_file.py --run logs/run-a --rules ../rules --out case.md
 ```
 
 ```
-The server has read 8149 rules: {'sigma': 3352, 'splunk_escu': 2267, 'elastic': 2530}
+The server has read 8624 rules: {'sigma': 3827, 'splunk_escu': 2267, 'elastic': 2530}
 Wrote case.md
 ```
 

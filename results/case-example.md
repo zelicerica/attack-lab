@@ -5,7 +5,7 @@ Fired at **137 s** with 162 points and 11 stages.
 ## Before you cut anything off
 
 - **7** strong clues came before the alarm.
-- For **3** of them the rule's own author names an ordinary cause.
+- For **4** of them the rule's own author names an ordinary cause.
 - For **0** of them an Elastic rule for the same technique already makes an exception for the product at work.
 - Who was at the keyboard: **root** (4), **Administrator** (1), **maya** (1), **webadmin** (1).
 
@@ -80,7 +80,7 @@ Started by: `sudo chmod u+xs /tmp/evilBinary`
 sh -c echo "echo '*/5     *       *       *       *       root    echo "Hello from Atomic Red Team"' > /tmp/atomic.log" > /etc/cron.d/persistevil
 ```
 
-- The author says about innocent causes: nothing. Be careful: that is a gap in the rule, not a sign of guilt.
+- The author says about innocent causes: Installing programs that clean up or update themselves
 - Other rules for this technique: 12 from Elastic, 6 from Sigma, 10 from Splunk
 
 ### 7. Linux Logs Clearing Attempts
