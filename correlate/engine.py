@@ -1,4 +1,8 @@
-"""Join alarms into attack stories, in time order, the way a live system would see them."""
+"""Join alarms into attack stories, in time order, the way a live system would see them.
+
+The ideas behind it are other people's: points for a computer (risk-based alerting, from the Splunk community)
+and the kill chain (Lockheed Martin). See THIRD_PARTY.md, "Ideas we built on".
+"""
 import collections, json, os, yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))

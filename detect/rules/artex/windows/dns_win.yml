@@ -3,6 +3,8 @@ id: ce8160c4-9ae7-4604-9a07-ca39a6e0ec39
 status: experimental
 description: 'Seen in the Mizan Chain recording, where the agent sent files to a server called artex. Easy for an attacker to change.'
 author: attack-lab
+references:
+    - https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain
 logsource:
     category: dns_query
     product: windows

@@ -92,6 +92,8 @@ These tests need no internet, no lab and no recordings. They check small things,
 
 Thousands of detection rules are free. You don't have to write your own.
 
+**Where the list comes from:** the eight rule collections, and some of the folder names, come from [Michael Haag's setup guide](https://github.com/MHaggis/Security-Detections-MCP#getting-detection-content) for Security-Detections-MCP (step 9). Our script downloads the same collections straight from their makers, and adds exact versions, LOLRMM, Atomic Red Team and MITRE's data.
+
 ```bash
 tools/fetch_rules.sh ../rules
 ```
@@ -102,7 +104,7 @@ This makes a folder **next to** `attack-lab`, about 500 MB. It takes the exact v
 |---|---|---|
 | `sigma` | About 3,800 rules in a format that works with any product | the Sigma community |
 | `detection-rules` | About 2,500 rules for Elastic | Elastic |
-| `security_content` | About 2,300 rules for Splunk (Splunk ESCU) | Splunk |
+| `security_content` | About 2,300 rules for Splunk (Splunk ESCU) | the Splunk Threat Research Team. Michael Haag is named as an author on 447 of them |
 | `kql-bertjanp`, `kql-jkerai1` | About 480 hunting questions in KQL, for Microsoft Defender and Sentinel | Bert-JanP and jkerai1 on GitHub |
 | `sublime-rules`, `delivr-detections` | About 1,500 rules for bad e-mail | Sublime Security, delivr.to |
 | `cql-hub` | About 190 hunting questions for CrowdStrike (CQL) | ByteRay and its community |
@@ -351,6 +353,8 @@ Alarms per computer: build01 626, web01 255, files01 62
 | Spread | the trouble moved to another computer |
 | Theft or damage | data leaves or breaks after three other stages |
 | Kill chain | six stages, four strong, 150 points |
+
+**These ideas aren't ours.** Giving points to a computer instead of opening a case for every alarm is called *risk-based alerting*, and the Splunk community made it popular. The *kill chain* comes from Lockheed Martin. Our part is one small engine that puts them together. See [Ideas we built on](THIRD_PARTY.md#ideas-we-built-on).
 
 **Exercise:** open `correlate/rules.yml`, set `stages: 6` to `3`, and run `tell.py` again. It fires earlier. Would it now fire on `build01` too? This is the main trade in this work: **early or sure, pick one.**
 

@@ -87,6 +87,6 @@ ARTEX is a framework that lets an AI agent attack by itself. We tested on the tw
 
 ## Thanks
 
-To **Michael Haag** ([GitHub](https://github.com/MHaggis), [X](https://x.com/M_haggis), [YouTube](https://www.youtube.com/@haggis9592)) for Security-Detections-MCP and so much of LOLRMM. To SigmaHQ, Elastic, the Splunk Threat Research Team, Red Canary, MITRE, the Austrian Institute of Technology, Inria, Open Threat Research and Renzon Cruz, who share their work with everybody. ARTEX signs come from Huntress, Splunk, ThreatDefence and Renzon Cruz. Each keeps its own license: [THIRD_PARTY.md](THIRD_PARTY.md).
+To **Michael Haag** ([GitHub](https://github.com/MHaggis), [X](https://x.com/M_haggis), [YouTube](https://www.youtube.com/@haggis9592)) for Security-Detections-MCP, for the list of rule collections in his setup guide, which our download script follows, and for his work on LOLRMM and the Splunk rules. To SigmaHQ, Elastic, the Splunk Threat Research Team, Red Canary, MITRE, the Austrian Institute of Technology, Inria, Open Threat Research and Renzon Cruz, who share their work with everybody. ARTEX signs come from Huntress, Splunk, ThreatDefence and Renzon Cruz. Each keeps its own license: [THIRD_PARTY.md](THIRD_PARTY.md). That page also names the [ideas we built on](THIRD_PARTY.md#ideas-we-built-on).
 
 Made by [Erica Zelic](https://github.com/zelicerica) with Claude for **[The Cyber Meadow](https://www.youtube.com/@TheCyberMeadow)**. Our own code is MIT licensed.

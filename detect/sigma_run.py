@@ -1,4 +1,8 @@
-"""Run public Sigma rules over events in a small in-memory database. Returns alarms."""
+"""Run public Sigma rules over events in a small in-memory database. Returns alarms.
+
+Zircolite (https://github.com/wagga40/Zircolite) did this first: Sigma rules, turned into SQLite questions. This is our own small
+version of the same idea. For real work on Windows logs, look at Zircolite.
+"""
 import collections, glob, json, pathlib, re, sqlite3, yaml
 from sigma.backends.sqlite import sqliteBackend
 from sigma.collection import SigmaCollection

@@ -2,7 +2,8 @@
 # Download the public rules and lists this project uses, in the exact versions our numbers come from.
 #   tools/fetch_rules.sh ../rules            (about 500 MB on disk, 1 to 15 minutes)
 #   LATEST=1 tools/fetch_rules.sh ../rules   (today's versions instead. Your numbers will differ a little)
-# Nothing in these folders is run while downloading. Each one keeps its own license, see THIRD_PARTY.md.
+# The list of rule collections comes from Michael Haag's setup guide: https://github.com/MHaggis/Security-Detections-MCP#getting-detection-content
+# Everything is downloaded straight from its makers. Nothing in these folders is run while downloading. Each one keeps its own license, see THIRD_PARTY.md.
 set -e
 D=${1:?give a folder, for example ../rules}; mkdir -p "$D"; cd "$D"
 get() {   # name, address, commit, folders to keep

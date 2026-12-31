@@ -23,6 +23,8 @@ python3 -m venv .venv && source .venv/bin/activate && pip install -r requirement
 tools/fetch_rules.sh ../rules
 ```
 
+The last line downloads the public rules straight from the people who made them. The list of where to look comes from [Michael Haag's setup guide](https://github.com/MHaggis/Security-Detections-MCP#getting-detection-content).
+
 The rules are plain text files. Have a look at the one from the video:
 
 ```bash
@@ -138,6 +140,8 @@ The last answer is the clue to the innocent computer. All 954 alarms on `NEWYORK
 So this alarm is real. Fifteen seconds of log settled it.
 
 ## Step 5: points and a line
+
+Adding up points for each computer isn't our idea. It's called *risk-based alerting*, and the Splunk community made it popular ([more about that](../THIRD_PARTY.md#ideas-we-built-on)).
 
 It's the same script. Now ask it to show its work:
 
