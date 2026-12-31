@@ -2,3 +2,7 @@ frameworks/
 logs/
 __pycache__/
 *.pyc
+rootfs/
+.venv/
+.mcp.json
+rmm-rules/

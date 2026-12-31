@@ -221,10 +221,10 @@ Everything lands in `logs/run-a/`:
 
 ## Step 6: Turn raw logs into events
 
-Raw logs are hard to read. This is one line of ours:
+Raw logs are hard to read. This is one line of ours. The first number is the process, the second is the time in seconds since 1970, and the rest is what happened:
 
 ```
-2391 1767143046.113 execve("/usr/bin/cat", ["cat", "/etc/shadow"], ...) = 0
+23656 1798681324.636909 execve("/usr/bin/cat", ["cat", "/etc/shadow"], ...) = 0
 ```
 
 ```bash
@@ -239,7 +239,7 @@ logs/run-a events 4089 {...}
 The same line is now an *event* with names that rules understand:
 
 ```bash
-grep -m1 '/etc/shadow' logs/run-a/events.jsonl | python3 -m json.tool
+grep '"/usr/bin/cat"' logs/run-a/events.jsonl | grep -m1 'cat /etc/shadow' | python3 -m json.tool
 ```
 
 ```json
@@ -370,7 +370,7 @@ The server has read 8149 rules: {'sigma': 3352, 'splunk_escu': 2267, 'elastic': 
 Wrote case.md
 ```
 
-The first time, `npx` downloads the server (we use the fixed version 3.3.4), and reading the rules takes about 15 seconds. Open `case.md` ([ours is here](results/case-example.md)). For every strong clue it says who was at the keyboard, what the rule's author wrote about innocent causes, how many other rules cover the same technique, and whether Elastic already makes an exception for that program.
+The first time, `npx` downloads the server (we use the fixed version 3.3.4), and reading the rules takes about 20 seconds. Open `case.md` ([ours is here](results/case-example.md)). For every strong clue it says who was at the keyboard, what the rule's author wrote about innocent causes, how many other rules cover the same technique, and whether Elastic already makes an exception for that program.
 
 **On our real false alarm** this was worth a lot. Nine strong clues, and it looked like a break-in. The server showed that the authors of four of the nine rules had already named an ordinary cause, such as *"Administrators or installed processes that leverage nohup"*. The accounts were `root` and `mdatp` (Microsoft Defender's own account). The attacker's account wasn't among them. It was software being installed.
 
