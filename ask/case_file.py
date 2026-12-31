@@ -16,7 +16,7 @@ from detect.eql_run import exceptions
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STRONG = ("medium", "high", "critical")
-MAINTENANCE = re.compile(r"admin|install|package|legitimate|updat|developer|maint|deploy|expected|script", re.I)
+MAINTENANCE = re.compile(r"admin|install|package|legitimate|updat|developer|maint|deploy|expected|script|cloud|container|software", re.I)
 PATHS = re.compile(r"/[\w.+/-]{6,}")
 
 
