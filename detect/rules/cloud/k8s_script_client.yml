@@ -12,6 +12,8 @@ detection:
     client:
         UserAgent|startswith: [curl/, Wget/, Python-urllib, python-requests, Go-http-client]
     condition: who and client
+falsepositives:
+    - "An administrator testing a service account"
 level: high
 tags:
     - attack.credential-access

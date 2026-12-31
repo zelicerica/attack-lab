@@ -16,6 +16,8 @@ detection:
     word:
         CommandLine|contains: ' encrypt /'
     condition: openssl or gpg or word
+falsepositives:
+    - "Backups that are encrypted on purpose"
 level: medium
 tags:
     - attack.impact

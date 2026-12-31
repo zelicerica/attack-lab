@@ -11,6 +11,8 @@ detection:
     normal:
         Image|endswith: [/dpkg, /apt, /rpm, /cron]
     condition: place and not normal
+falsepositives:
+    - "Installing programs that clean up or update themselves"
 level: medium
 tags:
     - attack.persistence

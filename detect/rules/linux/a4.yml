@@ -9,6 +9,8 @@ detection:
     selection:
         Image|endswith: [/tcpdump, /tshark, /dumpcap, /bettercap, /ettercap]
     condition: selection
+falsepositives:
+    - "A network administrator looking for a fault"
 level: medium
 tags:
     - attack.credential-access

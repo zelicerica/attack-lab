@@ -1,0 +1,14 @@
+# What the detector may do by itself, and when it has to ask a person first.
+# The question behind every line: what costs more here, a few minutes of downtime or a few minutes of delay?
+act_on:                             # the stories that may cut a computer off, and how many strong stages they need
+  kill-chain: 4
+  spread: 4
+  remote-tool: 0                    # an unapproved remote-control tool. Nobody loses a business service when it stops, so act at once
+
+computers:                          # auto: cut it off, then tell a person.   ask: tell a person and wait.
+  web01:   auto                     # the shop window. Going dark costs sales, but it faces the internet
+  files01: auto                     # holds what an attacker would lock
+  build01: ask                      # stopping a build helps nobody
+default: ask
+
+planned_work: []                    # for example {computer: web01, from: "2026-12-31 22:00", to: "2026-12-31 23:30"}. Then it asks instead of acting

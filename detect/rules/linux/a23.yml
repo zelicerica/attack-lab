@@ -11,6 +11,8 @@ detection:
     host:
         CommandLine|contains: ['-v /:/', '--privileged', '--pid=host', release_agent, /proc/1/root]
     condition: enter or host
+falsepositives:
+    - "Container security scanners test for exactly this"
 level: high
 tags:
     - attack.privilege-escalation

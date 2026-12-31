@@ -11,6 +11,8 @@ detection:
     place:
         CommandLine|contains: [' /tmp/', ' /var/tmp/', ' /dev/shm/', '/.local/', '/.cache/', ' /opt/', '/.config/']
     condition: tool and place
+falsepositives:
+    - "Install scripts download into /tmp first"
 level: medium
 tags:
     - attack.command-and-control

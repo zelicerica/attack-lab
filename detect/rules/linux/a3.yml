@@ -11,6 +11,8 @@ detection:
     place:
         CommandLine|contains: [.aws/credentials, .git-credentials, .docker/config.json, .netrc, .pgpass, wp-config.php, config/config.php, .bash_history, .kube/config, 'password', 'passwd=']
     condition: tool and place
+falsepositives:
+    - "Developers searching their own code, and tools that look for leaked passwords"
 level: medium
 tags:
     - attack.credential-access

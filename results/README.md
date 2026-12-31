@@ -220,6 +220,54 @@ Splunk's own ARTEX test logs, and other attacks where the ARTEX rules should sta
 | caldera attack evals round1 day1 2019-10-20201108 | no | 101,904 | no |
 | empire apt3 | no | 121,580 | no |
 
+## Sigma, Elastic, or both
+
+The same recordings and the same engine, with the rules swapped (Linux only). Elastic's rules run in this repository's small EQL reader: 390 rules, 217 left out because they need something it can't do. Details in `elastic.json`.
+
+| | Sigma and ours | Elastic | Both |
+|---|---|---|---|
+| Lab attack steps with an alarm of the right family (of 21) | 15 | 7 | 18 |
+| Kill chains on Linux recordings not used for tuning | 5 of 11 | 0 of 11 | 5 of 11 |
+| Alarms on those recordings | 9,100 | 231 | 9,331 |
+| Mizan Chain, Linux computers: stories before the attack | 8 | 0 | 9 |
+
+On Mizan Chain Elastic had the home advantage: that network ran Elastic's own agent, and the rules know it.
+
+## Remote-control tools nobody approved
+
+The list has 358 tools (LOLRMM). Two gaps, NetSupport and Level, were closed after looking at these recordings.
+
+| Recording | Events | Tools named |
+|---|---|---|
+| netsupport_modules | 5 | NetSupport Manager |
+| atomic_red_team | 26 | AnyDesk, GoTo Opener, GoToAssist, LogMeIn, ScreenConnect, TeamViewer |
+| screenconnect | 105 | ScreenConnect |
+| snapattack | 14 | AnyDesk, Level, Pulseway, ScreenConnect |
+| teamviewer | 1 | TeamViewer |
+
+Other recordings, 2,733,741 events from 34 Windows computers: 0 critical alarms, 3 medium. Matching only the listed file names would have raised 7,478 alarms on 32 computers, nearly all for `svchost.exe`.
+
+## Is there time to react?
+
+Six recorded ransomware attacks (CAM-LDS scenario 3, the first one used for tuning, the others are versions of it). Time is counted from the attack's first step.
+
+| Recording | Files locked after | The story naming that server came after | Time left |
+|---|---|---|---|
+| cam-3-ssh-puppet | 11 min 33 s | 9 min 2 s | 2 min 31 s |
+| cam-3-ssh-healthcheck | 15 min 1 s | 11 min 58 s | 3 min 3 s |
+| cam-3-vnc-puppet | 18 min 1 s | 15 min 28 s | 2 min 32 s |
+| cam-3-ssh-apt | 19 min 12 s | 16 min 39 s | 2 min 32 s |
+| cam-3-vnc-healthcheck | 19 min 33 s | 16 min 29 s | 3 min 4 s |
+| cam-3-vnc-apt | 23 min 30 s | 20 min 58 s | 2 min 32 s |
+
+**What acting by itself would have cost** on 8 office networks, 40 days and 82 computers in all:
+
+- Cutting a computer off on every medium alarm: 1,826 needless cut-offs.
+- Waiting for the full kill chain: 0 needless cut-offs, and the attack was still caught on 8 of 8.
+- On Mizan Chain, a network still being built, the full kill chain would have cut off 14 of 15 computers before the attack began.
+
+**Live in the lab** (`run_lab.py --respond`): web01 was cut off 1.2 seconds after the last clue. 10 of 21 attack steps were stopped. 7 of 74 honest steps failed as well.
+
 ## One attack technique at a time
 
 456 small tests (411 from Atomic Red Team, 45 from Caldera) covering 124 techniques. Some tests may simply not have worked when they were recorded. 8 kinds of alarm fired in at least half of all tests, because of how the recordings were made, and are not counted.

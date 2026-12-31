@@ -11,6 +11,8 @@ detection:
     key:
         CommandLine|contains: [id_rsa, id_ed25519, id_ecdsa, id_dsa, _key.pem, '.ssh/', 'PRIVATE KEY']
     condition: tool and key
+falsepositives:
+    - "Backup programs, and an administrator moving to a new computer"
 level: medium
 tags:
     - attack.credential-access

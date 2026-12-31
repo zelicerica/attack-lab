@@ -9,6 +9,8 @@ detection:
     selection:
         Image|startswith: [/tmp/, /var/tmp/, /dev/shm/]
     condition: selection
+falsepositives:
+    - "Installers unpack themselves into /tmp and run from there"
 level: medium
 tags:
     - attack.execution

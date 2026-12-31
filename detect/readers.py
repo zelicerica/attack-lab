@@ -236,8 +236,13 @@ def splunk_xml(folder):
     ev.sort(key=lambda e: e["time"]); return ev, [], {ip: c.most_common(1)[0][0] for ip, c in ips.items()}
 
 
+def lab_addresses(cfg):
+    """Address -> name for the computers that belong to the company. The attacker's own server does not."""
+    return {c["ip"]: h for h, c in cfg["hosts"].items() if c.get("ours", True)}
+
+
 def lab_run(folder):
     """A run of this repository's own sealed lab."""
     ev = [json.loads(l) for l in open(f"{folder}/events.jsonl")]
     truth = [dict(time=d["start"], cmd=d["name"], techniques=[d["technique"]], tactics=[]) for d in map(json.loads, open(f"{folder}/steps.jsonl")) if d["kind"] == "attack"]
-    return ev, truth, {"10.77.0.10": "web01", "10.77.0.20": "files01", "10.77.0.30": "build01"}
+    return ev, truth, {"10.77.0.10": "web01", "10.77.0.20": "files01", "10.77.0.30": "build01", "10.77.0.50": "desk01"}

@@ -9,6 +9,8 @@ detection:
     selection:
         CommandLine|contains: [/ld-linux-x86-64.so.2 /, /ld-linux.so.2 /]
     condition: selection
+falsepositives:
+    - "ldd and some boot scripts list libraries this way"
 level: high
 tags:
     - attack.execution

@@ -9,6 +9,8 @@ detection:
     selection:
         TargetFilename: /etc/ld.so.preload
     condition: selection
+falsepositives:
+    - "Some performance and monitoring agents ask for this during installation"
 level: high
 tags:
     - attack.persistence

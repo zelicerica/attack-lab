@@ -10,7 +10,7 @@ Atomic Red Team commands run exactly as published; only their own input settings
 import argparse, json, os, re, shlex, shutil, subprocess, sys, threading, time
 import yaml
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 sh = lambda *a, **k: subprocess.run(a, check=k.pop("check", True), capture_output=True, text=True, **k)
 
 
@@ -123,12 +123,20 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--atomics", required=True); p.add_argument("--name", required=True); p.add_argument("--logs", default="logs")
     p.add_argument("--attack"); p.add_argument("--normal"); p.add_argument("--scale", type=float, default=1.0)
-    a = p.parse_args(); lab = Lab(a)
+    p.add_argument("--respond", action="store_true", help="let the detector cut computers off while the lab runs (see respond/policy.yml)")
+    p.add_argument("--sigma", help="with --respond: your copy of the Sigma rules"); p.add_argument("--elastic", help="with --respond: also use Elastic's rules")
+    a = p.parse_args(); lab = Lab(a); guard = None
+    if a.respond:
+        from respond.live import Responder
+        guard = Responder(lab, a.sigma, a.elastic)
     try:
         lab.up(); lab.t0 = time.time()
+        if guard: guard.start()
         th = [threading.Thread(target=lab.play, args=(w, f, a.scale)) for w, f in (("normal", a.normal), ("attack", a.attack)) if f]
         [t.start() for t in th]; [t.join() for t in th]; time.sleep(2)
     finally:
+        if guard:
+            guard.stop.set(); guard.join(30); json.dump(guard.log, open(f"{lab.out}/response.json", "w"), indent=1)
         lab.down()
 
 

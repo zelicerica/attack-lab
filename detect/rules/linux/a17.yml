@@ -9,6 +9,8 @@ detection:
     selection:
         Image|contains: [/tmp/, /dev/shm/, /.local/, /.cache/, /.config/]
     condition: selection
+falsepositives:
+    - "Installers unpack themselves into /tmp and then go online for the rest"
 level: high
 tags:
     - attack.command-and-control

@@ -44,3 +44,10 @@ correlations:
     weak_signs: 2          # two kinds of weak sign on one computer
     repeats: 3             # or one kind in three different commands
     within: 60
+  - id: remote-tool
+    title: A remote-control tool nobody approved
+    scope: family         # one sure sign is enough. The list of approved tools is detect/rmm_approved.yml
+    family: rmm
+    weak_signs: 99
+    repeats: 99
+    within: 60

@@ -50,6 +50,22 @@ if m:
 if ck:
     t += ["Splunk's own ARTEX test logs, and other attacks where the ARTEX rules should stay quiet (the rules were adjusted on the Splunk logs):", "", "| Recording | Made by ARTEX | Events | ARTEX story |", "|---|---|---|---|"]
     t += [f"| {r['name']} | {'yes' if r['artex'] else 'no'} | {r['events']:,} | {'yes' if r['artex_story'] else 'one weak sign only' if r['marks'] else 'no'} |" for r in ck] + [""]
+e = J("elastic")
+if e:
+    L, U, M = e["lab"], e["unseen_linux"], e["mizan_linux"]
+    t += ["## Sigma, Elastic, or both", "", f"The same recordings and the same engine, with the rules swapped (Linux only). Elastic's rules run in this repository's small EQL reader: {e['elastic_rules_used']} rules, {sum(e['elastic_rules_left_out'].values())} left out because they need something it can't do. Details in `elastic.json`.", "", "| | Sigma and ours | Elastic | Both |", "|---|---|---|---|",
+          f"| Lab attack steps with an alarm of the right family (of {len(L)}) | {sum(bool(x['sigma']) for x in L)} | {sum(bool(x['elastic']) for x in L)} | {sum(bool(x['sigma'] or x['elastic']) for x in L)} |", "| Kill chains on Linux recordings not used for tuning | " + " | ".join(f"{sum(r['kill_chain'] for r in U[k])} of {len(U[k])}" for k in ("sigma", "elastic", "both")) + " |",
+          "| Alarms on those recordings | " + " | ".join(f"{sum(r['alarms'] for r in U[k]):,}" for k in ("sigma", "elastic", "both")) + " |", "| Mizan Chain, Linux computers: stories before the attack | " + " | ".join(str(len(M[k]["before"])) for k in ("sigma", "elastic", "both")) + " |", "", "On Mizan Chain Elastic had the home advantage: that network ran Elastic's own agent, and the rules know it.", ""]
+q = J("rmm")
+if q:
+    o = q["other"]; t += ["## Remote-control tools nobody approved", "", f"The list has {q['tools_on_the_list']} tools (LOLRMM). Two gaps, NetSupport and Level, were closed after looking at these recordings.", "", "| Recording | Events | Tools named |", "|---|---|---|"] + [f"| {r['recording']} | {r['events']} | {', '.join(r['found'])} |" for r in q["tools"]]
+    t += ["", f"Other recordings, {o['events']:,} events from {o['computers']} Windows computers: {o['alarms'].get('critical', 0)} critical alarms, {o['alarms'].get('medium', 0)} medium. Matching only the listed file names would have raised {o['plain_matches']:,} alarms on {o['plain_computers']} computers, nearly all for `svchost.exe`.", ""]
+x = J("response")
+if x:
+    m = lambda s: f"{s // 60} min {s % 60} s"; W, O, l = x["warning"], x["office"], x["live"]
+    t += ["## Is there time to react?", "", "Six recorded ransomware attacks (CAM-LDS scenario 3, the first one used for tuning, the others are versions of it). Time is counted from the attack's first step.", "", "| Recording | Files locked after | The story naming that server came after | Time left |", "|---|---|---|---|"] + [f"| {r['name']} | {m(r['locked'])} | {m(r['story_naming_it']['at'])} | {m(r['story_naming_it']['seconds_left'])} |" for r in sorted(W, key=lambda r: r["locked"])]
+    t += ["", f"**What acting by itself would have cost** on {len(O)} office networks, {sum(r['days'] for r in O):.0f} days and {sum(r['computers'] for r in O)} computers in all:", "", f"- Cutting a computer off on every medium alarm: {sum(r['cut_on_every_medium_alarm'] for r in O):,} needless cut-offs.", f"- Waiting for the full kill chain: {sum(r['cut_on_full_story_for_nothing'] for r in O)} needless cut-offs, and the attack was still caught on {sum(r['attack_caught'] for r in O)} of {len(O)}.", "- On Mizan Chain, a network still being built, the full kill chain would have cut off 14 of 15 computers before the attack began.", "",
+          f"**Live in the lab** (`run_lab.py --respond`): {l['response'][0]['computer']} was cut off {l['response'][0]['done'] - l['response'][0]['last_clue']:.1f} seconds after the last clue. {l['attack_steps_stopped']} of {l['attack_steps']} attack steps were stopped. {sum(l['honest_steps_failed'].values())} of {l['honest_steps']} honest steps failed as well.", ""]
 v = J("coverage")
 if v:
     n = collections.Counter(k[0] for r in v for k in r["kinds"]); common = {k for k, c in n.items() if c >= len(v) / 2}      # raised in most tests: the recording set-up itself

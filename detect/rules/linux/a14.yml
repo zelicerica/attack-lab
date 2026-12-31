@@ -10,6 +10,8 @@ detection:
         Image|endswith: [/insmod, /kmod]
         CommandLine|contains: insmod
     condition: selection
+falsepositives:
+    - "New hardware, a virtual machine tool or a VPN being installed"
 level: high
 tags:
     - attack.persistence

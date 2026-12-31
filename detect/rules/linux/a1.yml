@@ -10,6 +10,8 @@ detection:
         Image|endswith: [/cat, /cp, /less, /more, /head, /tail, /grep, /awk, /sed, /tar, /ed, /vi, /vim, /nano, /python3, /dd, /base64]
         CommandLine|contains: [/etc/shadow, /etc/gshadow]
     condition: selection
+falsepositives:
+    - "Backup programs and tools that check settings read this file as root"
 level: high
 tags:
     - attack.credential-access

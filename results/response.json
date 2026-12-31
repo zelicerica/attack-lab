@@ -1,0 +1,217 @@
+{
+ "warning": [
+  {
+   "name": "cam-3-ssh-apt",
+   "first_login": 3,
+   "locked": 1152,
+   "locked_on": "linuxshare",
+   "first_story": {
+    "id": "takeover",
+    "at": 3,
+    "hosts": [
+     "reposerver"
+    ]
+   },
+   "story_naming_it": {
+    "id": "spread",
+    "at": 999,
+    "seconds_left": 152
+   }
+  },
+  {
+   "name": "cam-3-ssh-healthcheck",
+   "first_login": 4,
+   "locked": 901,
+   "locked_on": "linuxshare",
+   "first_story": {
+    "id": "foothold",
+    "at": 135,
+    "hosts": [
+     "reposerver"
+    ]
+   },
+   "story_naming_it": {
+    "id": "spread",
+    "at": 718,
+    "seconds_left": 183
+   }
+  },
+  {
+   "name": "cam-3-ssh-puppet",
+   "first_login": 4,
+   "locked": 693,
+   "locked_on": "linuxshare",
+   "first_story": {
+    "id": "takeover",
+    "at": 4,
+    "hosts": [
+     "reposerver"
+    ]
+   },
+   "story_naming_it": {
+    "id": "spread",
+    "at": 542,
+    "seconds_left": 151
+   }
+  },
+  {
+   "name": "cam-3-vnc-apt",
+   "first_login": null,
+   "locked": 1410,
+   "locked_on": "linuxshare",
+   "first_story": {
+    "id": "takeover",
+    "at": 172,
+    "hosts": [
+     "reposerver"
+    ]
+   },
+   "story_naming_it": {
+    "id": "spread",
+    "at": 1258,
+    "seconds_left": 152
+   }
+  },
+  {
+   "name": "cam-3-vnc-healthcheck",
+   "first_login": null,
+   "locked": 1173,
+   "locked_on": "linuxshare",
+   "first_story": {
+    "id": "takeover",
+    "at": 697,
+    "hosts": [
+     "reposerver"
+    ]
+   },
+   "story_naming_it": {
+    "id": "spread",
+    "at": 989,
+    "seconds_left": 184
+   }
+  },
+  {
+   "name": "cam-3-vnc-puppet",
+   "first_login": null,
+   "locked": 1081,
+   "locked_on": "linuxshare",
+   "first_story": {
+    "id": "takeover",
+    "at": 730,
+    "hosts": [
+     "reposerver"
+    ]
+   },
+   "story_naming_it": {
+    "id": "spread",
+    "at": 928,
+    "seconds_left": 152
+   }
+  }
+ ],
+ "office": [
+  {
+   "name": "shaw",
+   "days": 5.98,
+   "computers": 11,
+   "cut_on_every_medium_alarm": 148,
+   "computers_hit": 7,
+   "cut_on_full_story_for_nothing": 0,
+   "attack_caught": true
+  },
+  {
+   "name": "santos",
+   "days": 3.94,
+   "computers": 10,
+   "cut_on_every_medium_alarm": 244,
+   "computers_hit": 8,
+   "cut_on_full_story_for_nothing": 0,
+   "attack_caught": true
+  },
+  {
+   "name": "fox",
+   "days": 4.89,
+   "computers": 11,
+   "cut_on_every_medium_alarm": 122,
+   "computers_hit": 6,
+   "cut_on_full_story_for_nothing": 0,
+   "attack_caught": true
+  },
+  {
+   "name": "harrison",
+   "days": 4.99,
+   "computers": 9,
+   "cut_on_every_medium_alarm": 360,
+   "computers_hit": 8,
+   "cut_on_full_story_for_nothing": 0,
+   "attack_caught": true
+  },
+  {
+   "name": "russellmitchell",
+   "days": 3.98,
+   "computers": 10,
+   "cut_on_every_medium_alarm": 92,
+   "computers_hit": 7,
+   "cut_on_full_story_for_nothing": 0,
+   "attack_caught": true
+  },
+  {
+   "name": "wardbeck",
+   "days": 4.95,
+   "computers": 10,
+   "cut_on_every_medium_alarm": 171,
+   "computers_hit": 6,
+   "cut_on_full_story_for_nothing": 0,
+   "attack_caught": true
+  },
+  {
+   "name": "wheeler",
+   "days": 4.96,
+   "computers": 11,
+   "cut_on_every_medium_alarm": 350,
+   "computers_hit": 7,
+   "cut_on_full_story_for_nothing": 0,
+   "attack_caught": true
+  },
+  {
+   "name": "wilson",
+   "days": 5.96,
+   "computers": 10,
+   "cut_on_every_medium_alarm": 339,
+   "computers_hit": 8,
+   "cut_on_full_story_for_nothing": 0,
+   "attack_caught": true
+  }
+ ],
+ "live": {
+  "response": [
+   {
+    "computer": "web01",
+    "action": "cut off",
+    "story": "kill-chain",
+    "why": "Reconnaissance > Initial Access > Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Credential Access > Discovery > Collection > Command and Control",
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "collection",
+     "command-and-control"
+    ],
+    "last_clue": 143.8,
+    "done": 145.0
+   }
+  ],
+  "attack_steps": 21,
+  "attack_steps_stopped": 10,
+  "honest_steps": 74,
+  "honest_steps_failed": {
+   "Health check of the web server": 7
+  }
+ }
+}

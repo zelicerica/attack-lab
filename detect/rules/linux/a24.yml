@@ -9,6 +9,8 @@ detection:
     selection:
         Image|endswith: [/nmap, /masscan, /zmap, /arp-scan, /netdiscover, /hydra, /nikto]
     condition: selection
+falsepositives:
+    - "Inventory and vulnerability scanners. Ask who owns the scanner"
 level: medium
 tags:
     - attack.discovery

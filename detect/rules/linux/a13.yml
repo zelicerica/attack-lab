@@ -13,6 +13,8 @@ detection:
     normal:
         Image|endswith: [/dpkg, /apt, /pam-auth-update]
     condition: (place or module) and not normal
+falsepositives:
+    - "Installing or updating a login product such as single sign-on"
 level: high
 tags:
     - attack.persistence

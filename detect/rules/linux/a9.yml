@@ -9,6 +9,8 @@ detection:
     place:
         TargetFilename|endswith: /.ssh/authorized_keys
     condition: place
+falsepositives:
+    - "Setting up a new colleague or a management tool"
 level: medium
 tags:
     - attack.persistence

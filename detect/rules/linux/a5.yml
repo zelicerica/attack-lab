@@ -13,6 +13,8 @@ detection:
     normal:
         CommandLine|contains: [paperconf, /usr/lib/libreoffice, lsb_release]
     condition: parent and child and not normal
+falsepositives:
+    - "Web programs that call a small helper, such as an image converter"
 level: high
 tags:
     - attack.initial-access

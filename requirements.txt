@@ -1,0 +1,8 @@
+pyyaml==6.0.3
+pysigma==2.6.0
+pysigma-backend-sqlite==2.4.0
+pysigma-pipeline-sysmon==3.1.0
+pysigma-pipeline-windows==3.1.0
+pysigma-backend-splunk==3.3.0
+pysigma-backend-elasticsearch==2.3.0
+eql==1.0.1

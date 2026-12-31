@@ -11,6 +11,8 @@ detection:
     send:
         CommandLine|contains: [' -F ', ' -T ', ' --upload-file', ' --data-binary @', ' -d @', ' --post-file']
     condition: tool and send
+falsepositives:
+    - "Monitoring agents that report by web upload, and scripts written by developers"
 level: medium
 tags:
     - attack.exfiltration

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "security-detections": {
+      "command": "npx",
+      "args": ["-y", "security-detections-mcp@3.3.4"],
+      "env": {
+        "SIGMA_PATHS": "/FULL/PATH/rules/sigma/rules,/FULL/PATH/rules/sigma/rules-threat-hunting,/FULL/PATH/rules/sigma/rules-emerging-threats,/FULL/PATH/attack-lab/detect/rules",
+        "SPLUNK_PATHS": "/FULL/PATH/rules/security_content/detections",
+        "STORY_PATHS": "/FULL/PATH/rules/security_content/stories",
+        "ELASTIC_PATHS": "/FULL/PATH/rules/detection-rules/rules,/FULL/PATH/rules/detection-rules/rules_building_block",
+        "ATTACK_STIX_PATH": "/FULL/PATH/rules/attack-stix-data/enterprise-attack/enterprise-attack.json",
+        "DETECTIONS_DB_PATH": "/FULL/PATH/attack-lab/logs/detections.db"
+      }
+    }
+  }
+}

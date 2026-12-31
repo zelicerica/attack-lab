@@ -13,6 +13,8 @@ detection:
     commands:
         CommandLine|contains: [pty.spawn, cat /etc/passwd, 'bash -i', 'sudo -l', 'uname -a', /dev/tcp/]
     condition: who and (typed or commands)
+falsepositives:
+    - "Installers and health checks that run as the program's own account"
 level: high
 tags:
     - attack.initial-access

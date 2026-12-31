@@ -1,0 +1,13 @@
+# The remote-control tools YOUR organization uses. Everything else on the LOLRMM list becomes a critical alarm.
+# Start with this file empty for a week in "watch only" mode. What shows up is your real list, and usually a surprise.
+approved: []
+#  - tool: ScreenConnect
+#    ours: [instance-abc123-relay.screenconnect.com]     # your own address. The same tool pointing anywhere else is critical
+#    account_in: '[?&]h=([^&"\s]+)'                      # where that address stands in the command line
+#    computers: ["*"]                                    # or a pattern such as "helpdesk-*"
+#  - tool: Quick Assist                                  # built into Windows, and a favorite of fake help desks
+#    computers: ["helpdesk-*"]
+
+# Tools an administrator uses to reach OTHER computers. They give nobody control of the computer they run on,
+# so they are only noted (level low). Take a line out if your organization doesn't use it.
+admin_tools: [PsExec, FreeRDP, Remmina, Terminals, PuTTY, KiTTY, WinSCP, SecureCRT, mRemoteNG, Solar-PuTTY, SuperPuTTY, ExtraPuTTY, PuTTY Tray, mRemote, Royal TS, Royal Apps, RDCMan, Remote Desktop Manager, S3 Browser, ZOC, Xshell, MobaXterm, SmarTTY, rdesktop, NVDA, Duplicati, Syncthing, MEGAsync]

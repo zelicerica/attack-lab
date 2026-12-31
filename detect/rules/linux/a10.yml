@@ -11,6 +11,8 @@ detection:
     zero:
         CommandLine|contains: [' -u 0', ' --uid 0', ' -o ', ' --non-unique']
     condition: tool and zero
+falsepositives:
+    - "Restoring a saved system, or a copied account file with a mistake in it"
 level: high
 tags:
     - attack.persistence

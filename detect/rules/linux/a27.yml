@@ -12,6 +12,8 @@ detection:
     normal:
         Image|endswith: [/dpkg, /systemctl, /systemd, /rpm, /snapd]
     condition: place and not normal
+falsepositives:
+    - "Installing almost any server program or security agent"
 level: medium
 tags:
     - attack.persistence

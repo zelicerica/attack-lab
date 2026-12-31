@@ -1,0 +1,72 @@
+{
+ "tools_on_the_list": 358,
+ "tools": [
+  {
+   "recording": "netsupport_modules",
+   "events": 5,
+   "found": [
+    "NetSupport Manager"
+   ],
+   "first": "NetSupport Manager was running, and it needed no administrator rights"
+  },
+  {
+   "recording": "atomic_red_team",
+   "events": 26,
+   "found": [
+    "AnyDesk",
+    "GoTo Opener",
+    "GoToAssist",
+    "LogMeIn",
+    "ScreenConnect",
+    "TeamViewer"
+   ],
+   "first": "AnyDesk was started, and it needed no administrator rights"
+  },
+  {
+   "recording": "screenconnect",
+   "events": 105,
+   "found": [
+    "ScreenConnect"
+   ],
+   "first": "ScreenConnect was started, and it needed no administrator rights"
+  },
+  {
+   "recording": "snapattack",
+   "events": 14,
+   "found": [
+    "AnyDesk",
+    "Level",
+    "Pulseway",
+    "ScreenConnect"
+   ],
+   "first": "AnyDesk was started, and it needed no administrator rights"
+  },
+  {
+   "recording": "teamviewer",
+   "events": 1,
+   "found": [
+    "TeamViewer"
+   ],
+   "first": "TeamViewer was started, and it needed no administrator rights"
+  }
+ ],
+ "other": {
+  "events": 2733741,
+  "computers": 34,
+  "alarms": {
+   "low": 5,
+   "medium": 3
+  },
+  "plain_matches": 7478,
+  "plain_computers": 32,
+  "plain_names": {
+   "svchost.exe": 7244,
+   "setup.exe": 118,
+   "dwm.exe": 69,
+   "mstsc.exe": 35,
+   "psexec64.exe": 8,
+   "psexec.exe": 2,
+   "recycler.exe": 2
+  }
+ }
+}

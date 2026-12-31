@@ -11,6 +11,8 @@ detection:
     place:
         CommandLine|contains: [/home, /srv, /var/www, /media, /etc, /opt, /mnt]
     condition: tool and place
+falsepositives:
+    - "Backups, log rotation and releases"
 level: low
 tags:
     - attack.collection

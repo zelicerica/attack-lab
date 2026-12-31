@@ -9,6 +9,8 @@ detection:
     selection:
         CommandLine|re: '^(/usr)?(/bin/)?(ba|da|z|k)?sh -p$'
     condition: selection
+falsepositives:
+    - "Test programs for the system itself"
 level: high
 tags:
     - attack.privilege-escalation

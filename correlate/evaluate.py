@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run every recording in recordings/catalog.yml and write what fired, when, and what did not.
 
-    evaluate.py --sigma DIR --recordings DIR --group tune|sibling|unseen [--only NAME] --out results/unseen.json
+    evaluate.py [--sigma DIR] [--elastic DIR] --recordings DIR --group tune|sibling|unseen [--only NAME] --out results/unseen.json
 """
 import argparse, collections, glob, json, os, sys, time, yaml
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -47,9 +47,10 @@ def one(p, e, rec):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("--sigma", required=True); a.add_argument("--recordings", required=True); a.add_argument("--group", required=True); a.add_argument("--only"); a.add_argument("--out", required=True); a = a.parse_args()
-    p = Pipeline(a.sigma); out = []
+    a = argparse.ArgumentParser(); a.add_argument("--sigma"); a.add_argument("--elastic"); a.add_argument("--recordings", required=True); a.add_argument("--group", required=True); a.add_argument("--only"); a.add_argument("--platform"); a.add_argument("--out", required=True); a = a.parse_args()
+    p = Pipeline(a.sigma, elastic=a.elastic); out = []
     for e in entries(a.group, a.recordings):
+        if a.platform and e["platform"] != a.platform: continue
         if a.only and a.only != e["name"]: continue
         t = time.time(); r = one(p, e, a.recordings); out.append(r); json.dump(out, open(a.out, "w"), indent=1)
         k = next((f for f in r.get("fired", []) if f["id"] == "kill-chain"), None)

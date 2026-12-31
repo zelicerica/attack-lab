@@ -11,6 +11,8 @@ detection:
     mode:
         CommandLine|contains: ['u+s', ' 4755', ' 4777', ' 6755', ' +s ', cap_setuid]
     condition: tool and mode
+falsepositives:
+    - "Installers of tools such as sudo, ping or mount set this on purpose"
 level: medium
 tags:
     - attack.privilege-escalation

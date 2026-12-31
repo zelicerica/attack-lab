@@ -1,7 +1,7 @@
 """Recording -> events -> alarms -> correlations."""
 import bisect, collections, os, re, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from detect import readers, sigma_run, web
+from detect import eql_run, readers, rmm, sigma_run, web
 from correlate.engine import Engine, Stages
 
 LOGIN = dict(guess=("Many wrong passwords from one place", "medium", ["credential-access"], ["T1110"]),
@@ -30,7 +30,7 @@ def login_alarms(events, ips, tries=5, minutes=30):
         elif ok == "success":
             if inside and inside != dst: links.append((e["time"], inside, dst, "login", "control"))
             if recent(bad[k], e["time"] - minutes * 60) >= tries: out.append(("inside" if inside else "after", e, src))
-    al = [dict(time=e["time"], host=e["Computer"], rule="login-" + k, title=LOGIN[k][0], level=LOGIN[k][1], stages=set(LOGIN[k][2]), techniques=LOGIN[k][3], detail=f'{e["User"]} from {src}') for k, e, src in out]
+    al = [dict(time=e["time"], host=e["Computer"], rule="login-" + k, title=LOGIN[k][0], level=LOGIN[k][1], stages=set(LOGIN[k][2]), techniques=LOGIN[k][3], detail=f'{e["User"]} from {src}', user=e["User"]) for k, e, src in out]
     return al, links
 
 
@@ -67,22 +67,29 @@ def setup_work(events, cfg):
 
 
 class Pipeline:
-    def __init__(s, sigma, stages=None):
-        """sigma: folder of the public Sigma repository."""
+    def __init__(s, sigma, stages=None, elastic=None, lolrmm=None, approved=None):
+        """sigma: a copy of the public Sigma repository, or None. elastic: a copy of Elastic's detection-rules repository, or None.
+        Elastic's rules are used on Linux events only. With sigma=None and elastic given, Linux is judged by Elastic's rules alone.
+        lolrmm: a copy of the LOLRMM list, or None. approved: your own list of remote-control tools (detect/rmm_approved.yml if left out)."""
+        s.guard = rmm.Guard(lolrmm, *([approved] if approved else [])) if lolrmm else None
         s.cfg = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rules.yml"))); s.stages = stages or Stages(); own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "detect", "rules")
-        s.sets = {"linux": sigma_run.load([f"{sigma}/rules/linux", f"{own}/linux", f"{own}/artex/linux"], "linux"), "windows": sigma_run.load([f"{sigma}/rules/windows", f"{own}/artex/windows"], "windows"), "web": sigma_run.load([f"{sigma}/rules/web/webserver_generic", f"{own}/web", f"{own}/artex/web"], "windows"), "cloud": sigma_run.load([f"{own}/cloud"], "windows")}
+        s.sets = {"linux": sigma_run.load([f"{sigma}/rules/linux", f"{own}/linux", f"{own}/artex/linux"], "linux") if sigma else ([], {}), "windows": sigma_run.load([f"{sigma}/rules/windows", f"{own}/artex/windows"], "windows"), "web": sigma_run.load([f"{sigma}/rules/web/webserver_generic", f"{own}/web", f"{own}/artex/web"], "windows"), "cloud": sigma_run.load([f"{own}/cloud"], "windows")}
+        s.elastic = eql_run.load(elastic)[0] if elastic else []; s.elastic_tags = [s.stages.for_tags(r["tags"]) for r in s.elastic]
         s.tags = {p: [s.stages.for_tags(r["tags"]) for r in rs] for p, (rs, _) in s.sets.items()}
 
     def alarms(s, events, platform, ips, counts=True):
         """counts=False: leave out the alarms that need counting over time (logins, web visitors), when events come in pieces."""
-        rules = s.sets[platform][0]; hits, errors = sigma_run.run(events, rules); out = []
+        rules, tags = s.sets[platform][0], s.tags[platform]; hits, errors = sigma_run.run(events, rules) if rules else ([], {}); out = []
+        if s.elastic and platform == "linux":
+            n = len(rules); hits = hits + [(r + n, e) for r, e in eql_run.run(events, s.elastic)]; rules = rules + s.elastic; tags = tags + s.elastic_tags
         quiet = setup_work(events, s.cfg["setup"]) if s.cfg.get("setup") else {}
         for r, n in hits:
-            e = events[n]; st, tech = s.tags[platform][r]; level = rules[r]["level"]
+            e = events[n]; st, tech = tags[r]; level = rules[r]["level"]
             if n in quiet and not rules[r]["family"] and (quiet[n] == "installer" or level == "medium"): level = {"high": "low", "critical": "medium"}.get(level, "informational")
-            out.append(dict(time=e["time"], host=e["Computer"], rule=rules[r]["id"], title=rules[r]["title"], level=level, family=rules[r]["family"], stages=st, techniques=tech, detail=str(e.get("CommandLine") or e.get("ScriptBlockText") or e.get("TargetFilename") or e.get("web-text") or e.get("cs-user-agent") or e.get("DestinationIp") or e.get("Image") or "")[:160]))
+            out.append(dict(time=e["time"], host=e["Computer"], rule=rules[r]["id"], source=rules[r].get("source", "sigma"), user=e.get("User") or "", started_by=(e.get("ParentCommandLine") or e.get("ParentImage") or "")[:160], line=str(e.get("Ancestry") or "")[:600], title=rules[r]["title"], level=level, family=rules[r]["family"], stages=st, techniques=tech, detail=str(e.get("CommandLine") or e.get("ScriptBlockText") or e.get("TargetFilename") or e.get("web-text") or e.get("cs-user-agent") or e.get("DestinationIp") or e.get("Image") or "")[:160]))
         la, links = login_alarms(events, ips) if counts else ([], [])
         if counts: la += web.visitor_alarms(events)
+        if s.guard: la += s.guard.alarms(events)
         return sorted(out + la, key=lambda a: (a["time"], a["host"], a["rule"])), sorted(links + list(net_links(events, ips)), key=lambda l: l[0]), errors
 
     def correlate(s, alarms, links, rules=None):

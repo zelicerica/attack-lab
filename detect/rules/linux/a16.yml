@@ -9,6 +9,8 @@ detection:
     selection:
         Image|endswith: [/bash, /dash, /sh, /nc, /nc.openbsd, /nc.traditional, /ncat, /socat, /perl]
     condition: selection
+falsepositives:
+    - "Administrators' own scripts that fetch or send something"
 level: medium
 tags:
     - attack.command-and-control

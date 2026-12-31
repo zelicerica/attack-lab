@@ -10,6 +10,8 @@ detection:
         Image|endswith: [/iptables, /xtables-nft-multi, /nft, /ufw, /shorewall]
         CommandLine|contains: [' -F', ' -P INPUT ACCEPT', ' -A ', ' -I ', ' -D ', ' stop', ' disable', ' allow', ' flush']
     condition: selection
+falsepositives:
+    - "Container software, cloud agents and VPN clients change firewall rules by themselves, often at every start"
 level: medium
 tags:
     - attack.defense-impairment

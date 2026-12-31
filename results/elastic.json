@@ -1,0 +1,702 @@
+{
+ "elastic_rules_used": 390,
+ "elastic_rules_left_out": {
+  "esql": 81,
+  "new_terms": 74,
+  "EQL that needs something this runner or our logs don't have": 22,
+  "query": 30,
+  "EQL that the reader refuses": 5,
+  "threshold": 5
+ },
+ "lab": [
+  {
+   "step": "a01",
+   "technique": "T1110.004",
+   "name": "SSH Credential Stuffing From Linux",
+   "sigma": [
+    "A login from a computer inside, after many wrong passwords",
+    "Many wrong passwords from one place"
+   ],
+   "elastic": [
+    "Potential Internal Linux SSH Brute Force Detected"
+   ]
+  },
+  {
+   "step": "a02",
+   "technique": "T1059.004",
+   "name": "Detecting pipe-to-shell",
+   "sigma": [],
+   "elastic": []
+  },
+  {
+   "step": "a03",
+   "technique": "T1082",
+   "name": "List OS Information",
+   "sigma": [
+    "System Information Discovery"
+   ],
+   "elastic": []
+  },
+  {
+   "step": "a04",
+   "technique": "T1033",
+   "name": "System Owner/User Discovery",
+   "sigma": [],
+   "elastic": []
+  },
+  {
+   "step": "a05",
+   "technique": "T1087.001",
+   "name": "Enumerate all accounts (Local)",
+   "sigma": [
+    "Local System Accounts Discovery Attempt - Linux"
+   ],
+   "elastic": []
+  },
+  {
+   "step": "a06",
+   "technique": "T1016",
+   "name": "System Network Configuration Discovery",
+   "sigma": [
+    "System Network Discovery - Linux"
+   ],
+   "elastic": []
+  },
+  {
+   "step": "a07",
+   "technique": "T1548.003",
+   "name": "Sudo usage",
+   "sigma": [],
+   "elastic": [
+    "Sudo Command Enumeration Detected"
+   ]
+  },
+  {
+   "step": "a08",
+   "technique": "T1548.001",
+   "name": "Set a SetUID flag on file",
+   "sigma": [],
+   "elastic": [
+    "SUID/SGID Bit Set"
+   ]
+  },
+  {
+   "step": "a09",
+   "technique": "T1053.003",
+   "name": "Cron - Add script to /etc/cron.d folder",
+   "sigma": [
+    "A scheduled job was added or changed",
+    "New Cron File Created"
+   ],
+   "elastic": [
+    "Cron Job Created or Modified"
+   ]
+  },
+  {
+   "step": "a10",
+   "technique": "T1136.001",
+   "name": "Create a new user in Linux with `root` UID and GID.",
+   "sigma": [],
+   "elastic": [
+    "Local Account Creation via Command Line"
+   ]
+  },
+  {
+   "step": "a11",
+   "technique": "T1685.006",
+   "name": "rm -rf",
+   "sigma": [
+    "Linux Logs Clearing Attempts"
+   ],
+   "elastic": []
+  },
+  {
+   "step": "a12",
+   "technique": "T1003.008",
+   "name": "Access /etc/shadow (Local)",
+   "sigma": [
+    "Password hashes read from the shadow file"
+   ],
+   "elastic": []
+  },
+  {
+   "step": "a13",
+   "technique": "T1552.004",
+   "name": "Discover Private SSH Keys",
+   "sigma": [
+    "Private keys searched for or copied"
+   ],
+   "elastic": [
+    "Sensitive File Collection via Find -exec"
+   ]
+  },
+  {
+   "step": "a14",
+   "technique": "T1552.003",
+   "name": "Search Through Bash History",
+   "sigma": [
+    "Saved passwords or tokens searched for"
+   ],
+   "elastic": []
+  },
+  {
+   "step": "a15",
+   "technique": "T1018",
+   "name": "Remote System Discovery - sweep",
+   "sigma": [
+    "Linux Remote System Discovery"
+   ],
+   "elastic": []
+  },
+  {
+   "step": "a16",
+   "technique": "T1021.004",
+   "name": "Log in to the file server with the stolen key",
+   "sigma": [],
+   "elastic": []
+  },
+  {
+   "step": "a17",
+   "technique": "T1083",
+   "name": "Nix File and Directory Discovery",
+   "sigma": [
+    "File and Directory Discovery - Linux"
+   ],
+   "elastic": []
+  },
+  {
+   "step": "a18",
+   "technique": "T1560.001",
+   "name": "Data Compressed - nix - tar Folder or File",
+   "sigma": [
+    "Files were packed into one archive"
+   ],
+   "elastic": []
+  },
+  {
+   "step": "a19",
+   "technique": "T1048.002",
+   "name": "Exfiltrate data HTTPS using curl freebsd,linux or macos",
+   "sigma": [
+    "Files were sent out by web upload"
+   ],
+   "elastic": [
+    "Potential Data Exfiltration Through Curl"
+   ]
+  },
+  {
+   "step": "a20",
+   "technique": "T1048.003",
+   "name": "Python3 http.server",
+   "sigma": [
+    "Python WebServer Execution - Linux"
+   ],
+   "elastic": []
+  },
+  {
+   "step": "a21",
+   "technique": "T1486",
+   "name": "Encrypt files using openssl (FreeBSD/Linux)",
+   "sigma": [
+    "Files were locked with a key"
+   ],
+   "elastic": []
+  }
+ ],
+ "unseen_linux": {
+  "sigma": [
+   {
+    "name": "cam-2-cron",
+    "events": 52860,
+    "alarms": 1099,
+    "attack_seconds": 1251,
+    "kill_chain": true,
+    "stories": 2
+   },
+   {
+    "name": "cam-2-rootkit",
+    "events": 49730,
+    "alarms": 1057,
+    "attack_seconds": 722,
+    "kill_chain": true,
+    "stories": 2
+   },
+   {
+    "name": "cam-4",
+    "events": 98321,
+    "alarms": 1280,
+    "attack_seconds": 639,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "cam-5",
+    "events": 50841,
+    "alarms": 1172,
+    "attack_seconds": 118,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "cam-7",
+    "events": 45426,
+    "alarms": 815,
+    "attack_seconds": 2146,
+    "kill_chain": true,
+    "stories": 3
+   },
+   {
+    "name": "attackmate-lateral",
+    "events": 22373,
+    "alarms": 412,
+    "attack_seconds": 122,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "caldera-lateral-scp",
+    "events": 41785,
+    "alarms": 743,
+    "attack_seconds": null,
+    "kill_chain": true,
+    "stories": 3
+   },
+   {
+    "name": "caldera-lateral-ssh",
+    "events": 39603,
+    "alarms": 666,
+    "attack_seconds": null,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "atomic-lateral",
+    "events": 82779,
+    "alarms": 1189,
+    "attack_seconds": null,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "attackmate-privesc",
+    "events": 11721,
+    "alarms": 353,
+    "attack_seconds": 416,
+    "kill_chain": false,
+    "stories": 1
+   },
+   {
+    "name": "caldera-privesc",
+    "events": 11299,
+    "alarms": 314,
+    "attack_seconds": null,
+    "kill_chain": true,
+    "stories": 1
+   }
+  ],
+  "elastic": [
+   {
+    "name": "cam-2-cron",
+    "events": 52860,
+    "alarms": 27,
+    "attack_seconds": 1251,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "cam-2-rootkit",
+    "events": 49730,
+    "alarms": 27,
+    "attack_seconds": 722,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "cam-4",
+    "events": 98321,
+    "alarms": 36,
+    "attack_seconds": 639,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "cam-5",
+    "events": 50841,
+    "alarms": 25,
+    "attack_seconds": 118,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "cam-7",
+    "events": 45426,
+    "alarms": 25,
+    "attack_seconds": 2146,
+    "kill_chain": false,
+    "stories": 1
+   },
+   {
+    "name": "attackmate-lateral",
+    "events": 22373,
+    "alarms": 15,
+    "attack_seconds": 122,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "caldera-lateral-scp",
+    "events": 41785,
+    "alarms": 14,
+    "attack_seconds": null,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "caldera-lateral-ssh",
+    "events": 39603,
+    "alarms": 21,
+    "attack_seconds": null,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "atomic-lateral",
+    "events": 82779,
+    "alarms": 30,
+    "attack_seconds": null,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "attackmate-privesc",
+    "events": 11721,
+    "alarms": 4,
+    "attack_seconds": 416,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "caldera-privesc",
+    "events": 11299,
+    "alarms": 7,
+    "attack_seconds": null,
+    "kill_chain": false,
+    "stories": 0
+   }
+  ],
+  "both": [
+   {
+    "name": "cam-2-cron",
+    "events": 52860,
+    "alarms": 1126,
+    "attack_seconds": 1251,
+    "kill_chain": true,
+    "stories": 2
+   },
+   {
+    "name": "cam-2-rootkit",
+    "events": 49730,
+    "alarms": 1084,
+    "attack_seconds": 722,
+    "kill_chain": true,
+    "stories": 2
+   },
+   {
+    "name": "cam-4",
+    "events": 98321,
+    "alarms": 1316,
+    "attack_seconds": 639,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "cam-5",
+    "events": 50841,
+    "alarms": 1197,
+    "attack_seconds": 118,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "cam-7",
+    "events": 45426,
+    "alarms": 840,
+    "attack_seconds": 2146,
+    "kill_chain": true,
+    "stories": 3
+   },
+   {
+    "name": "attackmate-lateral",
+    "events": 22373,
+    "alarms": 427,
+    "attack_seconds": 122,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "caldera-lateral-scp",
+    "events": 41785,
+    "alarms": 757,
+    "attack_seconds": null,
+    "kill_chain": true,
+    "stories": 3
+   },
+   {
+    "name": "caldera-lateral-ssh",
+    "events": 39603,
+    "alarms": 687,
+    "attack_seconds": null,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "atomic-lateral",
+    "events": 82779,
+    "alarms": 1219,
+    "attack_seconds": null,
+    "kill_chain": false,
+    "stories": 0
+   },
+   {
+    "name": "attackmate-privesc",
+    "events": 11721,
+    "alarms": 357,
+    "attack_seconds": 416,
+    "kill_chain": false,
+    "stories": 1
+   },
+   {
+    "name": "caldera-privesc",
+    "events": 11299,
+    "alarms": 321,
+    "attack_seconds": null,
+    "kill_chain": true,
+    "stories": 1
+   }
+  ]
+ },
+ "mizan_linux": {
+  "sigma": {
+   "alarms": 3075,
+   "before": [
+    [
+     "06 17:57:40",
+     "takeover",
+     [
+      "egress01"
+     ]
+    ],
+    [
+     "06 18:09:13",
+     "theft-or-damage",
+     [
+      "k8s01"
+     ]
+    ],
+    [
+     "06 18:30:03",
+     "foothold",
+     [
+      "lnx01"
+     ]
+    ],
+    [
+     "06 18:30:09",
+     "kill-chain",
+     [
+      "lnx01"
+     ]
+    ],
+    [
+     "06 18:31:33",
+     "takeover",
+     [
+      "lnx01"
+     ]
+    ],
+    [
+     "06 18:31:33",
+     "theft-or-damage",
+     [
+      "lnx01"
+     ]
+    ],
+    [
+     "06 18:40:28",
+     "takeover",
+     [
+      "k8s01"
+     ]
+    ],
+    [
+     "06 18:45:35",
+     "takeover",
+     [
+      "k8s02"
+     ]
+    ]
+   ],
+   "during": [
+    [
+     "06 19:13:08",
+     "kill-chain",
+     [
+      "k8s02"
+     ],
+     "Execution > Persistence > Stealth > Defense Impairment > Discovery > Command and Control"
+    ],
+    [
+     "06 19:35:42",
+     "kill-chain",
+     [
+      "k8s01"
+     ],
+     "Execution > Persistence > Stealth > Defense Impairment > Discovery > Collection > Command and Control > Impact"
+    ],
+    [
+     "06 19:59:12",
+     "theft-or-damage",
+     [
+      "k8s02"
+     ],
+     "Suspicious Curl File Upload - Linux"
+    ]
+   ],
+   "after": []
+  },
+  "elastic": {
+   "alarms": 2092,
+   "before": [],
+   "during": [
+    [
+     "06 19:18:36",
+     "foothold",
+     [
+      "lnx01"
+     ],
+     "Potential Code Execution via Postgresql -> Potential Impersonation Attempt via Kubectl"
+    ],
+    [
+     "06 19:18:36",
+     "takeover",
+     [
+      "lnx01"
+     ],
+     "credential-access, persistence"
+    ],
+    [
+     "06 19:18:36",
+     "kill-chain",
+     [
+      "lnx01"
+     ],
+     "Initial Access > Execution > Persistence > Privilege Escalation > Defense Impairment > Credential Access > Discovery > Lateral Movement > Exfiltration > Impact"
+    ],
+    [
+     "06 20:01:14",
+     "theft-or-damage",
+     [
+      "lnx01"
+     ],
+     "Potential Data Splitting Detected"
+    ]
+   ],
+   "after": []
+  },
+  "both": {
+   "alarms": 5166,
+   "before": [
+    [
+     "06 17:57:40",
+     "takeover",
+     [
+      "egress01"
+     ]
+    ],
+    [
+     "06 18:09:13",
+     "takeover",
+     [
+      "k8s01"
+     ]
+    ],
+    [
+     "06 18:09:13",
+     "kill-chain",
+     [
+      "k8s01"
+     ]
+    ],
+    [
+     "06 18:09:13",
+     "theft-or-damage",
+     [
+      "k8s01"
+     ]
+    ],
+    [
+     "06 18:26:03",
+     "theft-or-damage",
+     [
+      "lnx01"
+     ]
+    ],
+    [
+     "06 18:30:03",
+     "takeover",
+     [
+      "lnx01"
+     ]
+    ],
+    [
+     "06 18:30:03",
+     "kill-chain",
+     [
+      "lnx01"
+     ]
+    ],
+    [
+     "06 18:30:03",
+     "foothold",
+     [
+      "lnx01"
+     ]
+    ],
+    [
+     "06 18:45:35",
+     "takeover",
+     [
+      "k8s02"
+     ]
+    ]
+   ],
+   "during": [
+    [
+     "06 19:05:30",
+     "kill-chain",
+     [
+      "k8s02"
+     ],
+     "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Command and Control"
+    ],
+    [
+     "06 19:59:12",
+     "theft-or-damage",
+     [
+      "k8s02"
+     ],
+     "Suspicious Curl File Upload - Linux"
+    ]
+   ],
+   "after": [
+    [
+     "07 00:41:43",
+     "kill-chain",
+     [
+      "egress01"
+     ]
+    ]
+   ]
+  }
+ }
+}

@@ -9,6 +9,8 @@ detection:
     selection:
         web-text|re|i: '(copy\s.{1,200}\s(from|to)\s+program|xp_cmdshell|into\s+(out|dump)file|sys_eval\s*\()'
     condition: selection
+falsepositives:
+    - "Penetration tests, and teaching pages about databases"
 level: high
 tags:
     - attack.initial-access

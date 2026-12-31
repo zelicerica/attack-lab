@@ -13,6 +13,8 @@ detection:
     place:
         CommandLine|contains: [' /media/', ' /srv/', ' /var/backups', ' /mnt/', ' /var/lib/mysql']
     condition: tool and deep and place
+falsepositives:
+    - "Clean-up jobs that remove old backups"
 level: high
 tags:
     - attack.impact

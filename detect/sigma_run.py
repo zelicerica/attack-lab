@@ -66,4 +66,4 @@ def run(events, rules):
                     if m: db.execute("alter table logs add column " + Q(m[1].strip('"`').split(".")[-1])); continue
                     errors[str(e)[:80]] += 1; break
         hits += [(ri, n) for n in got]
-    return hits, errors
+    db.close(); return hits, errors
