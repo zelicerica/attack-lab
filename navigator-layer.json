@@ -1,0 +1,652 @@
+{
+ "name": "ATT&CK 20.2: cloud",
+ "versions": {
+  "attack": "20",
+  "navigator": "5.1.0",
+  "layer": "4.5"
+ },
+ "domain": "enterprise-attack",
+ "description": "All four cloud platforms together",
+ "techniques": [
+  {
+   "techniqueID": "T1020.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1021",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1021.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1021.008",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1036.010",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1040",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1046",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1048",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1049",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1059.009",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1069",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1069.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1070.008",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1072",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1074",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1074.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1078.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1080",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1082",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1087",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1087.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1087.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1098.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1110.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1114",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1114.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1114.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1119",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1136",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1136.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1137",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1137.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1137.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1137.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1137.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1137.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1137.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1189",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1190",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1195",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1199",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1201",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1204",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1204.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1211",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1212",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1213",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1213.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1213.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1213.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1213.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1213.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1213.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1484",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1484.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1485",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1485.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1486",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1489",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1490",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1491",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1491.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1496",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1496.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1496.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1496.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1496.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1498",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1498.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1498.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1499",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1499.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1499.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1499.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1518",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1518.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1525",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1526",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1528",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1530",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1531",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1534",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1535",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1537",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1538",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1539",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1546",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1548",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1548.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1550",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1550.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1550.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1552",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1552.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1552.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1552.008",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1555",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1555.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1556",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1556.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1556.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1556.009",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1564",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1564.008",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1566",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1566.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1566.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1567",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1567.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1578",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1578.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1578.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1578.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1578.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1578.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1580",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1606",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1606.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1606.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1614",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1619",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1621",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1648",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1649",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1651",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1654",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1657",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1666",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1667",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1671",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1677",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1680",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1684",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1684.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1684.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1685",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1685.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1685.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1686.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1687",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1696",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1696.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1696.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1697",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1698",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1699",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1700",
+   "score": 1
+  }
+ ]
+}
