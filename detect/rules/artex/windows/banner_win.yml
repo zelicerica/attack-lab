@@ -1,20 +1,20 @@
 title: 'Section banners printed between commands (Windows)'
 id: e7c626f6-bc86-508a-8eba-1d8b45284c5c
 status: experimental
-author: attack-lab, from published reports
+author: attack-lab, from published reports and Splunk test logs
 references:
+    - https://github.com/splunk/attack_data/tree/master/datasets/emerging_threats/artex
     - https://www.huntress.com/blog/detecting-artex-intrusions
-    - https://github.com/splunk/security_content/pull/4481
 logsource:
     category: process_creation
     product: windows
 detection:
     selection:
-        CommandLine|re|i: '(echo|write-output|write-host)\s+["'']?(={2,3}|-{3})\s*[a-z0-9 _./-]{2,40}\s*(={2,3}|-{3})'
+        CommandLine|re|i: '(["''](={3}|-{3}) ?[^"''=\n]{2,70} ?(={3}|-{3})["'']|(echo|write-output|write-host)\s+["'']?(={2,3}|-{3})\s*[a-z0-9 _./-]{2,40}\s*(={2,3}|-{3}))'
     condition: selection
 falsepositives:
-    - 'Common in admin scripts too, so it only counts together with something else.'
+    - 'Common in admin scripts too, so it only counts together with other signs.'
 level: low
 tags:
     - attack.execution
-    - attack.t1059.003
+    - attack.t1059.001

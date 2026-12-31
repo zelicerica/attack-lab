@@ -1,0 +1,18 @@
+title: 'A request is stuffed with one repeated letter'
+id: 9b0c9ffe-b4f1-5924-a460-cbc55cd5bb45
+status: experimental
+author: attack-lab, from published reports and Splunk test logs
+references:
+    - https://github.com/splunk/attack_data/tree/master/datasets/emerging_threats/artex
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-uri|re: '(A{40,}|a{40,}|X{40,}|%41{20,})'
+    condition: selection
+falsepositives:
+    - 'Broken clients.'
+level: low
+tags:
+    - attack.initial-access
+    - attack.t1190

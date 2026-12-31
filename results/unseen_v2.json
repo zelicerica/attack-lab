@@ -1,0 +1,1946 @@
+[
+ {
+  "name": "cam-2-cron",
+  "group": "unseen",
+  "platform": "linux",
+  "events": 52860,
+  "computers": 3,
+  "alarms": 1099,
+  "levels": {
+   "informational": 593,
+   "low": 496,
+   "medium": 8,
+   "high": 2
+  },
+  "steps": 21,
+  "attack_seconds": 1251,
+  "fired": [
+   {
+    "at": 1251,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 170,
+    "stages": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 1251,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 170,
+    "stages": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Resource Development > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Lateral Movement",
+   "Command and Control",
+   "Persistence",
+   "Execution",
+   "Discovery",
+   "Credential Access",
+   "Collection",
+   "Exfiltration",
+   "Defense Evasion"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "resource-development",
+   "execution",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "resource-development": 1249,
+   "execution": -1140,
+   "stealth": 1249,
+   "defense-impairment": 1234,
+   "credential-access": 1173,
+   "discovery": 1249,
+   "command-and-control": 1251,
+   "impact": -1143
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-2-rootkit",
+  "group": "unseen",
+  "platform": "linux",
+  "events": 49730,
+  "computers": 3,
+  "alarms": 1057,
+  "levels": {
+   "informational": 587,
+   "low": 460,
+   "medium": 8,
+   "high": 2
+  },
+  "steps": 26,
+  "attack_seconds": 722,
+  "fired": [
+   {
+    "at": 722,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 166,
+    "stages": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 722,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 166,
+    "stages": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Resource Development > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Lateral Movement",
+   "Command and Control",
+   "Persistence",
+   "Discovery",
+   "Credential Access",
+   "Collection",
+   "Exfiltration",
+   "Defense Evasion"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "resource-development",
+   "execution",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "resource-development": 720,
+   "execution": -892,
+   "stealth": 720,
+   "defense-impairment": 705,
+   "credential-access": 645,
+   "discovery": 720,
+   "command-and-control": 722,
+   "impact": -894
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-4",
+  "group": "unseen",
+  "platform": "linux",
+  "events": 98321,
+  "computers": 4,
+  "alarms": 1280,
+  "levels": {
+   "informational": 652,
+   "low": 589,
+   "medium": 39
+  },
+  "steps": 22,
+  "attack_seconds": 639,
+  "fired": [],
+  "false_before": [],
+  "true_stages": [
+   "Command and Control",
+   "Initial Access",
+   "Lateral Movement",
+   "Defense Evasion",
+   "Privilege Escalation",
+   "Persistence",
+   "Discovery"
+  ],
+  "stages_found": [],
+  "story_hosts": [],
+  "final_stages": [],
+  "final_first": {},
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-5",
+  "group": "unseen",
+  "platform": "linux",
+  "events": 50841,
+  "computers": 3,
+  "alarms": 1172,
+  "levels": {
+   "informational": 658,
+   "low": 513,
+   "medium": 1
+  },
+  "steps": 3,
+  "attack_seconds": 118,
+  "fired": [],
+  "false_before": [],
+  "true_stages": [
+   "Credential-Access",
+   "Lateral-Movement"
+  ],
+  "stages_found": [],
+  "story_hosts": [],
+  "final_stages": [],
+  "final_first": {},
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-7",
+  "group": "unseen",
+  "platform": "linux",
+  "events": 45426,
+  "computers": 3,
+  "alarms": 815,
+  "levels": {
+   "informational": 501,
+   "low": 289,
+   "high": 4,
+   "medium": 21
+  },
+  "steps": 13,
+  "attack_seconds": 2146,
+  "fired": [
+   {
+    "at": 1433,
+    "id": "foothold",
+    "hosts": [
+     "docker"
+    ],
+    "points": 87,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment"
+    ],
+    "strong": [
+     "initial-access",
+     "execution"
+    ],
+    "why": "Suspicious Web Server Child Process - Linux -> A shell was started by a program that serves pages or opens documents"
+   },
+   {
+    "at": 1433,
+    "id": "kill-chain",
+    "hosts": [
+     "docker"
+    ],
+    "points": 152,
+    "stages": [
+     "resource-development",
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control"
+    ],
+    "strong": [
+     "resource-development",
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "Resource Development > Initial Access > Execution > Stealth > Defense Impairment > Command and Control"
+   },
+   {
+    "at": 1667,
+    "id": "takeover",
+    "hosts": [
+     "docker"
+    ],
+    "points": 166,
+    "stages": [
+     "resource-development",
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control"
+    ],
+    "strong": [
+     "resource-development",
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "command-and-control"
+    ],
+    "why": "defense-impairment, persistence"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Defense Evasion",
+   "Persistence",
+   "Privilege Escalation",
+   "Lateral Movement",
+   "Credential Access",
+   "Collection",
+   "Exfiltration"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Defense Evasion",
+   "Execution",
+   "Initial Access"
+  ],
+  "story_hosts": [
+   "docker"
+  ],
+  "final_stages": [
+   "resource-development",
+   "initial-access",
+   "execution",
+   "stealth",
+   "defense-impairment",
+   "command-and-control"
+  ],
+  "final_first": {
+   "resource-development": 1433,
+   "initial-access": 1433,
+   "execution": 1433,
+   "stealth": -1000,
+   "defense-impairment": -1003,
+   "command-and-control": 1433
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "attackmate-lateral",
+  "group": "unseen",
+  "platform": "linux",
+  "events": 22373,
+  "computers": 2,
+  "alarms": 412,
+  "levels": {
+   "informational": 224,
+   "low": 188
+  },
+  "steps": 5,
+  "attack_seconds": 122,
+  "fired": [],
+  "false_before": [],
+  "true_stages": [
+   "Initial Access",
+   "Lateral Movement",
+   "Discovery"
+  ],
+  "stages_found": [],
+  "story_hosts": [],
+  "final_stages": [],
+  "final_first": {},
+  "rule_errors": {}
+ },
+ {
+  "name": "caldera-lateral-scp",
+  "group": "unseen",
+  "platform": "linux",
+  "events": 41785,
+  "computers": 2,
+  "alarms": 743,
+  "levels": {
+   "low": 313,
+   "informational": 428,
+   "high": 2
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 3303891,
+    "id": "takeover",
+    "hosts": [
+     "target"
+    ],
+    "points": 167,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "defense-impairment",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "defense-impairment, persistence"
+   },
+   {
+    "at": 3303891,
+    "id": "kill-chain",
+    "hosts": [
+     "target"
+    ],
+    "points": 167,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "defense-impairment",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Execution > Persistence > Stealth > Defense Impairment > Discovery > Command and Control"
+   },
+   {
+    "at": 3304010,
+    "id": "spread",
+    "hosts": [
+     "target",
+     "target2"
+    ],
+    "points": 334,
+    "stages": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "defense-impairment",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "target -> target2 (login), then \"A program in a temporary or hidden folder opened a connection\""
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "target",
+   "target2"
+  ],
+  "final_stages": [
+   "resource-development",
+   "execution",
+   "persistence",
+   "stealth",
+   "defense-impairment",
+   "discovery",
+   "command-and-control"
+  ],
+  "final_first": {
+   "resource-development": 3303891,
+   "execution": 3303809,
+   "persistence": 3289307,
+   "stealth": 3289309,
+   "defense-impairment": 3303811,
+   "discovery": 3289306,
+   "command-and-control": 3303891
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "caldera-lateral-ssh",
+  "group": "unseen",
+  "platform": "linux",
+  "events": 39603,
+  "computers": 2,
+  "alarms": 666,
+  "levels": {
+   "low": 293,
+   "informational": 373
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [],
+  "final_stages": [],
+  "final_first": {},
+  "rule_errors": {}
+ },
+ {
+  "name": "atomic-lateral",
+  "group": "unseen",
+  "platform": "linux",
+  "events": 82779,
+  "computers": 2,
+  "alarms": 1189,
+  "levels": {
+   "low": 502,
+   "informational": 660,
+   "high": 27
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [],
+  "final_stages": [],
+  "final_first": {},
+  "rule_errors": {}
+ },
+ {
+  "name": "attackmate-privesc",
+  "group": "unseen",
+  "platform": "linux",
+  "events": 11721,
+  "computers": 1,
+  "alarms": 353,
+  "levels": {
+   "informational": 189,
+   "low": 132,
+   "high": 4,
+   "medium": 28
+  },
+  "steps": 8,
+  "attack_seconds": 416,
+  "fired": [
+   {
+    "at": 81,
+    "id": "foothold",
+    "hosts": [
+     "target"
+    ],
+    "points": 146,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Initial Access",
+   "Execution",
+   "Persistence",
+   "Privilege Escalation",
+   "Discovery"
+  ],
+  "stages_found": [],
+  "story_hosts": [],
+  "final_stages": [],
+  "final_first": {},
+  "rule_errors": {}
+ },
+ {
+  "name": "caldera-privesc",
+  "group": "unseen",
+  "platform": "linux",
+  "events": 11299,
+  "computers": 1,
+  "alarms": 314,
+  "levels": {
+   "low": 126,
+   "informational": 172,
+   "medium": 9,
+   "high": 7
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 11519138,
+    "id": "kill-chain",
+    "hosts": [
+     "target"
+    ],
+    "points": 165,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "target"
+  ],
+  "final_stages": [
+   "resource-development",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "resource-development": 11519604,
+   "execution": 11519139,
+   "persistence": 11519026,
+   "privilege-escalation": 11519070,
+   "stealth": 11519017,
+   "defense-impairment": 11519138,
+   "discovery": 11519016,
+   "command-and-control": 11519139,
+   "impact": 11519017
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "apt29-day2",
+  "group": "unseen",
+  "platform": "windows",
+  "events": 587286,
+  "computers": 4,
+  "alarms": 3611,
+  "levels": {
+   "medium": 3228,
+   "informational": 234,
+   "high": 96,
+   "low": 53
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 280,
+    "id": "takeover",
+    "hosts": [
+     "UTICA"
+    ],
+    "points": 177,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "command-and-control"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "command-and-control"
+    ],
+    "why": "persistence, privilege-escalation"
+   },
+   {
+    "at": 285,
+    "id": "theft-or-damage",
+    "hosts": [
+     "UTICA"
+    ],
+    "points": 192,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "New Root or CA or AuthRoot Certificate to Store"
+   },
+   {
+    "at": 285,
+    "id": "kill-chain",
+    "hosts": [
+     "UTICA"
+    ],
+    "points": 192,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Execution > Persistence > Privilege Escalation > Stealth > Command and Control > Impact"
+   },
+   {
+    "at": 717,
+    "id": "spread",
+    "hosts": [
+     "NEWYORK",
+     "UTICA"
+    ],
+    "points": 819,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "UTICA -> NEWYORK (port 5985), then \"Remote PowerShell Session Host Process (WinRM)\""
+   },
+   {
+    "at": 717,
+    "id": "kill-chain",
+    "hosts": [
+     "NEWYORK",
+     "UTICA"
+    ],
+    "points": 819,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Execution > Persistence > Privilege Escalation > Stealth > Credential Access > Discovery > Lateral Movement > Command and Control > Impact"
+   },
+   {
+    "at": 989,
+    "id": "foothold",
+    "hosts": [
+     "UTICA"
+    ],
+    "points": 1089,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "Suspicious Remote Logon with Explicit Credentials -> Powershell Install a DLL in System Directory"
+   },
+   {
+    "at": 1158,
+    "id": "theft-or-damage",
+    "hosts": [
+     "NEWYORK",
+     "UTICA"
+    ],
+    "points": 1392,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "command-and-control",
+     "exfiltration",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "why": "WebDav Client Execution Via Rundll32.EXE"
+   },
+   {
+    "at": 1649,
+    "id": "spread",
+    "hosts": [
+     "NEWYORK",
+     "SCRANTON",
+     "UTICA"
+    ],
+    "points": 1857,
+    "stages": [
+     "resource-development",
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "command-and-control",
+     "exfiltration",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "initial-access",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "why": "UTICA -> SCRANTON (port 5985), then \"Remote PowerShell Session Host Process (WinRM)\""
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "NEWYORK",
+   "SCRANTON",
+   "UTICA"
+  ],
+  "final_stages": [
+   "resource-development",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "lateral-movement",
+   "collection",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "resource-development": 1219,
+   "initial-access": 919,
+   "execution": 905,
+   "persistence": 1995,
+   "privilege-escalation": 439,
+   "stealth": 905,
+   "defense-impairment": 1506,
+   "credential-access": 659,
+   "discovery": 1030,
+   "lateral-movement": 871,
+   "collection": 1113,
+   "command-and-control": 280,
+   "exfiltration": 1158,
+   "impact": 227
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "apt3-empire",
+  "group": "unseen",
+  "platform": "windows",
+  "events": 121580,
+  "computers": 4,
+  "alarms": 741,
+  "levels": {
+   "informational": 348,
+   "low": 165,
+   "high": 43,
+   "medium": 185
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 982706,
+    "id": "spread",
+    "hosts": [
+     "HFDC01",
+     "HR001"
+    ],
+    "points": 318,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery"
+    ],
+    "why": "HR001 -> HFDC01 (login), then \"AD Privileged Users or Groups Reconnaissance\""
+   },
+   {
+    "at": 983368,
+    "id": "kill-chain",
+    "hosts": [
+     "HFDC01",
+     "HR001"
+    ],
+    "points": 435,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "lateral-movement",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "lateral-movement"
+    ],
+    "why": "Execution > Stealth > Defense Impairment > Discovery > Lateral Movement > Impact"
+   },
+   {
+    "at": 983368,
+    "id": "foothold",
+    "hosts": [
+     "HR001"
+    ],
+    "points": 424,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "lateral-movement",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "lateral-movement"
+    ],
+    "why": "Password Provided In Command Line Of Net.EXE -> Weak or Abused Passwords In CLI"
+   },
+   {
+    "at": 983368,
+    "id": "takeover",
+    "hosts": [
+     "HR001"
+    ],
+    "points": 424,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "lateral-movement",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "lateral-movement"
+    ],
+    "why": "defense-impairment, persistence"
+   },
+   {
+    "at": 984686,
+    "id": "takeover",
+    "hosts": [
+     "HFDC01"
+    ],
+    "points": 176,
+    "stages": [
+     "privilege-escalation",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "impact"
+    ],
+    "strong": [
+     "privilege-escalation",
+     "credential-access",
+     "discovery",
+     "lateral-movement"
+    ],
+    "why": "credential-access, privilege-escalation"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "HFDC01",
+   "HR001"
+  ],
+  "final_stages": [
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "lateral-movement",
+   "impact"
+  ],
+  "final_first": {
+   "initial-access": 986382,
+   "execution": 982059,
+   "persistence": 983652,
+   "privilege-escalation": 984685,
+   "stealth": 983255,
+   "defense-impairment": 982068,
+   "credential-access": 984686,
+   "discovery": 983846,
+   "lateral-movement": 983368,
+   "impact": 981997
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "apt3-caldera",
+  "group": "unseen",
+  "platform": "windows",
+  "events": 101904,
+  "computers": 5,
+  "alarms": 29708,
+  "levels": {
+   "informational": 104,
+   "medium": 9122,
+   "high": 20439,
+   "low": 43
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 271,
+    "id": "spread",
+    "hosts": [
+     "HFDC01",
+     "IT001"
+    ],
+    "points": 267,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "stealth",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "IT001 -> HFDC01 (login), then \"Password Policy Enumerated\""
+   },
+   {
+    "at": 271,
+    "id": "kill-chain",
+    "hosts": [
+     "HFDC01",
+     "IT001"
+    ],
+    "points": 267,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "stealth",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Execution > Persistence > Stealth > Discovery > Command and Control > Impact"
+   },
+   {
+    "at": 419,
+    "id": "takeover",
+    "hosts": [
+     "IT001"
+    ],
+    "points": 642,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "HFDC01",
+   "IT001"
+  ],
+  "final_stages": [
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "lateral-movement",
+   "collection",
+   "command-and-control"
+  ],
+  "final_first": {
+   "execution": 424,
+   "persistence": 32,
+   "privilege-escalation": 639,
+   "stealth": 424,
+   "defense-impairment": 724,
+   "credential-access": 657,
+   "discovery": 254,
+   "lateral-movement": 420,
+   "collection": 644,
+   "command-and-control": 32
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "lsass-campaign-1",
+  "group": "unseen",
+  "platform": "windows",
+  "events": 53698,
+  "computers": 1,
+  "alarms": 243,
+  "levels": {
+   "informational": 81,
+   "medium": 27,
+   "high": 112,
+   "low": 23
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 415024,
+    "id": "takeover",
+    "hosts": [
+     "MKT01"
+    ],
+    "points": 56,
+    "stages": [
+     "privilege-escalation",
+     "credential-access",
+     "impact"
+    ],
+    "strong": [
+     "privilege-escalation",
+     "credential-access"
+    ],
+    "why": "credential-access, privilege-escalation"
+   },
+   {
+    "at": 483424,
+    "id": "kill-chain",
+    "hosts": [
+     "MKT01"
+    ],
+    "points": 218,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "discovery"
+    ],
+    "strong": [
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "discovery"
+    ],
+    "why": "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Discovery"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "MKT01"
+  ],
+  "final_stages": [
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control"
+  ],
+  "final_first": {
+   "execution": 483451,
+   "persistence": 483424,
+   "privilege-escalation": 483424,
+   "stealth": 483300,
+   "defense-impairment": 483633,
+   "credential-access": 483618,
+   "discovery": 483645,
+   "command-and-control": 483640
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "lsass-campaign-2",
+  "group": "unseen",
+  "platform": "windows",
+  "events": 42482,
+  "computers": 1,
+  "alarms": 244,
+  "levels": {
+   "low": 9,
+   "high": 183,
+   "medium": 27,
+   "informational": 25
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 68560,
+    "id": "foothold",
+    "hosts": [
+     "ACCT01"
+    ],
+    "points": 216,
+    "stages": [
+     "initial-access",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "initial-access",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "Suspicious Double Extension File Execution -> Cred Dump Tools Dropped Files"
+   },
+   {
+    "at": 68560,
+    "id": "takeover",
+    "hosts": [
+     "ACCT01"
+    ],
+    "points": 216,
+    "stages": [
+     "initial-access",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "initial-access",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 68635,
+    "id": "kill-chain",
+    "hosts": [
+     "ACCT01"
+    ],
+    "points": 276,
+    "stages": [
+     "resource-development",
+     "initial-access",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "initial-access",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "Resource Development > Initial Access > Stealth > Defense Impairment > Credential Access > Discovery"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "ACCT01"
+  ],
+  "final_stages": [
+   "resource-development",
+   "initial-access",
+   "execution",
+   "persistence",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery"
+  ],
+  "final_first": {
+   "resource-development": 68636,
+   "initial-access": 68455,
+   "execution": 68734,
+   "persistence": 68781,
+   "stealth": 68441,
+   "defense-impairment": 68437,
+   "credential-access": 68636,
+   "discovery": 68470
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "lsass-campaign-3",
+  "group": "unseen",
+  "platform": "windows",
+  "events": 41954,
+  "computers": 1,
+  "alarms": 189,
+  "levels": {
+   "informational": 26,
+   "high": 122,
+   "medium": 35,
+   "low": 6
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 16616,
+    "id": "takeover",
+    "hosts": [
+     "PRD01"
+    ],
+    "points": 56,
+    "stages": [
+     "privilege-escalation",
+     "credential-access",
+     "impact"
+    ],
+    "strong": [
+     "privilege-escalation",
+     "credential-access"
+    ],
+    "why": "credential-access, privilege-escalation"
+   },
+   {
+    "at": 41669,
+    "id": "kill-chain",
+    "hosts": [
+     "PRD01"
+    ],
+    "points": 156,
+    "stages": [
+     "execution",
+     "privilege-escalation",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "privilege-escalation",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "Execution > Privilege Escalation > Defense Impairment > Credential Access > Discovery > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "PRD01"
+  ],
+  "final_stages": [
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "impact"
+  ],
+  "final_first": {
+   "execution": 41703,
+   "persistence": 41785,
+   "privilege-escalation": 41785,
+   "stealth": 41689,
+   "defense-impairment": 41684,
+   "credential-access": 16616,
+   "discovery": 41716,
+   "impact": 16503
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "lsass-campaign-4",
+  "group": "unseen",
+  "platform": "windows",
+  "events": 40568,
+  "computers": 1,
+  "alarms": 108,
+  "levels": {
+   "medium": 57,
+   "high": 36,
+   "low": 7,
+   "critical": 1,
+   "informational": 7
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 500259,
+    "id": "takeover",
+    "hosts": [
+     "IT01"
+    ],
+    "points": 198,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "credential-access, defense-impairment"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [],
+  "final_stages": [],
+  "final_first": {},
+  "rule_errors": {}
+ },
+ {
+  "name": "lsass-campaign-5",
+  "group": "unseen",
+  "platform": "windows",
+  "events": 59707,
+  "computers": 1,
+  "alarms": 120,
+  "levels": {
+   "informational": 23,
+   "low": 7,
+   "high": 72,
+   "medium": 18
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 68691,
+    "id": "takeover",
+    "hosts": [
+     "MKT01"
+    ],
+    "points": 182,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 68819,
+    "id": "kill-chain",
+    "hosts": [
+     "MKT01"
+    ],
+    "points": 227,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "Execution > Persistence > Stealth > Defense Impairment > Credential Access > Discovery"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "MKT01"
+  ],
+  "final_stages": [
+   "execution",
+   "persistence",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery"
+  ],
+  "final_first": {
+   "execution": 68495,
+   "persistence": 68819,
+   "stealth": 68462,
+   "defense-impairment": 68448,
+   "credential-access": 68691,
+   "discovery": 68519
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "lsass-campaign-6",
+  "group": "unseen",
+  "platform": "windows",
+  "events": 58096,
+  "computers": 1,
+  "alarms": 81,
+  "levels": {
+   "informational": 7,
+   "low": 6,
+   "high": 56,
+   "medium": 9,
+   "critical": 3
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 68649,
+    "id": "takeover",
+    "hosts": [
+     "MKT01"
+    ],
+    "points": 197,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 68649,
+    "id": "kill-chain",
+    "hosts": [
+     "MKT01"
+    ],
+    "points": 257,
+    "stages": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "resource-development",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "Resource Development > Execution > Stealth > Defense Impairment > Credential Access > Discovery"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "MKT01"
+  ],
+  "final_stages": [
+   "resource-development",
+   "execution",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery"
+  ],
+  "final_first": {
+   "resource-development": 68649,
+   "execution": 68494,
+   "stealth": 68459,
+   "defense-impairment": 68447,
+   "credential-access": 68649,
+   "discovery": 68520
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "lsass-campaign-7",
+  "group": "unseen",
+  "platform": "windows",
+  "events": 57724,
+  "computers": 1,
+  "alarms": 127,
+  "levels": {
+   "informational": 5,
+   "low": 5,
+   "high": 110,
+   "medium": 7
+  },
+  "steps": 0,
+  "attack_seconds": null,
+  "fired": [
+   {
+    "at": 81043,
+    "id": "takeover",
+    "hosts": [
+     "MKT01"
+    ],
+    "points": 182,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 81043,
+    "id": "kill-chain",
+    "hosts": [
+     "MKT01"
+    ],
+    "points": 188,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "impact"
+    ],
+    "strong": [
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "Execution > Stealth > Defense Impairment > Credential Access > Discovery > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [],
+  "stages_found": [],
+  "story_hosts": [
+   "MKT01"
+  ],
+  "final_stages": [
+   "execution",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "impact"
+  ],
+  "final_first": {
+   "execution": 80865,
+   "stealth": 80836,
+   "defense-impairment": 80828,
+   "credential-access": 81053,
+   "discovery": 80887,
+   "impact": 55664
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "activemq-lockbit",
+  "empty": true,
+  "steps": 0
+ }
+]

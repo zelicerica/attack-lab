@@ -1,0 +1,22 @@
+title: 'A web client with a made-up name that describes its own task'
+id: c59bf8d6-02b4-56ac-be14-ee9e4e0812cb
+status: experimental
+author: attack-lab, from published reports and Splunk test logs
+references:
+    - https://github.com/splunk/attack_data/tree/master/datasets/emerging_threats/artex
+logsource:
+    category: webserver
+detection:
+    selection:
+        cs-user-agent|re|i: '^[a-z]+(-[a-z]+){1,4}/\d'
+    words:
+        cs-user-agent|re|i: '(authorized|assessment|pentest|recon|audit|low-impact|readonly|read-only|security-test|probe)'
+    recon:
+        cs-user-agent|re|i: '(recon|pentest|exploit)[a-z -]*(spider|bot|agent|check|scan)'
+    condition: (selection and words) or recon
+falsepositives:
+    - 'An approved security test.'
+level: medium
+tags:
+    - attack.reconnaissance
+    - attack.t1595.002

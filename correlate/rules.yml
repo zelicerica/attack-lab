@@ -41,5 +41,6 @@ correlations:
     title: The ARTEX agent may be at work
     scope: family         # rules in detect/rules/artex, written from published reports
     family: artex
-    weak_signs: 2
+    weak_signs: 2          # two kinds of weak sign on one computer
+    repeats: 3             # or one kind in three different commands
     within: 60

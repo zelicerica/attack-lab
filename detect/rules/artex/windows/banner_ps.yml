@@ -1,0 +1,21 @@
+title: 'Section banners printed between commands (PowerShell script)'
+id: f11e9631-5e86-565c-bfe6-7d11a692aec3
+status: experimental
+author: attack-lab, from published reports and Splunk test logs
+references:
+    - https://github.com/splunk/attack_data/tree/master/datasets/emerging_threats/artex
+logsource:
+    category: ps_script
+    product: windows
+detection:
+    selection:
+        ScriptBlockText|re|i: '(["''](={3}|-{3}) ?[^"''=\n]{2,70} ?(={3}|-{3})["'']|(echo|write-output|write-host)\s+["'']?(={2,3}|-{3})\s*[a-z0-9 _./-]{2,40}\s*(={2,3}|-{3}))'
+    file:
+        Path|contains: '\'
+    condition: selection and not file
+falsepositives:
+    - 'Common in admin scripts too, so it only counts together with other signs.'
+level: low
+tags:
+    - attack.execution
+    - attack.t1059.001

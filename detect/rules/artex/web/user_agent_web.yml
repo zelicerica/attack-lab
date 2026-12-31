@@ -1,16 +1,18 @@
-title: 'ARTEX: the tool names itself to the web server'
+title: 'An AI attack tool names itself to the web server'
 id: efb971e2-6969-51b1-ba92-297adbb673ff
 status: experimental
-author: attack-lab, from published reports
+author: attack-lab, from published reports and Splunk test logs
 references:
-    - https://github.com/ThreatDefence/agentic-attack-detections/blob/main/frameworks/artex/README.md
-    - https://github.com/splunk/security_content/pull/4481
+    - https://github.com/splunk/attack_data/tree/master/datasets/emerging_threats/artex
+    - https://github.com/ThreatDefence/agentic-attack-detections
 logsource:
     category: webserver
 detection:
-    selection:
-        cs-user-agent|re|i: '^(artex[-_/ ]|artex-(worker|enrich|pentest|readonly|auth)|norma/\d)'
-    condition: selection
+    artex:
+        cs-user-agent|re|i: '(^|[^a-z])(artex[-_/ ]|artex$|norma/\d)'
+    others:
+        cs-user-agent|contains: [hexstrike, pentagi, cyberstrike, pentestgpt, xalgorix, redamon]
+    condition: artex or others
 falsepositives:
     - 'An approved security test.'
 level: high

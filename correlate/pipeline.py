@@ -1,7 +1,7 @@
 """Recording -> events -> alarms -> correlations."""
 import bisect, collections, os, re, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from detect import readers, sigma_run
+from detect import readers, sigma_run, web
 from correlate.engine import Engine, Stages
 
 LOGIN = dict(guess=("Many wrong passwords from one place", "medium", ["credential-access"], ["T1110"]),
@@ -70,7 +70,7 @@ class Pipeline:
     def __init__(s, sigma, stages=None):
         """sigma: folder of the public Sigma repository."""
         s.cfg = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rules.yml"))); s.stages = stages or Stages(); own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "detect", "rules")
-        s.sets = {"linux": sigma_run.load([f"{sigma}/rules/linux", f"{own}/linux", f"{own}/artex/linux"], "linux"), "windows": sigma_run.load([f"{sigma}/rules/windows", f"{own}/artex/windows"], "windows")}
+        s.sets = {"linux": sigma_run.load([f"{sigma}/rules/linux", f"{own}/linux", f"{own}/artex/linux", f"{own}/artex/web"], "linux"), "windows": sigma_run.load([f"{sigma}/rules/windows", f"{own}/artex/windows", f"{own}/artex/web"], "windows")}
         s.tags = {p: [s.stages.for_tags(r["tags"]) for r in rs] for p, (rs, _) in s.sets.items()}
 
     def alarms(s, events, platform, ips):
@@ -79,8 +79,8 @@ class Pipeline:
         for r, n in hits:
             e = events[n]; st, tech = s.tags[platform][r]; level = rules[r]["level"]
             if n in quiet and not rules[r]["family"] and (quiet[n] == "installer" or level == "medium"): level = {"high": "low", "critical": "medium"}.get(level, "informational")
-            out.append(dict(time=e["time"], host=e["Computer"], rule=rules[r]["id"], title=rules[r]["title"], level=level, family=rules[r]["family"], stages=st, techniques=tech, detail=str(e.get("CommandLine") or e.get("TargetFilename") or e.get("DestinationIp") or e.get("Image") or "")[:160]))
-        la, links = login_alarms(events, ips)
+            out.append(dict(time=e["time"], host=e["Computer"], rule=rules[r]["id"], title=rules[r]["title"], level=level, family=rules[r]["family"], stages=st, techniques=tech, detail=str(e.get("CommandLine") or e.get("ScriptBlockText") or e.get("TargetFilename") or e.get("cs-uri") or e.get("cs-user-agent") or e.get("DestinationIp") or e.get("Image") or "")[:160]))
+        la, links = login_alarms(events, ips); la += web.visitor_alarms(events)
         return sorted(out + la, key=lambda a: (a["time"], a["host"], a["rule"])), sorted(links + list(net_links(events, ips)), key=lambda l: l[0]), errors
 
     def correlate(s, alarms, links, rules=None):

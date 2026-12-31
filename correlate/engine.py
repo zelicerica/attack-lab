@@ -95,9 +95,16 @@ class Engine:
         a = dict(a, level=s.usual(a))
         if s.fleet_work(a): return []
         old = s.first[h].get(a["rule"])
+        if old and a.get("family") and now - old["time"] <= s.win:         # the same weak sign again, but in a different command
+            old.setdefault("seen", {old.get("detail", "")}); fresh = a.get("detail", "") not in old["seen"]; old["seen"].add(a.get("detail", "")); old["count"] += 1
+            if fresh: return s.check([c for c in s.cfg["correlations"] if c["scope"] == "family"], old, now)
         if old and now - old["time"] <= s.win and s.pt[old["level"]] >= s.pt[a["level"]]: old["count"] += 1; return []
-        s.first[h][a["rule"]] = a = dict(a, count=1); out = []
-        for c in s.cfg["correlations"]:
+        s.first[h][a["rule"]] = a = dict(a, count=1)
+        return s.check(s.cfg["correlations"], a, now)
+
+    def check(s, rules, a, now):
+        out = []
+        for c in rules:
             hit = getattr(s, "_" + c["scope"])(c, a, now)
             for key, hosts, al, why in hit:
                 if (c["id"], key) in s.fired: continue
@@ -129,7 +136,7 @@ class Engine:
         """Signs that name one tool. One strong sign is enough; weak signs need company."""
         if a.get("family") != c["family"]: return
         al = [x for x in s.alarms([a["host"]], now, c["within"]) if x.get("family") == c["family"]]
-        if any(x["level"] in ("high", "critical") for x in al) or len(al) >= c["weak_signs"]: yield a["host"], [a["host"]], s.alarms(s.story(a["host"]), now), "; ".join(sorted({x["title"] for x in al}))
+        if any(x["level"] in ("high", "critical") for x in al) or len(al) >= c["weak_signs"] or any(len(x.get("seen", ())) >= c["repeats"] for x in al): yield a["host"], [a["host"]], s.alarms(s.story(a["host"]), now), "; ".join(sorted({x["title"] for x in al}))
 
     def _link(s, c, a, now):
         if a["level"] not in STRONG: return

@@ -1,0 +1,25 @@
+title: 'One script looks for saved passwords in many places at once'
+id: ead5c9d1-9186-5e09-9826-85430ae17e4b
+status: experimental
+author: attack-lab, from published reports and Splunk test logs
+references:
+    - https://github.com/splunk/attack_data/tree/master/datasets/emerging_threats/artex
+logsource:
+    category: ps_script
+    product: windows
+detection:
+    history:
+        ScriptBlockText|contains: ConsoleHost_history
+    places:
+        ScriptBlockText|contains: [Unattend.xml, sysprep, '.aws', 'credentials', SYSVOL, 'cmdkey', '\\Vault', 'web.config', '.rdp', 'WinSCP', 'PuTTY']
+    acl:
+        ScriptBlockText|contains|all: ['Authenticated Users', 'Get-Acl', 'BUILTIN']
+    condition: (history and places) or acl
+falsepositives:
+    - 'A security audit script.'
+level: medium
+tags:
+    - attack.credential-access
+    - attack.t1552.001
+    - attack.discovery
+    - attack.t1083

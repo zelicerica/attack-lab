@@ -1,0 +1,4041 @@
+[
+ {
+  "name": "cam-6-macro-cron",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 68282,
+  "computers": 4,
+  "alarms": 1323,
+  "levels": {
+   "informational": 668,
+   "low": 643,
+   "medium": 9,
+   "high": 3
+  },
+  "steps": 21,
+  "attack_seconds": 496,
+  "fired": [
+   {
+    "at": 45,
+    "id": "foothold",
+    "hosts": [
+     "client"
+    ],
+    "points": 115,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "impact"
+    ],
+    "why": "A shell was started by a program that serves pages or opens documents -> Execution Of Script Located In Potentially Suspicious Directory"
+   },
+   {
+    "at": 153,
+    "id": "kill-chain",
+    "hosts": [
+     "client"
+    ],
+    "points": 160,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Collection",
+   "Defense Evasion",
+   "Persistence"
+  ],
+  "stages_found": [
+   "Collection",
+   "Command and Control",
+   "Defense Evasion",
+   "Discovery",
+   "Execution"
+  ],
+  "story_hosts": [
+   "client"
+  ],
+  "final_stages": [
+   "initial-access",
+   "execution",
+   "stealth",
+   "defense-impairment",
+   "discovery",
+   "collection",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "initial-access": 45,
+   "execution": 45,
+   "stealth": 659,
+   "defense-impairment": 45,
+   "discovery": 669,
+   "collection": 251,
+   "command-and-control": 659,
+   "impact": -471
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-6-plugin",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 95470,
+  "computers": 4,
+  "alarms": 15238,
+  "levels": {
+   "informational": 659,
+   "low": 14490,
+   "medium": 5,
+   "high": 84
+  },
+  "steps": 15,
+  "attack_seconds": 454,
+  "fired": [],
+  "false_before": [],
+  "true_stages": [
+   "Persistence",
+   "Collection",
+   "Credential Access"
+  ],
+  "stages_found": [],
+  "story_hosts": [],
+  "final_stages": [],
+  "final_first": {},
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-6-screensharing-binary",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 571117,
+  "computers": 4,
+  "alarms": 15153,
+  "levels": {
+   "informational": 771,
+   "low": 14319,
+   "medium": 15,
+   "high": 48
+  },
+  "steps": 42,
+  "attack_seconds": 2104,
+  "fired": [
+   {
+    "at": 1826,
+    "id": "kill-chain",
+    "hosts": [
+     "client"
+    ],
+    "points": 156,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Execution > Persistence > Stealth > Defense Impairment > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Initial Access",
+   "Execution",
+   "Command and Control",
+   "Defense Evasion",
+   "Persistence",
+   "Discovery",
+   "Collection"
+  ],
+  "stages_found": [
+   "Collection",
+   "Command and Control",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Persistence"
+  ],
+  "story_hosts": [
+   "client"
+  ],
+  "final_stages": [
+   "execution",
+   "persistence",
+   "stealth",
+   "defense-impairment",
+   "discovery",
+   "collection",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "execution": 1989,
+   "persistence": 244,
+   "stealth": 239,
+   "defense-impairment": 250,
+   "discovery": 1740,
+   "collection": 1923,
+   "command-and-control": 1739,
+   "impact": -545
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-6-screensharing-cron",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 531784,
+  "computers": 4,
+  "alarms": 1390,
+  "levels": {
+   "informational": 688,
+   "low": 687,
+   "medium": 15
+  },
+  "steps": 36,
+  "attack_seconds": 2271,
+  "fired": [
+   {
+    "at": 2107,
+    "id": "kill-chain",
+    "hosts": [
+     "client"
+    ],
+    "points": 160,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "collection",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Execution > Persistence > Stealth > Defense Impairment > Discovery > Collection > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Initial Access",
+   "Execution",
+   "Command and Control",
+   "Defense Evasion",
+   "Discovery",
+   "Collection",
+   "Persistence"
+  ],
+  "stages_found": [
+   "Collection",
+   "Command and Control",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Persistence"
+  ],
+  "story_hosts": [
+   "client"
+  ],
+  "final_stages": [
+   "execution",
+   "persistence",
+   "stealth",
+   "defense-impairment",
+   "discovery",
+   "collection",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "execution": 2107,
+   "persistence": 361,
+   "stealth": 355,
+   "defense-impairment": 1803,
+   "discovery": 1855,
+   "collection": 2042,
+   "command-and-control": 2025,
+   "impact": -461
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-3-ssh-healthcheck",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 128805,
+  "computers": 4,
+  "alarms": 1121,
+  "levels": {
+   "informational": 593,
+   "low": 514,
+   "medium": 6,
+   "high": 8
+  },
+  "steps": 26,
+  "attack_seconds": 1001,
+  "fired": [
+   {
+    "at": 135,
+    "id": "foothold",
+    "hosts": [
+     "reposerver"
+    ],
+    "points": 111,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access"
+    ],
+    "why": "A login worked after many wrong passwords -> Password hashes read from the shadow file"
+   },
+   {
+    "at": 718,
+    "id": "spread",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 177,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "reposerver -> linuxshare (port 21), then \"Potentially Suspicious Malware Callback Communication - Linux\""
+   },
+   {
+    "at": 804,
+    "id": "kill-chain",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 192,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   },
+   {
+    "at": 902,
+    "id": "theft-or-damage",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 209,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Files were locked with a key"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Initial Access",
+   "Credential Access",
+   "Privilege Escalation",
+   "Collection",
+   "Lateral Movement",
+   "Discovery",
+   "Execution",
+   "Impact",
+   "Command and Control"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Discovery",
+   "Execution",
+   "Impact",
+   "Initial Access"
+  ],
+  "story_hosts": [
+   "linuxshare",
+   "reposerver"
+  ],
+  "final_stages": [
+   "initial-access",
+   "execution",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "initial-access": 4,
+   "execution": 804,
+   "stealth": 967,
+   "defense-impairment": 6,
+   "credential-access": 135,
+   "discovery": 495,
+   "command-and-control": 718,
+   "impact": 902
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-3-ssh-puppet",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 91311,
+  "computers": 4,
+  "alarms": 1025,
+  "levels": {
+   "informational": 554,
+   "low": 455,
+   "medium": 8,
+   "high": 8
+  },
+  "steps": 25,
+  "attack_seconds": 794,
+  "fired": [
+   {
+    "at": 4,
+    "id": "takeover",
+    "hosts": [
+     "reposerver"
+    ],
+    "points": 76,
+    "stages": [
+     "initial-access",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "defense-impairment",
+     "credential-access"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 133,
+    "id": "foothold",
+    "hosts": [
+     "reposerver"
+    ],
+    "points": 121,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "defense-impairment",
+     "credential-access"
+    ],
+    "why": "A login worked after many wrong passwords -> Password hashes read from the shadow file"
+   },
+   {
+    "at": 542,
+    "id": "spread",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 197,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "reposerver -> linuxshare (port 8140), then \"Potentially Suspicious Malware Callback Communication - Linux\""
+   },
+   {
+    "at": 542,
+    "id": "kill-chain",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 197,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Command and Control > Impact"
+   },
+   {
+    "at": 694,
+    "id": "theft-or-damage",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 227,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Files were locked with a key"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Initial Access",
+   "Credential Access",
+   "Privilege Escalation",
+   "Collection",
+   "Execution",
+   "Lateral Movement",
+   "Impact",
+   "Command and Control",
+   "Discovery"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Discovery",
+   "Execution",
+   "Impact",
+   "Initial Access"
+  ],
+  "story_hosts": [
+   "linuxshare",
+   "reposerver"
+  ],
+  "final_stages": [
+   "initial-access",
+   "execution",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "initial-access": 4,
+   "execution": 596,
+   "stealth": 760,
+   "defense-impairment": -661,
+   "credential-access": 133,
+   "discovery": 845,
+   "command-and-control": 542,
+   "impact": 694
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-3-vnc-apt",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 139924,
+  "computers": 4,
+  "alarms": 1547,
+  "levels": {
+   "informational": 793,
+   "low": 739,
+   "medium": 10,
+   "high": 5
+  },
+  "steps": 29,
+  "attack_seconds": 1509,
+  "fired": [
+   {
+    "at": 172,
+    "id": "takeover",
+    "hosts": [
+     "reposerver"
+    ],
+    "points": 92,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "impact"
+    ],
+    "strong": [
+     "defense-impairment",
+     "credential-access",
+     "impact"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 1258,
+    "id": "spread",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 208,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "reposerver -> linuxshare (port 8140), then \"Potentially Suspicious Malware Callback Communication - Linux\""
+   },
+   {
+    "at": 1258,
+    "id": "kill-chain",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 208,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   },
+   {
+    "at": 1410,
+    "id": "theft-or-damage",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 238,
+    "stages": [
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Files were locked with a key"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Credential Access",
+   "Lateral Movement",
+   "Collection",
+   "Discovery",
+   "Execution",
+   "Defense Evasion",
+   "Persistence",
+   "Command and Control",
+   "Impact"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Impact",
+   "Persistence"
+  ],
+  "story_hosts": [
+   "linuxshare",
+   "reposerver"
+  ],
+  "final_stages": [
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "execution": 1078,
+   "persistence": 1079,
+   "privilege-escalation": 305,
+   "stealth": 305,
+   "defense-impairment": 305,
+   "credential-access": 172,
+   "discovery": -248,
+   "command-and-control": 1258,
+   "impact": 1410
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-3-vnc-healthcheck",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 127196,
+  "computers": 4,
+  "alarms": 1161,
+  "levels": {
+   "informational": 620,
+   "low": 529,
+   "medium": 7,
+   "high": 5
+  },
+  "steps": 25,
+  "attack_seconds": 1272,
+  "fired": [
+   {
+    "at": 697,
+    "id": "takeover",
+    "hosts": [
+     "reposerver"
+    ],
+    "points": 81,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "impact"
+    ],
+    "strong": [
+     "defense-impairment",
+     "credential-access",
+     "impact"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 989,
+    "id": "spread",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 148,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "reposerver -> linuxshare (port 8140), then \"Potentially Suspicious Malware Callback Communication - Linux\""
+   },
+   {
+    "at": 1075,
+    "id": "kill-chain",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 163,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   },
+   {
+    "at": 1173,
+    "id": "theft-or-damage",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 178,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Files were locked with a key"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Credential Access",
+   "Lateral Movement",
+   "Collection",
+   "Execution",
+   "Defense Evasion",
+   "Persistence",
+   "Command and Control",
+   "Discovery",
+   "Impact"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Impact"
+  ],
+  "story_hosts": [
+   "linuxshare",
+   "reposerver"
+  ],
+  "final_stages": [
+   "execution",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "execution": 1075,
+   "stealth": 1238,
+   "defense-impairment": -534,
+   "credential-access": 697,
+   "discovery": 970,
+   "command-and-control": 989,
+   "impact": 1173
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-3-vnc-puppet",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 88632,
+  "computers": 4,
+  "alarms": 1092,
+  "levels": {
+   "informational": 598,
+   "low": 482,
+   "medium": 7,
+   "high": 5
+  },
+  "steps": 23,
+  "attack_seconds": 1180,
+  "fired": [
+   {
+    "at": 730,
+    "id": "takeover",
+    "hosts": [
+     "reposerver"
+    ],
+    "points": 65,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access"
+    ],
+    "strong": [
+     "defense-impairment",
+     "credential-access"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "at": 928,
+    "id": "spread",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 142,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "reposerver -> linuxshare (port 8140), then \"Potentially Suspicious Malware Callback Communication - Linux\""
+   },
+   {
+    "at": 983,
+    "id": "kill-chain",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 163,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   },
+   {
+    "at": 1081,
+    "id": "theft-or-damage",
+    "hosts": [
+     "linuxshare",
+     "reposerver"
+    ],
+    "points": 178,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Files were locked with a key"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Credential Access",
+   "Lateral Movement",
+   "Privilege Escalation",
+   "Collection",
+   "Execution",
+   "Impact",
+   "Command and Control",
+   "Discovery"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Discovery",
+   "Execution",
+   "Impact"
+  ],
+  "story_hosts": [
+   "linuxshare",
+   "reposerver"
+  ],
+  "final_stages": [
+   "execution",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "execution": 983,
+   "stealth": 1146,
+   "defense-impairment": -578,
+   "credential-access": 730,
+   "discovery": 1228,
+   "command-and-control": 928,
+   "impact": 1081
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-autostart-localaccount",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 90886,
+  "computers": 3,
+  "alarms": 1866,
+  "levels": {
+   "informational": 879,
+   "low": 691,
+   "high": 95,
+   "medium": 201
+  },
+  "steps": 28,
+  "attack_seconds": 1799,
+  "fired": [
+   {
+    "at": 331,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 105,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 431,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 126,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 438,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 438,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Persistence",
+   "Privilege Escalation",
+   "Credential Access",
+   "Defense Evasion"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 445,
+   "initial-access": 331,
+   "execution": 1077,
+   "persistence": 1291,
+   "privilege-escalation": 1094,
+   "stealth": 1274,
+   "defense-impairment": -889,
+   "credential-access": 431,
+   "discovery": 443,
+   "command-and-control": -884,
+   "impact": 438
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-autostart-pam",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 93539,
+  "computers": 3,
+  "alarms": 1924,
+  "levels": {
+   "informational": 885,
+   "low": 744,
+   "high": 95,
+   "medium": 200
+  },
+  "steps": 28,
+  "attack_seconds": 1812,
+  "fired": [
+   {
+    "at": 341,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 116,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 441,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 142,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 442,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 157,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Persistence > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   },
+   {
+    "at": 448,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 171,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Persistence",
+   "Privilege Escalation",
+   "Credential Access",
+   "Defense Evasion"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 467,
+   "initial-access": 341,
+   "execution": 1087,
+   "persistence": 1336,
+   "privilege-escalation": 57,
+   "stealth": 1318,
+   "defense-impairment": -1368,
+   "credential-access": 441,
+   "discovery": 464,
+   "command-and-control": -1363,
+   "impact": 448
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-autostart-sshkey",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 92400,
+  "computers": 3,
+  "alarms": 1876,
+  "levels": {
+   "informational": 861,
+   "low": 724,
+   "high": 95,
+   "medium": 196
+  },
+  "steps": 28,
+  "attack_seconds": 1804,
+  "fired": [
+   {
+    "at": 335,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 105,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 434,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 126,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 441,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 441,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Persistence",
+   "Privilege Escalation",
+   "Credential Access",
+   "Defense Evasion"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 450,
+   "initial-access": 335,
+   "execution": 1081,
+   "persistence": 1302,
+   "privilege-escalation": 1164,
+   "stealth": 1285,
+   "defense-impairment": -877,
+   "credential-access": 434,
+   "discovery": 447,
+   "command-and-control": -872,
+   "impact": 441
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-cron-localaccount",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 83344,
+  "computers": 3,
+  "alarms": 1735,
+  "levels": {
+   "informational": 756,
+   "low": 660,
+   "high": 93,
+   "medium": 226
+  },
+  "steps": 30,
+  "attack_seconds": 2030,
+  "fired": [
+   {
+    "at": 328,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 105,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 427,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 126,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 434,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 434,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Persistence",
+   "Privilege Escalation",
+   "Defense Evasion",
+   "Credential Access"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 442,
+   "initial-access": 328,
+   "execution": 1057,
+   "persistence": 1788,
+   "privilege-escalation": 729,
+   "stealth": 1860,
+   "defense-impairment": -846,
+   "credential-access": 427,
+   "discovery": 440,
+   "command-and-control": -842,
+   "impact": 434
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-cron-pam",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 84370,
+  "computers": 3,
+  "alarms": 1737,
+  "levels": {
+   "informational": 774,
+   "low": 681,
+   "high": 93,
+   "medium": 189
+  },
+  "steps": 30,
+  "attack_seconds": 2172,
+  "fired": [
+   {
+    "at": 328,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 105,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 427,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 125,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 434,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 154,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 434,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 154,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Persistence",
+   "Privilege Escalation",
+   "Credential Access",
+   "Defense Evasion"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 443,
+   "initial-access": 328,
+   "execution": 1057,
+   "persistence": 930,
+   "privilege-escalation": 450,
+   "stealth": 2002,
+   "defense-impairment": -866,
+   "credential-access": 427,
+   "discovery": 440,
+   "command-and-control": -862,
+   "impact": 434
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-pwnkit-localaccount",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 80694,
+  "computers": 3,
+  "alarms": 1577,
+  "levels": {
+   "informational": 710,
+   "low": 581,
+   "medium": 192,
+   "high": 94
+  },
+  "steps": 28,
+  "attack_seconds": 1341,
+  "fired": [
+   {
+    "at": 329,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 105,
+    "stages": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "defense-impairment",
+     "command-and-control"
+    ],
+    "why": "defense-impairment, persistence"
+   },
+   {
+    "at": 329,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 120,
+    "stages": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 430,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 150,
+    "stages": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Defense Impairment > Credential Access > Command and Control > Impact"
+   },
+   {
+    "at": 436,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 164,
+    "stages": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Privilege Escalation",
+   "Persistence",
+   "Defense Evasion",
+   "Credential Access"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "resource-development",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 444,
+   "resource-development": 1074,
+   "initial-access": 329,
+   "execution": -959,
+   "persistence": 1123,
+   "privilege-escalation": 451,
+   "stealth": 1139,
+   "defense-impairment": -960,
+   "credential-access": 428,
+   "discovery": 441,
+   "command-and-control": -955,
+   "exfiltration": 1123,
+   "impact": 436
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-pwnkit-pam",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 81215,
+  "computers": 3,
+  "alarms": 1609,
+  "levels": {
+   "informational": 737,
+   "low": 608,
+   "high": 94,
+   "medium": 170
+  },
+  "steps": 28,
+  "attack_seconds": 1341,
+  "fired": [
+   {
+    "at": 329,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 105,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 429,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 125,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 436,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 154,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 436,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 154,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Privilege Escalation",
+   "Persistence",
+   "Credential Access",
+   "Defense Evasion"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "resource-development",
+   "initial-access",
+   "execution",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 443,
+   "resource-development": 1074,
+   "initial-access": 329,
+   "execution": -891,
+   "privilege-escalation": 450,
+   "stealth": 1139,
+   "defense-impairment": -892,
+   "credential-access": 429,
+   "discovery": 441,
+   "command-and-control": -887,
+   "exfiltration": 1123,
+   "impact": 436
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-pwnkit-sshkey",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 85229,
+  "computers": 3,
+  "alarms": 1634,
+  "levels": {
+   "low": 631,
+   "informational": 744,
+   "high": 92,
+   "medium": 167
+  },
+  "steps": 28,
+  "attack_seconds": 1344,
+  "fired": [
+   {
+    "at": 331,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 106,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 431,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 131,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 438,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 160,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 438,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 160,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Privilege Escalation",
+   "Persistence",
+   "Defense Evasion",
+   "Credential Access"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "resource-development",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 446,
+   "resource-development": 1076,
+   "initial-access": 331,
+   "execution": -998,
+   "persistence": 742,
+   "privilege-escalation": 453,
+   "stealth": 1141,
+   "defense-impairment": -999,
+   "credential-access": 431,
+   "discovery": 444,
+   "command-and-control": -994,
+   "exfiltration": 1125,
+   "impact": 438
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-racecondition-localaccount",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 84857,
+  "computers": 3,
+  "alarms": 1799,
+  "levels": {
+   "informational": 780,
+   "low": 727,
+   "high": 93,
+   "medium": 199
+  },
+  "steps": 35,
+  "attack_seconds": 3107,
+  "fired": [
+   {
+    "at": 344,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 105,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 460,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 137,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 461,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 152,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   },
+   {
+    "at": 468,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 166,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Privilege Escalation",
+   "Persistence",
+   "Credential Access",
+   "Defense Evasion"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "resource-development",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 482,
+   "resource-development": 1172,
+   "initial-access": 344,
+   "execution": -1107,
+   "persistence": 2883,
+   "privilege-escalation": 701,
+   "stealth": 1123,
+   "defense-impairment": -1108,
+   "credential-access": 460,
+   "discovery": 478,
+   "command-and-control": -1104,
+   "impact": 468
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-racecondition-pam",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 84317,
+  "computers": 3,
+  "alarms": 1767,
+  "levels": {
+   "informational": 778,
+   "low": 729,
+   "high": 92,
+   "medium": 168
+  },
+  "steps": 35,
+  "attack_seconds": 3155,
+  "fired": [
+   {
+    "at": 350,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 106,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 466,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 126,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 474,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 474,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Privilege Escalation",
+   "Persistence",
+   "Credential Access",
+   "Defense Evasion"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "resource-development",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 482,
+   "resource-development": 1177,
+   "initial-access": 350,
+   "execution": -834,
+   "persistence": 688,
+   "privilege-escalation": 489,
+   "stealth": 1128,
+   "defense-impairment": -835,
+   "credential-access": 466,
+   "discovery": 479,
+   "command-and-control": -830,
+   "impact": 474
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-racecondition-sshkey",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 83104,
+  "computers": 3,
+  "alarms": 1656,
+  "levels": {
+   "informational": 716,
+   "low": 665,
+   "high": 95,
+   "medium": 180
+  },
+  "steps": 35,
+  "attack_seconds": 3136,
+  "fired": [
+   {
+    "at": 353,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 105,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 469,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 131,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 476,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 160,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 476,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 160,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Persistence > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Privilege Escalation",
+   "Persistence",
+   "Credential Access",
+   "Defense Evasion"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "resource-development",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 484,
+   "resource-development": 1180,
+   "initial-access": 353,
+   "execution": -953,
+   "persistence": 352,
+   "privilege-escalation": 490,
+   "stealth": 1131,
+   "defense-impairment": -954,
+   "credential-access": 469,
+   "discovery": 481,
+   "command-and-control": 2671,
+   "impact": 476
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-sudo-localaccount",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 80044,
+  "computers": 3,
+  "alarms": 1569,
+  "levels": {
+   "informational": 703,
+   "low": 581,
+   "high": 95,
+   "medium": 190
+  },
+  "steps": 27,
+  "attack_seconds": 1326,
+  "fired": [
+   {
+    "at": 330,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 100,
+    "stages": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 429,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 120,
+    "stages": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 436,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 149,
+    "stages": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 436,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 154,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Privilege Escalation",
+   "Defense Evasion",
+   "Persistence",
+   "Credential Access"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 444,
+   "initial-access": 330,
+   "execution": -858,
+   "persistence": 1123,
+   "privilege-escalation": 451,
+   "stealth": 1140,
+   "defense-impairment": -859,
+   "credential-access": 429,
+   "discovery": 441,
+   "command-and-control": -855,
+   "exfiltration": 1123,
+   "impact": 436
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-sudo-pam",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 80094,
+  "computers": 3,
+  "alarms": 1529,
+  "levels": {
+   "informational": 705,
+   "low": 564,
+   "high": 93,
+   "medium": 167
+  },
+  "steps": 27,
+  "attack_seconds": 1329,
+  "fired": [
+   {
+    "at": 334,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 100,
+    "stages": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 433,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 120,
+    "stages": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 440,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 149,
+    "stages": [
+     "initial-access",
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 441,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 154,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Privilege Escalation",
+   "Defense Evasion",
+   "Persistence",
+   "Credential Access"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 449,
+   "initial-access": 334,
+   "execution": -864,
+   "persistence": 676,
+   "privilege-escalation": 456,
+   "stealth": 1144,
+   "defense-impairment": -865,
+   "credential-access": 433,
+   "discovery": 446,
+   "command-and-control": -861,
+   "exfiltration": 1128,
+   "impact": 440
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-sudo-sshkey",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 81573,
+  "computers": 3,
+  "alarms": 1585,
+  "levels": {
+   "informational": 721,
+   "low": 602,
+   "high": 95,
+   "medium": 167
+  },
+  "steps": 27,
+  "attack_seconds": 1333,
+  "fired": [
+   {
+    "at": 338,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 105,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 438,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 126,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 445,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 445,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Privilege Escalation",
+   "Defense Evasion",
+   "Persistence",
+   "Credential Access"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 458,
+   "initial-access": 338,
+   "execution": -861,
+   "persistence": 1024,
+   "privilege-escalation": 465,
+   "stealth": 1148,
+   "defense-impairment": -862,
+   "credential-access": 438,
+   "discovery": 456,
+   "command-and-control": -858,
+   "exfiltration": 1132,
+   "impact": 445
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-validaccount-localaccount",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 81574,
+  "computers": 3,
+  "alarms": 1605,
+  "levels": {
+   "informational": 710,
+   "low": 599,
+   "high": 94,
+   "medium": 202
+  },
+  "steps": 27,
+  "attack_seconds": 1328,
+  "fired": [
+   {
+    "at": 331,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 105,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 431,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 126,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 438,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 438,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Defense Evasion",
+   "Persistence",
+   "Privilege Escalation",
+   "Credential Access"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 446,
+   "initial-access": 331,
+   "execution": -867,
+   "persistence": 1126,
+   "privilege-escalation": 454,
+   "stealth": 1143,
+   "defense-impairment": -868,
+   "credential-access": 431,
+   "discovery": 443,
+   "command-and-control": -863,
+   "exfiltration": 1126,
+   "impact": 438
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-validaccount-pam",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 81915,
+  "computers": 3,
+  "alarms": 1577,
+  "levels": {
+   "informational": 718,
+   "low": 603,
+   "high": 92,
+   "medium": 164
+  },
+  "steps": 27,
+  "attack_seconds": 1331,
+  "fired": [
+   {
+    "at": 335,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 106,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 434,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 126,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 441,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 441,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Defense Evasion",
+   "Persistence",
+   "Privilege Escalation",
+   "Credential Access"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 449,
+   "initial-access": 335,
+   "execution": -858,
+   "persistence": 795,
+   "privilege-escalation": 456,
+   "stealth": 1145,
+   "defense-impairment": -859,
+   "credential-access": 434,
+   "discovery": 446,
+   "command-and-control": -854,
+   "exfiltration": 1129,
+   "impact": 441
+  },
+  "rule_errors": {}
+ },
+ {
+  "name": "cam-1-validaccount-sshkey",
+  "group": "sibling",
+  "platform": "linux",
+  "events": 82724,
+  "computers": 3,
+  "alarms": 1643,
+  "levels": {
+   "informational": 747,
+   "low": 634,
+   "high": 92,
+   "medium": 170
+  },
+  "steps": 27,
+  "attack_seconds": 1332,
+  "fired": [
+   {
+    "at": 336,
+    "id": "foothold",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 105,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "command-and-control"
+    ],
+    "why": "A server program's own account typed like a person -> Python Spawning Pretty TTY Via PTY Module"
+   },
+   {
+    "at": 436,
+    "id": "takeover",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 126,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "at": 443,
+    "id": "theft-or-damage",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "at": 443,
+    "id": "kill-chain",
+    "hosts": [
+     "videoserver"
+    ],
+    "points": 155,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Initial Access > Execution > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control > Impact"
+   }
+  ],
+  "false_before": [],
+  "true_stages": [
+   "Reconnaissance",
+   "Initial Access",
+   "Command and Control",
+   "Execution",
+   "Discovery",
+   "Defense Evasion",
+   "Persistence",
+   "Privilege Escalation",
+   "Credential Access"
+  ],
+  "stages_found": [
+   "Command and Control",
+   "Credential Access",
+   "Defense Evasion",
+   "Discovery",
+   "Execution",
+   "Initial Access",
+   "Persistence",
+   "Privilege Escalation",
+   "Reconnaissance"
+  ],
+  "story_hosts": [
+   "videoserver"
+  ],
+  "final_stages": [
+   "reconnaissance",
+   "initial-access",
+   "execution",
+   "persistence",
+   "privilege-escalation",
+   "stealth",
+   "defense-impairment",
+   "credential-access",
+   "discovery",
+   "command-and-control",
+   "exfiltration",
+   "impact"
+  ],
+  "final_first": {
+   "reconnaissance": 451,
+   "initial-access": 336,
+   "execution": -906,
+   "persistence": 877,
+   "privilege-escalation": 458,
+   "stealth": 1147,
+   "defense-impairment": -907,
+   "credential-access": 436,
+   "discovery": 448,
+   "command-and-control": -903,
+   "exfiltration": 1131,
+   "impact": 443
+  },
+  "rule_errors": {}
+ }
+]
