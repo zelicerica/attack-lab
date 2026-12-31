@@ -8,6 +8,9 @@
         "SPLUNK_PATHS": "/FULL/PATH/rules/security_content/detections",
         "STORY_PATHS": "/FULL/PATH/rules/security_content/stories",
         "ELASTIC_PATHS": "/FULL/PATH/rules/detection-rules/rules,/FULL/PATH/rules/detection-rules/rules_building_block",
+        "KQL_PATHS": "/FULL/PATH/rules/kql-bertjanp,/FULL/PATH/rules/kql-jkerai1",
+        "SUBLIME_PATHS": "/FULL/PATH/rules/sublime-rules/detection-rules,/FULL/PATH/rules/delivr-detections/sublime-rules",
+        "CQL_HUB_PATHS": "/FULL/PATH/rules/cql-hub/queries",
         "ATTACK_STIX_PATH": "/FULL/PATH/rules/attack-stix-data/enterprise-attack/enterprise-attack.json",
         "DETECTIONS_DB_PATH": "/FULL/PATH/attack-lab/logs/detections.db"
       }

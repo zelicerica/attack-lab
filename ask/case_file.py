@@ -38,6 +38,9 @@ def folders(a):
     return [x for x in out if x not in ("/var/lib", "/usr/lib", "/usr/local", "/usr/share", "/var/log", "/var/tmp")]
 
 
+KINDS = dict(sigma="Sigma", splunk_escu="Splunk ESCU", elastic="Elastic", kql="KQL", sublime="Sublime", crowdstrike_cql="CrowdStrike CQL")      # the six kinds of rules in Michael's server
+
+
 def ask(server, a, cache):
     """What does the server know about this clue?"""
     r = server.tool("get_by_id", id=a["rule"]) if len(a["rule"]) == 36 else {}
@@ -49,7 +52,7 @@ def ask(server, a, cache):
             got = server.tool("list_by_mitre", technique_id=t, limit=400); cache[t] = got.get("detections", got) if isinstance(got, dict) else got
         for x in cache[t]:
             if x["id"] == a["rule"]: continue
-            others[{"splunk_escu": "Splunk", "elastic": "Elastic", "sigma": "Sigma"}.get(x["source_type"], x["source_type"])] += 1
+            others[KINDS.get(x["source_type"], x["source_type"])] += 1
             if x["source_type"] == "elastic":
                 if ("q", x["id"]) not in cache: cache[("q", x["id"])] = exceptions((server.tool("get_by_id", id=x["id"]) or {}).get("query") or "")
                 excuse += [(f, x["name"]) for f in folders(a) if any(f in e for e in cache[("q", x["id"])])]
@@ -72,7 +75,7 @@ def write(story, rows, start, when):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--run", required=True, help="a lab run with events.jsonl in it"); p.add_argument("--rules", required=True, help="folder with sigma, security_content, detection-rules, attack-stix-data")
+    p.add_argument("--run", required=True, help="a lab run with events.jsonl in it"); p.add_argument("--rules", required=True, help="the folder made by tools/fetch_rules.sh")
     p.add_argument("--server", default="npx -y security-detections-mcp@3.3.4"); p.add_argument("--db", default="logs/detections.db"); p.add_argument("--out", default="case.md"); a = p.parse_args()
     import yaml
     from correlate.pipeline import Pipeline
@@ -81,7 +84,7 @@ def main():
     pipe = Pipeline(f"{a.rules}/sigma"); al, li, _ = pipe.alarms(ev, "linux", ips); log = pipe.correlate(al, li).log
     story = next((f for f in log if f["id"] == "kill-chain"), log[0] if log else None)
     if not story: raise SystemExit("No story fired in this run, so there is no case to write.")
-    server = Server(shlex.split(a.server), detections(a.rules, f"{HERE}/detect/rules", a.db)); st = server.tool("get_stats"); print("The server has read", st["total"], "rules:", {k: st[k] for k in ("sigma", "splunk_escu", "elastic")})
+    server = Server(shlex.split(a.server), detections(a.rules, f"{HERE}/detect/rules", a.db)); st = server.tool("get_stats"); print(f"The server has read {st['total']:,} rules: " + ", ".join(f"{st[k]:,} {n}" for k, n in KINDS.items() if st.get(k)))
     cache = {}; rows = [(c, ask(server, c, cache)) for c in clues(al, story)]; server.close(); t0 = ev[0]["time"]
     open(a.out, "w").write(write(story, rows, t0, lambda t: f"{t - t0:.0f} s")); print("Wrote", a.out)
 

@@ -95,20 +95,33 @@ The noisiest alarms:
 
 ## Step 4: ask Michael's server
 
-[Security-Detections-MCP](https://github.com/MHaggis/Security-Detections-MCP) by [Michael Haag](https://x.com/M_haggis) puts thousands of public rules in one place and lets a program, or your AI agent, search them. This script asks the same questions as the video, without any AI:
+[Security-Detections-MCP](https://github.com/MHaggis/Security-Detections-MCP) by [Michael Haag](https://x.com/M_haggis) is an MCP (Model Context Protocol) server. It puts six kinds of detection rules into one library, and lets a program, or your AI agent, ask it questions. We loaded all six, with the folders from Michael's own setup guide:
+
+| Kind | For | Rules |
+|---|---|---|
+| Sigma | any product | 3,304 |
+| Splunk ESCU | Splunk | 2,267 |
+| Elastic | Elastic | 2,351 |
+| KQL | Microsoft Defender and Sentinel | 480 |
+| Sublime (Sublime Security and delivr.to) | e-mail | 1,498 |
+| CrowdStrike CQL | CrowdStrike | 192 |
+| **Together** | | **10,092** |
+
+This script asks the same questions as the video, without any AI:
 
 ```bash
 python3 first-video/questions.py --rules ../rules
 ```
 
-The first start takes up to half a minute, because the server downloads and then reads 5,571 rules. Then every answer comes back in a few thousandths of a second:
+The first start takes up to half a minute, because `npx` downloads the server, and the server reads 10,092 rules. Then every answer comes back in a few thousandths of a second:
 
 | Question | Tool | Answer |
 |---|---|---|
+| Which rules know about phishing? | `count_by_source` with `phishing` | 1,304 rules, from all six kinds. 1,141 of them are Sublime's, because that's where the e-mail rules are |
 | What is "Bypass UAC Using DelegateExecute"? | `search` | A trick to skip the Windows question "do you want to allow this app to make changes?" |
 | What does the rule really look for? | `search`, field `query` | A registry entry ending in `\open\command\DelegateExecute`, left empty |
 | Can I practise it? | `get_raw_yaml`, field `simulation` | Yes, with a published Atomic Red Team test |
-| Which other rules watch this trick? | `get_technique_count` with `T1548.002` | 73 rules |
+| Which other rules watch this trick? | `get_technique_count` with `T1548.002` | 84 rules |
 | What ordinary things set off the noisy alarm? | `search`, field `falsepositives` | Programs that use PowerShell without opening it |
 
 The last answer is the clue to the innocent computer. All 954 alarms on `NEWYORK` came from `wmiprvse.exe`, running as SYSTEM: Windows checking its own settings.

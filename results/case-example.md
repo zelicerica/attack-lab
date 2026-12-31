@@ -20,7 +20,7 @@ Administrator from 10.77.0.66
 ```
 
 - The author says about innocent causes: nothing. Be careful: that is a gap in the rule, not a sign of guilt.
-- Other rules for this technique: 50 from Elastic, 23 from Sigma, 23 from Splunk
+- Other rules for this technique: 2 from CrowdStrike CQL, 50 from Elastic, 4 from KQL, 23 from Sigma, 23 from Splunk ESCU
 
 ### 2. Execution Of Script Located In Potentially Suspicious Directory
 
@@ -44,7 +44,7 @@ webadmin from 10.77.0.66
 ```
 
 - The author says about innocent causes: nothing. Be careful: that is a gap in the rule, not a sign of guilt.
-- Other rules for this technique: 297 from Elastic, 74 from Sigma, 61 from Splunk
+- Other rules for this technique: 9 from CrowdStrike CQL, 297 from Elastic, 12 from KQL, 74 from Sigma, 61 from Splunk ESCU
 
 ### 4. Access of Sudoers File Content
 
@@ -57,7 +57,7 @@ cat /etc/sudoers
 Started by: `sudo cat /etc/sudoers`
 
 - The author says about innocent causes: Legitimate administration activities
-- Other rules for this technique: 2 from Sigma, 1 from Splunk
+- Other rules for this technique: 2 from Sigma, 1 from Splunk ESCU
 
 ### 5. Chmod Targeting Sensitive Directories
 
@@ -70,7 +70,7 @@ chmod u+xs /tmp/evilBinary
 Started by: `sudo chmod u+xs /tmp/evilBinary`
 
 - The author says about innocent causes: Some false positives are to be expected. Apply additional filters as needed before pushing to production.
-- Other rules for this technique: 11 from Elastic, 3 from Sigma, 4 from Splunk
+- Other rules for this technique: 11 from Elastic, 3 from Sigma, 4 from Splunk ESCU
 
 ### 6. A scheduled job was added or changed
 
@@ -81,7 +81,7 @@ sh -c echo "echo '*/5     *       *       *       *       root    echo "Hello fr
 ```
 
 - The author says about innocent causes: Installing programs that clean up or update themselves
-- Other rules for this technique: 12 from Elastic, 6 from Sigma, 10 from Splunk
+- Other rules for this technique: 12 from Elastic, 6 from Sigma, 10 from Splunk ESCU
 
 ### 7. Linux Logs Clearing Attempts
 

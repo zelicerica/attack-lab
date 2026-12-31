@@ -102,7 +102,10 @@ This makes a folder **next to** `attack-lab`, about 500 MB. It takes the exact v
 |---|---|---|
 | `sigma` | About 3,800 rules in a format that works with any product | the Sigma community |
 | `detection-rules` | About 2,500 rules for Elastic | Elastic |
-| `security_content` | About 2,300 rules for Splunk | Splunk |
+| `security_content` | About 2,300 rules for Splunk (Splunk ESCU) | Splunk |
+| `kql-bertjanp`, `kql-jkerai1` | About 480 hunting questions in KQL, for Microsoft Defender and Sentinel | Bert-JanP and jkerai1 on GitHub |
+| `sublime-rules`, `delivr-detections` | About 1,500 rules for bad e-mail | Sublime Security, delivr.to |
+| `cql-hub` | About 190 hunting questions for CrowdStrike (CQL) | ByteRay and its community |
 | `lolrmm` | 358 remote-control tools and how to recognize them | the LOLRMM project |
 | `atomic-red-team` | Small, well-described attack tests | Red Canary |
 | `attack-stix-data` | MITRE ATT&CK as data | MITRE |
@@ -357,7 +360,7 @@ Alarms per computer: build01 626, web01 255, files01 62
 
 A story fired. Before you unplug the web shop, ask: *what else could cause these alarms?* The people who wrote the rules often wrote the answer inside them. Nobody has time to open nine rule files at three in the morning.
 
-[**Security-Detections-MCP**](https://github.com/MHaggis/Security-Detections-MCP) by **Michael Haag** ([@M_haggis](https://x.com/M_haggis)) reads all these rule collections into one searchable library, and offers 81 tools to ask it questions. **MCP** is a common language between programs and AI assistants. Underneath, it's one line of JSON at a time.
+[**Security-Detections-MCP**](https://github.com/MHaggis/Security-Detections-MCP) by **Michael Haag** ([@M_haggis](https://x.com/M_haggis)) reads six kinds of rules into one searchable library: **Sigma, Splunk ESCU, Elastic, KQL, Sublime** (Sublime Security and delivr.to) and **CrowdStrike CQL**. It offers 81 tools to ask it questions. **MCP** is a common language between programs and AI assistants. Underneath, it's one line of JSON at a time.
 
 **A. Without any AI.** Our small script asks it about each clue:
 
@@ -366,11 +369,11 @@ python3 ask/case_file.py --run logs/run-a --rules ../rules --out case.md
 ```
 
 ```
-The server has read 8624 rules: {'sigma': 3827, 'splunk_escu': 2267, 'elastic': 2530}
+The server has read 10,794 rules: 3,827 Sigma, 2,267 Splunk ESCU, 2,530 Elastic, 480 KQL, 1,498 Sublime, 192 CrowdStrike CQL
 Wrote case.md
 ```
 
-The first time, `npx` downloads the server (we use the fixed version 3.3.4), and reading the rules takes about 20 seconds. Open `case.md` ([ours is here](results/case-example.md)). For every strong clue it says who was at the keyboard, what the rule's author wrote about innocent causes, how many other rules cover the same technique, and whether Elastic already makes an exception for that program.
+The first time, `npx` downloads the server (we use the fixed version 3.3.4), and reading the rules takes about 20 to 25 seconds. (The 3,827 Sigma rules include 48 of our own. We only *run* Sigma and Elastic rules on our logs. The others are for looking things up.) Open `case.md` ([ours is here](results/case-example.md)). For every strong clue it says who was at the keyboard, what the rule's author wrote about innocent causes, how many other rules cover the same technique, and whether Elastic already makes an exception for that program.
 
 **On our real false alarm** this was worth a lot. Nine strong clues, and it looked like a break-in. The server showed that the authors of four of the nine rules had already named an ordinary cause, such as *"Administrators or installed processes that leverage nohup"*. The accounts were `root` and `mdatp` (Microsoft Defender's own account). The attacker's account wasn't among them. It was software being installed.
 

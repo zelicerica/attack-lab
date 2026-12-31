@@ -12,6 +12,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from ask.client import Server, detections
 
 ALARM = "DelegateExecute"          # the alarm we want to understand
+KINDS = dict(sigma="Sigma", splunk_escu="Splunk ESCU", elastic="Elastic", kql="KQL", sublime="Sublime (Sublime Security and delivr.to)", crowdstrike_cql="CrowdStrike CQL")
 
 
 def main():
@@ -19,7 +20,8 @@ def main():
     a.add_argument("--rules", required=True, help="the folder made by tools/fetch_rules.sh"); a.add_argument("--version", default="3.3.4")
     a = a.parse_args(); db = os.path.join(tempfile.mkdtemp(), "detections.db")
     env = detections(a.rules, "detect/rules", db)
-    env = {k: v for k, v in env.items() if k != "ELASTIC_PATHS"}; env["SIGMA_PATHS"] = ",".join(env["SIGMA_PATHS"].split(",")[:2])      # the collections used in the first video
+    for k, drop in (("SIGMA_PATHS", ("rules-emerging-threats", "detect/rules")), ("ELASTIC_PATHS", ("rules_building_block",))):      # exactly the folders in Michael's own setup guide
+        env[k] = ",".join(p for p in env.get(k, "").split(",") if not p.endswith(drop))
     t = time.time(); s = Server(["npx", "-y", f"security-detections-mcp@{a.version}"], env)
 
     def ask(tool, **args):
@@ -29,7 +31,11 @@ def main():
         r = s.tool("get_stats"); m = r.get("total", 0) if isinstance(r, dict) else 0
         if m and m == n: break
         n = m; time.sleep(1)
-    print(f"The server read {n:,} rules in about {time.time() - t:.0f} seconds.")
+    print(f"The server read {n:,} rules in about {time.time() - t:.0f} seconds:")
+    for k, name in KINDS.items(): print(f"    {r.get(k, 0):>6,}  {name}")
+
+    r = ask("count_by_source", topic="phishing")                # one question, six collections
+    print(f"    {r['total']:,} rules: " + ", ".join(f"{r['by_source'].get(k, 0):,} {name.split(' (')[0]}" for k, name in KINDS.items()))
 
     r = ask("search", query=ALARM, limit=10)
     for d in r["detections"]: print("   ", d["name"], "|", d.get("severity"), "|", ", ".join(d.get("mitre_ids") or []))

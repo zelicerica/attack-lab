@@ -14,7 +14,7 @@
 |---|---|
 | **Run a safe attack at home** | Five throwaway computers on a network with no way out. 21 attack steps and 74 honest ones, side by side. |
 | **See 943 alarms become one story** | A correlation engine of about 160 lines of Python that you can read in one sitting. |
-| **Get a second opinion** | [Michael Haag's Security-Detections-MCP](https://github.com/MHaggis/Security-Detections-MCP) searches 8,624 Sigma, Splunk and Elastic rules, and tells you what innocent causes each rule's author already wrote down. |
+| **Get a second opinion** | [Michael Haag's Security-Detections-MCP](https://github.com/MHaggis/Security-Detections-MCP) puts six kinds of rules into one library: Sigma, Splunk ESCU, Elastic, KQL, Sublime (Sublime Security and delivr.to) and CrowdStrike CQL. In this lab that's 10,794 rules. It tells you what innocent causes each rule's author already wrote down. |
 | **Flag every remote-control tool that isn't yours** | You approve your RMM. The rest of the 358 on the [LOLRMM](https://lolrmm.io) list is critical, and so is *your* tool with *somebody else's* account. Exports rules for Splunk, Elastic and Microsoft. |
 | **Let the detector pull the plug** | Automatic quarantine with a written policy: what it may do alone, and when it must ask a person. |
 

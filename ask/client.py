@@ -35,8 +35,10 @@ class Server:
 
 
 def detections(rules, own, db):
-    """Settings for Michael Haag's Security-Detections-MCP. rules: a folder holding sigma, security_content, detection-rules and attack-stix-data."""
+    """Settings for Michael Haag's Security-Detections-MCP. rules: the folder made by tools/fetch_rules.sh.
+    All six kinds of rules it can read: Sigma, Splunk ESCU, Elastic, KQL, Sublime (Sublime Security and delivr.to) and CrowdStrike CQL."""
     j = lambda *p: os.path.abspath(os.path.join(rules, *p))
     want = dict(SIGMA_PATHS=[j("sigma", "rules"), j("sigma", "rules-threat-hunting"), j("sigma", "rules-emerging-threats"), os.path.abspath(own)], SPLUNK_PATHS=[j("security_content", "detections")], STORY_PATHS=[j("security_content", "stories")],
-                ELASTIC_PATHS=[j("detection-rules", "rules"), j("detection-rules", "rules_building_block")], ATTACK_STIX_PATH=[j("attack-stix-data", "enterprise-attack", "enterprise-attack.json")])
+                ELASTIC_PATHS=[j("detection-rules", "rules"), j("detection-rules", "rules_building_block")],
+                KQL_PATHS=[j("kql-bertjanp"), j("kql-jkerai1")], SUBLIME_PATHS=[j("sublime-rules", "detection-rules"), j("delivr-detections", "sublime-rules")], CQL_HUB_PATHS=[j("cql-hub", "queries")], ATTACK_STIX_PATH=[j("attack-stix-data", "enterprise-attack", "enterprise-attack.json")])
     return dict({k: ",".join(p for p in v if os.path.exists(p)) for k, v in want.items() if any(map(os.path.exists, v))}, DETECTIONS_DB_PATH=os.path.abspath(db))
