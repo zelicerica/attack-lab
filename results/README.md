@@ -176,7 +176,7 @@ The first six networks were not used for tuning, but all eight ran the same atta
 
 The Mizan Chain recording (Renzon Cruz, CC BY-NC 4.0): one ARTEX attack on a 15-computer company, 6 December 2026, 18:46 to 00:01 UTC. 618,607 events after leaving out exact repeats, 39,935 alarms. The rest of the recording, about 59 hours, is building the network and normal work.
 
-The first run used rules written before these logs were opened (tag `frozen-3`). The author's own write-up of the attack had been read, so this is not a perfectly blind test. The improved rules were written after seeing the logs, so the second column shows what is possible, not a test.
+The first run used rules written before these logs were opened ([`frozen-3`](https://github.com/zelicerica/attack-lab/commit/248d11680745471813acbbe9fc8f7eff15c8311d)). The author's own write-up of the attack had been read, so this is not a perfectly blind test. The improved rules were written after seeing the logs, so the second column shows what is possible, not a test.
 
 | Computer | First run | Improved rules |
 |---|---|---|

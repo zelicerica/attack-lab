@@ -40,7 +40,7 @@ m, m1, ck = J("artex_mizan_improved"), J("artex_mizan_first"), J("artex_check")
 if m:
     hosts = lambda j, d: [(x["at"], x["hosts"][0]) for x in j["stories"] if x["id"] == "artex" and x["during"] == d]
     t += ["## ARTEX: an AI agent that attacks by itself", "", "The Mizan Chain recording (Renzon Cruz, CC BY-NC 4.0): one ARTEX attack on a 15-computer company, 6 December 2026, 18:46 to 00:01 UTC. " + f"{sum(m['events'].values()):,} events after leaving out exact repeats, {m['alarms']:,} alarms. The rest of the recording, about 59 hours, is building the network and normal work.", "",
-          "The first run used rules written before these logs were opened (tag `frozen-3`). The author's own write-up of the attack had been read, so this is not a perfectly blind test. The improved rules were written after seeing the logs, so the second column shows what is possible, not a test.", "",
+          "The first run used rules written before these logs were opened ([`frozen-3`](https://github.com/zelicerica/attack-lab/commit/248d11680745471813acbbe9fc8f7eff15c8311d)). The author's own write-up of the attack had been read, so this is not a perfectly blind test. The improved rules were written after seeing the logs, so the second column shows what is possible, not a test.", "",
           "| Computer | First run | Improved rules |", "|---|---|---|"]
     a, b = {h: x for x, h in reversed(hosts(m1, True))}, {h: x for x, h in reversed(hosts(m, True))}
     t += [f"| {h} | {a.get(h, 'no')[3:] if h in a else 'no'} | {b[h][3:] if h in b else 'no'} |" for h in sorted(set(a) | set(b), key=lambda h: b.get(h, "z"))]

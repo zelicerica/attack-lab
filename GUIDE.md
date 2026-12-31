@@ -589,7 +589,7 @@ python3 correlate/evaluate.py --sigma ../rules/sigma --recordings ../recordings 
 git commit -am "Rules before the test" && git tag frozen-1
 ```
 
-Then open the recordings. Once you've looked at the answers you'll change your rules to fit them, without even noticing. Then your score means nothing. A tag proves what you had *before*. Ours are `frozen-1`, `frozen-2` and `frozen-3`.
+Then open the recordings. Once you've looked at the answers you'll change your rules to fit them, without even noticing. Then your score means nothing. A tag proves what you had *before*. Ours are [`frozen-1`](https://github.com/zelicerica/attack-lab/commit/2c2530db3820d608c11805484aaa102f36226616), [`frozen-2`](https://github.com/zelicerica/attack-lab/commit/7801f811ebafb08799d1d09993132d5667bf5cc2) and [`frozen-3`](https://github.com/zelicerica/attack-lab/commit/248d11680745471813acbbe9fc8f7eff15c8311d).
 
 **Our honest scores** ([all of them](results/README.md)):
 
