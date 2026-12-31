@@ -1,0 +1,124 @@
+tactic_id,tactic,technique_id,technique,sub_technique_of,platforms,url
+TA0108,Initial Access,T0817,Drive-by Compromise,,Linux;Windows,https://attack.mitre.org/techniques/T0817
+TA0108,Initial Access,T0819,Exploit Public-Facing Application,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0819
+TA0108,Initial Access,T0822,External Remote Services,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0822
+TA0108,Initial Access,T0847,Replication Through Removable Media,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0847
+TA0108,Initial Access,T0848,Rogue Master,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0848
+TA0108,Initial Access,T0860,Wireless Compromise,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0860
+TA0108,Initial Access,T0862,Supply Chain Compromise,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0862
+TA0108,Initial Access,T0864,Transient Cyber Asset,,Linux;Windows,https://attack.mitre.org/techniques/T0864
+TA0108,Initial Access,T0865,Spearphishing Attachment,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0865
+TA0108,Initial Access,T0866,Exploitation of Remote Services,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0866
+TA0108,Initial Access,T0883,Internet Accessible Device,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0883
+TA0108,Initial Access,T0886,Remote Services,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0886
+TA0104,Execution,T0821,Modify Controller Tasking,,Embedded,https://attack.mitre.org/techniques/T0821
+TA0104,Execution,T0823,Graphical User Interface,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0823
+TA0104,Execution,T0834,Native API,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0834
+TA0104,Execution,T0858,Change Operating Mode,,Embedded,https://attack.mitre.org/techniques/T0858
+TA0104,Execution,T0863,User Execution,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0863
+TA0104,Execution,T0871,Execution through API,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0871
+TA0104,Execution,T0874,Hooking,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0874
+TA0104,Execution,T0895,Autorun Image,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0895
+TA0104,Execution,T1701,Command and Scripting Interpreter,,,https://attack.mitre.org/techniques/T1701
+TA0104,Execution,T1701.001,PowerShell,T1701,,https://attack.mitre.org/techniques/T1701/001
+TA0104,Execution,T1701.002,Windows Command Shell,T1701,,https://attack.mitre.org/techniques/T1701/002
+TA0104,Execution,T1701.003,Unix Shell,T1701,,https://attack.mitre.org/techniques/T1701/003
+TA0104,Execution,T1701.004,Visual Basic,T1701,,https://attack.mitre.org/techniques/T1701/004
+TA0104,Execution,T1701.005,Python,T1701,,https://attack.mitre.org/techniques/T1701/005
+TA0104,Execution,T1701.006,JavaScript,T1701,,https://attack.mitre.org/techniques/T1701/006
+TA0110,Persistence,T0859,Valid Accounts,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0859
+TA0110,Persistence,T0873,Project File Infection,,Linux;Windows,https://attack.mitre.org/techniques/T0873
+TA0110,Persistence,T0873.001,Siemens Project File Format,T0873,Linux;Windows,https://attack.mitre.org/techniques/T0873/001
+TA0110,Persistence,T0889,Modify Program,,Embedded,https://attack.mitre.org/techniques/T0889
+TA0110,Persistence,T1693,Modify Firmware,,Embedded,https://attack.mitre.org/techniques/T1693
+TA0110,Persistence,T1693.001,System Firmware,T1693,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1693/001
+TA0110,Persistence,T1693.002,Module Firmware,T1693,Embedded,https://attack.mitre.org/techniques/T1693/002
+TA0110,Persistence,T1694,Insecure Credentials,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1694
+TA0110,Persistence,T1694.001,Default Credentials,T1694,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1694/001
+TA0110,Persistence,T1694.002,Hardcoded Credentials,T1694,Embedded,https://attack.mitre.org/techniques/T1694/002
+TA0111,Privilege Escalation,T0874,Hooking,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0874
+TA0111,Privilege Escalation,T0890,Exploitation for Privilege Escalation,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0890
+TA0103,Evasion,T0820,Exploitation for Evasion,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0820
+TA0103,Evasion,T0849,Masquerading,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0849
+TA0103,Evasion,T0851,Rootkit,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0851
+TA0103,Evasion,T0858,Change Operating Mode,,Embedded,https://attack.mitre.org/techniques/T0858
+TA0103,Evasion,T0872,Indicator Removal on Host,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0872
+TA0103,Evasion,T0894,System Binary Proxy Execution,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0894
+TA0103,Evasion,T1692,Unauthorized Message,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T1692
+TA0103,Evasion,T1692.001,Command Message,T1692,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T1692/001
+TA0103,Evasion,T1692.002,Reporting Message,T1692,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1692/002
+TA0102,Discovery,T0840,Network Connection Enumeration,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0840
+TA0102,Discovery,T0842,Network Sniffing,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0842
+TA0102,Discovery,T0846,Remote System Discovery,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0846
+TA0102,Discovery,T0846.001,Port Scan,T0846,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0846/001
+TA0102,Discovery,T0846.002,Broadcast Discovery,T0846,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0846/002
+TA0102,Discovery,T0846.003,Multicast Discovery,T0846,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0846/003
+TA0102,Discovery,T0887,Wireless Sniffing,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0887
+TA0102,Discovery,T0888,Remote System Information Discovery,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0888
+TA0109,Lateral Movement,T0843,Program Download,,Embedded,https://attack.mitre.org/techniques/T0843
+TA0109,Lateral Movement,T0843.001,Download All,T0843,Embedded,https://attack.mitre.org/techniques/T0843/001
+TA0109,Lateral Movement,T0843.002,Online Edit,T0843,Embedded,https://attack.mitre.org/techniques/T0843/002
+TA0109,Lateral Movement,T0843.003,Program Append,T0843,Embedded,https://attack.mitre.org/techniques/T0843/003
+TA0109,Lateral Movement,T0859,Valid Accounts,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0859
+TA0109,Lateral Movement,T0866,Exploitation of Remote Services,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0866
+TA0109,Lateral Movement,T0867,Lateral Tool Transfer,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0867
+TA0109,Lateral Movement,T0886,Remote Services,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0886
+TA0109,Lateral Movement,T1694,Insecure Credentials,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1694
+TA0109,Lateral Movement,T1694.001,Default Credentials,T1694,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1694/001
+TA0109,Lateral Movement,T1694.002,Hardcoded Credentials,T1694,Embedded,https://attack.mitre.org/techniques/T1694/002
+TA0100,Collection,T0801,Monitor Process State,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0801
+TA0100,Collection,T0802,Automated Collection,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0802
+TA0100,Collection,T0811,Data from Information Repositories,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0811
+TA0100,Collection,T0830,Adversary-in-the-Middle,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0830
+TA0100,Collection,T0845,Program Upload,,Embedded,https://attack.mitre.org/techniques/T0845
+TA0100,Collection,T0852,Screen Capture,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0852
+TA0100,Collection,T0861,Point & Tag Identification,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0861
+TA0100,Collection,T0868,Detect Operating Mode,,Embedded,https://attack.mitre.org/techniques/T0868
+TA0100,Collection,T0877,I/O Image,,Embedded,https://attack.mitre.org/techniques/T0877
+TA0100,Collection,T0887,Wireless Sniffing,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0887
+TA0100,Collection,T0893,Data from Local System,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0893
+TA0101,Command and Control,T0869,Standard Application Layer Protocol,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0869
+TA0101,Command and Control,T0869.001,DNS,T0869,,https://attack.mitre.org/techniques/T0869/001
+TA0101,Command and Control,T0869.002,Publish/Subscribe Protocols,T0869,,https://attack.mitre.org/techniques/T0869/002
+TA0101,Command and Control,T0884,Connection Proxy,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0884
+TA0101,Command and Control,T0885,Commonly Used Port,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0885
+TA0107,Inhibit Response Function,T0800,Activate Firmware Update Mode,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0800
+TA0107,Inhibit Response Function,T0809,Data Destruction,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0809
+TA0107,Inhibit Response Function,T0814,Denial of Service,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0814
+TA0107,Inhibit Response Function,T0816,Device Restart/Shutdown,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0816
+TA0107,Inhibit Response Function,T0835,Manipulate I/O Image,,Embedded,https://attack.mitre.org/techniques/T0835
+TA0107,Inhibit Response Function,T0838,Modify Alarm Settings,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0838
+TA0107,Inhibit Response Function,T0851,Rootkit,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0851
+TA0107,Inhibit Response Function,T0878,Alarm Suppression,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0878
+TA0107,Inhibit Response Function,T0881,Service Stop,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0881
+TA0107,Inhibit Response Function,T0892,Change Credential,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T0892
+TA0107,Inhibit Response Function,T1691,Block Operational Technology Message,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T1691
+TA0107,Inhibit Response Function,T1691.001,Command Message,T1691,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T1691/001
+TA0107,Inhibit Response Function,T1691.002,Reporting Message,T1691,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1691/002
+TA0107,Inhibit Response Function,T1693,Modify Firmware,,Embedded,https://attack.mitre.org/techniques/T1693
+TA0107,Inhibit Response Function,T1693.001,System Firmware,T1693,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1693/001
+TA0107,Inhibit Response Function,T1693.002,Module Firmware,T1693,Embedded,https://attack.mitre.org/techniques/T1693/002
+TA0107,Inhibit Response Function,T1695,Block Communications,,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1695
+TA0107,Inhibit Response Function,T1695.001,Serial COM,T1695,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1695/001
+TA0107,Inhibit Response Function,T1695.002,Ethernet,T1695,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1695/002
+TA0107,Inhibit Response Function,T1695.003,Wi-Fi,T1695,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1695/003
+TA0106,Impair Process Control,T0806,Brute Force I/O,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0806
+TA0106,Impair Process Control,T0836,Modify Parameter,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T0836
+TA0106,Impair Process Control,T1692,Unauthorized Message,,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T1692
+TA0106,Impair Process Control,T1692.001,Command Message,T1692,Embedded;Linux;Windows,https://attack.mitre.org/techniques/T1692/001
+TA0106,Impair Process Control,T1692.002,Reporting Message,T1692,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1692/002
+TA0106,Impair Process Control,T1693,Modify Firmware,,Embedded,https://attack.mitre.org/techniques/T1693
+TA0106,Impair Process Control,T1693.001,System Firmware,T1693,Embedded;Linux;Network Devices;Windows,https://attack.mitre.org/techniques/T1693/001
+TA0106,Impair Process Control,T1693.002,Module Firmware,T1693,Embedded,https://attack.mitre.org/techniques/T1693/002
+TA0105,Impact,T0813,Denial of Control,,None,https://attack.mitre.org/techniques/T0813
+TA0105,Impact,T0815,Denial of View,,None,https://attack.mitre.org/techniques/T0815
+TA0105,Impact,T0826,Loss of Availability,,None,https://attack.mitre.org/techniques/T0826
+TA0105,Impact,T0827,Loss of Control,,None,https://attack.mitre.org/techniques/T0827
+TA0105,Impact,T0828,Loss of Productivity and Revenue,,None,https://attack.mitre.org/techniques/T0828
+TA0105,Impact,T0829,Loss of View,,None,https://attack.mitre.org/techniques/T0829
+TA0105,Impact,T0831,Manipulation of Control,,None,https://attack.mitre.org/techniques/T0831
+TA0105,Impact,T0832,Manipulation of View,,None,https://attack.mitre.org/techniques/T0832
+TA0105,Impact,T0837,Loss of Protection,,None,https://attack.mitre.org/techniques/T0837
+TA0105,Impact,T0879,Damage to Property,,None,https://attack.mitre.org/techniques/T0879
+TA0105,Impact,T0880,Loss of Safety,,None,https://attack.mitre.org/techniques/T0880
+TA0105,Impact,T0882,Theft of Operational Information,,None,https://attack.mitre.org/techniques/T0882
