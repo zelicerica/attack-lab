@@ -1,5 +1,5 @@
 """Recording -> events -> alarms -> correlations."""
-import collections, os, re, sys, yaml
+import bisect, collections, os, re, sys, yaml
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from detect import readers, sigma_run
 from correlate.engine import Engine, Stages
@@ -7,6 +7,11 @@ from correlate.engine import Engine, Stages
 LOGIN = dict(guess=("Many wrong passwords from one place", "medium", ["credential-access"], ["T1110"]),
              after=("A login worked after many wrong passwords", "high", ["initial-access"], ["T1078", "T1110"]),
              inside=("A login from a computer inside, after many wrong passwords", "high", ["lateral-movement"], ["T1021", "T1110"]))
+
+
+def recent(times, since):
+    """How many of these times (in order) are later than since?"""
+    return len(times) - bisect.bisect_right(times, since)
 
 
 def login_alarms(events, ips, tries=5, minutes=30):
@@ -21,10 +26,10 @@ def login_alarms(events, ips, tries=5, minutes=30):
         k = (src, dst); inside = ips.get(src)
         if ok == "failure":
             bad[k].append(e["time"])
-            if len([t for t in bad[k] if t > e["time"] - minutes * 60]) == tries: out.append(("guess", e, src))
+            if recent(bad[k], e["time"] - minutes * 60) == tries: out.append(("guess", e, src))
         elif ok == "success":
             if inside and inside != dst: links.append((e["time"], inside, dst, "login", "control"))
-            if len([t for t in bad[k] if t > e["time"] - minutes * 60]) >= tries: out.append(("inside" if inside else "after", e, src))
+            if recent(bad[k], e["time"] - minutes * 60) >= tries: out.append(("inside" if inside else "after", e, src))
     al = [dict(time=e["time"], host=e["Computer"], rule="login-" + k, title=LOGIN[k][0], level=LOGIN[k][1], stages=set(LOGIN[k][2]), techniques=LOGIN[k][3], detail=f'{e["User"]} from {src}') for k, e, src in out]
     return al, links
 

@@ -1,0 +1,5780 @@
+[
+ {
+  "name": "aeriella",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 345674,
+  "alarms": 1048,
+  "levels": {
+   "low": 110,
+   "informational": 475,
+   "medium": 463
+  },
+  "labels": 3,
+  "techniques": [
+   "T1033",
+   "T1057",
+   "T1069"
+  ],
+  "attack_hours": [
+   33.386,
+   33.398
+  ],
+  "fired": []
+ },
+ {
+  "name": "amoureux",
+  "hours": 43.611,
+  "computers": 4,
+  "events": 243643,
+  "alarms": 905,
+  "levels": {
+   "low": 114,
+   "informational": 550,
+   "medium": 241
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "arcade",
+  "hours": 44.215,
+  "computers": 4,
+  "events": 90123,
+  "alarms": 561,
+  "levels": {
+   "low": 127,
+   "informational": 385,
+   "medium": 49
+  },
+  "labels": 6,
+  "techniques": [
+   "T1033",
+   "T1046",
+   "T1548",
+   "T1595"
+  ],
+  "attack_hours": [
+   37.448,
+   37.463
+  ],
+  "fired": []
+ },
+ {
+  "name": "astral",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 455363,
+  "alarms": 900,
+  "levels": {
+   "low": 161,
+   "informational": 592,
+   "medium": 145,
+   "high": 2
+  },
+  "labels": 2,
+  "techniques": [
+   "T1033",
+   "T1046"
+  ],
+  "attack_hours": [
+   29.31,
+   35.671
+  ],
+  "fired": []
+ },
+ {
+  "name": "bonjour",
+  "hours": 43.608,
+  "computers": 4,
+  "events": 324367,
+  "alarms": 761,
+  "levels": {
+   "low": 128,
+   "informational": 486,
+   "medium": 147
+  },
+  "labels": 23,
+  "techniques": [
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1057",
+   "T1078",
+   "T1595"
+  ],
+  "attack_hours": [
+   32.796,
+   33.324
+  ],
+  "fired": [
+   {
+    "hour": 33.322,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 157,
+    "stages": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 33.327,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 178,
+    "stages": [
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   }
+  ]
+ },
+ {
+  "name": "captivant",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 190452,
+  "alarms": 667,
+  "levels": {
+   "low": 113,
+   "informational": 483,
+   "medium": 71
+  },
+  "labels": 2,
+  "techniques": [
+   "T1033",
+   "T1518"
+  ],
+  "attack_hours": [
+   33.777,
+   33.783
+  ],
+  "fired": []
+ },
+ {
+  "name": "chateau",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 347264,
+  "alarms": 1681,
+  "levels": {
+   "low": 557,
+   "informational": 684,
+   "medium": 423,
+   "high": 17
+  },
+  "labels": 12,
+  "techniques": [
+   "T1033",
+   "T1057",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1222",
+   "T1518"
+  ],
+  "attack_hours": [
+   34.45,
+   35.507
+  ],
+  "fired": [
+   {
+    "hour": 35.048,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 249,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "chouette",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 172324,
+  "alarms": 764,
+  "levels": {
+   "low": 116,
+   "informational": 524,
+   "medium": 124
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "coriandre",
+  "hours": 43.608,
+  "computers": 4,
+  "events": 323064,
+  "alarms": 1154,
+  "levels": {
+   "informational": 458,
+   "low": 243,
+   "medium": 451,
+   "high": 2
+  },
+  "labels": 73,
+  "techniques": [
+   "T1007",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1069",
+   "T1078",
+   "T1082",
+   "T1083",
+   "T1087",
+   "T1105",
+   "T1518",
+   "T1548",
+   "T1552",
+   "T1555",
+   "T1595",
+   "T1613"
+  ],
+  "attack_hours": [
+   31.549,
+   37.047
+  ],
+  "fired": []
+ },
+ {
+  "name": "aerien",
+  "hours": 43.611,
+  "computers": 4,
+  "events": 198900,
+  "alarms": 1106,
+  "levels": {
+   "low": 309,
+   "informational": 610,
+   "medium": 170,
+   "high": 17
+  },
+  "labels": 87,
+  "techniques": [
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1057",
+   "T1069",
+   "T1082",
+   "T1105",
+   "T1518",
+   "T1595"
+  ],
+  "attack_hours": [
+   30.098,
+   30.479
+  ],
+  "fired": [
+   {
+    "hour": 30.132,
+    "id": "foothold",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 85,
+    "stages": [
+     "initial-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "A login worked after many wrong passwords -> Curl Usage on Linux"
+   },
+   {
+    "hour": 30.411,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 349,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 30.483,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 364,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 30.483,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 364,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "amusanthe",
+  "hours": 43.608,
+  "computers": 4,
+  "events": 533473,
+  "alarms": 1427,
+  "levels": {
+   "low": 176,
+   "informational": 578,
+   "medium": 671,
+   "high": 2
+  },
+  "labels": 48,
+  "techniques": [
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1057",
+   "T1069",
+   "T1082",
+   "T1083",
+   "T1098",
+   "T1105",
+   "T1518",
+   "T1548",
+   "T1587"
+  ],
+  "attack_hours": [
+   27.447,
+   36.22
+  ],
+  "fired": []
+ },
+ {
+  "name": "arthur",
+  "hours": 43.61,
+  "computers": 4,
+  "events": 293011,
+  "alarms": 1216,
+  "levels": {
+   "low": 167,
+   "informational": 639,
+   "medium": 410
+  },
+  "labels": 43,
+  "techniques": [
+   "T1021",
+   "T1033",
+   "T1040",
+   "T1046",
+   "T1057",
+   "T1078",
+   "T1083",
+   "T1518",
+   "T1548",
+   "T1595",
+   "T1654"
+  ],
+  "attack_hours": [
+   28.768,
+   36.634
+  ],
+  "fired": [
+   {
+    "hour": 36.592,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 183,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 36.638,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 276,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   }
+  ]
+ },
+ {
+  "name": "aventure",
+  "hours": 44.214,
+  "computers": 4,
+  "events": 55540,
+  "alarms": 536,
+  "levels": {
+   "low": 102,
+   "informational": 402,
+   "medium": 32
+  },
+  "labels": 3,
+  "techniques": [
+   "T1033",
+   "T1548"
+  ],
+  "attack_hours": [
+   28.419,
+   28.452
+  ],
+  "fired": []
+ },
+ {
+  "name": "brillant",
+  "hours": 43.61,
+  "computers": 4,
+  "events": 297431,
+  "alarms": 6109,
+  "levels": {
+   "low": 2929,
+   "informational": 2898,
+   "medium": 274,
+   "high": 8
+  },
+  "labels": 138,
+  "techniques": [
+   "T1011",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1070",
+   "T1078",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1110",
+   "T1114",
+   "T1125",
+   "T1219",
+   "T1222",
+   "T1518",
+   "T1567",
+   "T1570",
+   "T1587",
+   "T1595"
+  ],
+  "attack_hours": [
+   27.336,
+   36.661
+  ],
+  "fired": [
+   {
+    "hour": 27.527,
+    "id": "foothold",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 90,
+    "stages": [
+     "initial-access",
+     "execution",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "A login worked after many wrong passwords -> Curl Usage on Linux"
+   },
+   {
+    "hour": 27.575,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 177,
+    "stages": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 32.092,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 276,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 33.038,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 362,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"A login from a computer inside, after many wrong passwords\""
+   },
+   {
+    "hour": 33.038,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 362,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Lateral Movement > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "celebre",
+  "hours": 43.61,
+  "computers": 4,
+  "events": 210624,
+  "alarms": 768,
+  "levels": {
+   "low": 117,
+   "informational": 564,
+   "medium": 87
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "chevalier",
+  "hours": 44.214,
+  "computers": 4,
+  "events": 173041,
+  "alarms": 708,
+  "levels": {
+   "informational": 349,
+   "low": 92,
+   "medium": 267
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "clavier",
+  "hours": 44.214,
+  "computers": 4,
+  "events": 71085,
+  "alarms": 609,
+  "levels": {
+   "low": 105,
+   "informational": 461,
+   "medium": 43
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "cosmique",
+  "hours": 44.215,
+  "computers": 4,
+  "events": 157830,
+  "alarms": 755,
+  "levels": {
+   "low": 122,
+   "informational": 368,
+   "medium": 265
+  },
+  "labels": 7,
+  "techniques": [
+   "T1021",
+   "T1033",
+   "T1068",
+   "T1078",
+   "T1083",
+   "T1114",
+   "T1570"
+  ],
+  "attack_hours": [
+   36.588,
+   36.799
+  ],
+  "fired": [
+   {
+    "hour": 36.615,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion"
+    ],
+    "when": "during",
+    "points": 154,
+    "stages": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "stealth",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "discovery"
+    ],
+    "why": "Resource Development > Execution > Persistence > Stealth > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "coyote",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 328035,
+  "alarms": 1034,
+  "levels": {
+   "low": 143,
+   "informational": 513,
+   "medium": 376,
+   "high": 2
+  },
+  "labels": 5,
+  "techniques": [
+   "T1033",
+   "T1069"
+  ],
+  "attack_hours": [
+   28.266,
+   30.922
+  ],
+  "fired": []
+ },
+ {
+  "name": "devinette",
+  "hours": 44.213,
+  "computers": 4,
+  "events": 74458,
+  "alarms": 993,
+  "levels": {
+   "low": 558,
+   "informational": 379,
+   "medium": 44,
+   "high": 12
+  },
+  "labels": 56,
+  "techniques": [
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1068",
+   "T1069",
+   "T1082",
+   "T1083",
+   "T1098",
+   "T1105",
+   "T1114",
+   "T1222",
+   "T1518",
+   "T1548",
+   "T1550",
+   "T1567"
+  ],
+  "attack_hours": [
+   31.671,
+   37.228
+  ],
+  "fired": [
+   {
+    "hour": 35.378,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 142,
+    "stages": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (login), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 35.389,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 182,
+    "stages": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Credential Access > Discovery > Lateral Movement > Command and Control"
+   },
+   {
+    "hour": 35.395,
+    "id": "takeover",
+    "hosts": [
+     "bastion"
+    ],
+    "when": "during",
+    "points": 126,
+    "stages": [
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "hour": 35.536,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 333,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "privilege-escalation",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "privilege-escalation",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   }
+  ]
+ },
+ {
+  "name": "donald",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 313482,
+  "alarms": 972,
+  "levels": {
+   "low": 226,
+   "informational": 525,
+   "medium": 195,
+   "high": 26
+  },
+  "labels": 24,
+  "techniques": [
+   "T1003",
+   "T1005",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1069",
+   "T1082",
+   "T1083",
+   "T1087",
+   "T1105",
+   "T1548",
+   "T1595"
+  ],
+  "attack_hours": [
+   32.164,
+   34.032
+  ],
+  "fired": [
+   {
+    "hour": 32.228,
+    "id": "foothold",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 85,
+    "stages": [
+     "initial-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "A login worked after many wrong passwords -> Curl Usage on Linux"
+   },
+   {
+    "hour": 39.295,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "after",
+    "points": 319,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "dynamique",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 261439,
+  "alarms": 848,
+  "levels": {
+   "low": 99,
+   "informational": 485,
+   "medium": 264
+  },
+  "labels": 3,
+  "techniques": [
+   "T1083",
+   "T1548",
+   "T1654"
+  ],
+  "attack_hours": [
+   29.27,
+   29.302
+  ],
+  "fired": []
+ },
+ {
+  "name": "eclairant",
+  "hours": 44.214,
+  "computers": 4,
+  "events": 73442,
+  "alarms": 920,
+  "levels": {
+   "low": 309,
+   "informational": 510,
+   "medium": 90,
+   "high": 11
+  },
+  "labels": 136,
+  "techniques": [
+   "T1005",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1069",
+   "T1078",
+   "T1082",
+   "T1105",
+   "T1114",
+   "T1125",
+   "T1518",
+   "T1548",
+   "T1567",
+   "T1572",
+   "T1587",
+   "T1595"
+  ],
+  "attack_hours": [
+   31.636,
+   36.847
+  ],
+  "fired": [
+   {
+    "hour": 31.985,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 199,
+    "stages": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 32.002,
+    "id": "foothold",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 186,
+    "stages": [
+     "initial-access",
+     "execution",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "A login worked after many wrong passwords -> A shell or script tool opened a connection by itself"
+   },
+   {
+    "hour": 32.03,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 254,
+    "stages": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 33.183,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 493,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 36.775,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 654,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "why": "Suspicious Curl File Upload - Linux"
+   }
+  ]
+ },
+ {
+  "name": "courageux",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 393116,
+  "alarms": 1235,
+  "levels": {
+   "informational": 593,
+   "low": 187,
+   "medium": 455
+  },
+  "labels": 28,
+  "techniques": [
+   "T1018",
+   "T1033",
+   "T1049",
+   "T1057",
+   "T1083",
+   "T1098",
+   "T1548"
+  ],
+  "attack_hours": [
+   29.833,
+   36.464
+  ],
+  "fired": []
+ },
+ {
+  "name": "dimension",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 266117,
+  "alarms": 1003,
+  "levels": {
+   "low": 185,
+   "informational": 606,
+   "medium": 212
+  },
+  "labels": 18,
+  "techniques": [
+   "T1007",
+   "T1018",
+   "T1033",
+   "T1046",
+   "T1083",
+   "T1592",
+   "T1595",
+   "T1613"
+  ],
+  "attack_hours": [
+   30.773,
+   31.088
+  ],
+  "fired": []
+ },
+ {
+  "name": "eblouiria",
+  "hours": 43.608,
+  "computers": 4,
+  "events": 239167,
+  "alarms": 855,
+  "levels": {
+   "informational": 519,
+   "low": 152,
+   "medium": 184
+  },
+  "labels": 4,
+  "techniques": [
+   "T1033",
+   "T1057",
+   "T1069",
+   "T1070"
+  ],
+  "attack_hours": [
+   29.518,
+   31.715
+  ],
+  "fired": []
+ },
+ {
+  "name": "eclatium",
+  "hours": 43.611,
+  "computers": 4,
+  "events": 370278,
+  "alarms": 1337,
+  "levels": {
+   "low": 211,
+   "informational": 534,
+   "medium": 587,
+   "high": 5
+  },
+  "labels": 19,
+  "techniques": [
+   "T1016",
+   "T1021",
+   "T1033",
+   "T1041",
+   "T1068",
+   "T1078",
+   "T1083",
+   "T1105",
+   "T1114",
+   "T1124",
+   "T1572"
+  ],
+  "attack_hours": [
+   34.472,
+   35.957
+  ],
+  "fired": [
+   {
+    "hour": 34.538,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 139,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "start -> bastion (login), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 34.54,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 179,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Lateral Movement > Command and Control"
+   },
+   {
+    "hour": 34.761,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 249,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "initial-access",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "exfiltration"
+    ],
+    "why": "Python WebServer Execution - Linux"
+   },
+   {
+    "hour": 36.153,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "intranet",
+     "start"
+    ],
+    "when": "during",
+    "points": 297,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "initial-access",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "why": "bastion -> intranet (port 80), then \"A shell or script tool opened a connection by itself\""
+   }
+  ]
+ },
+ {
+  "name": "eclipsia",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 211552,
+  "alarms": 779,
+  "levels": {
+   "low": 120,
+   "informational": 591,
+   "medium": 68
+  },
+  "labels": 1,
+  "techniques": [
+   "T1033"
+  ],
+  "attack_hours": [
+   31.713,
+   31.713
+  ],
+  "fired": []
+ },
+ {
+  "name": "elmerf",
+  "hours": 43.611,
+  "computers": 4,
+  "events": 326533,
+  "alarms": 1117,
+  "levels": {
+   "low": 196,
+   "informational": 464,
+   "medium": 453,
+   "high": 4
+  },
+  "labels": 8,
+  "techniques": [
+   "T1021",
+   "T1033",
+   "T1068",
+   "T1083",
+   "T1105",
+   "T1114",
+   "T1518"
+  ],
+  "attack_hours": [
+   37.287,
+   37.427
+  ],
+  "fired": [
+   {
+    "hour": 37.389,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 116,
+    "stages": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "start -> bastion (login), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 37.427,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 172,
+    "stages": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement"
+    ],
+    "why": "Initial Access > Execution > Credential Access > Discovery > Lateral Movement > Command and Control"
+   },
+   {
+    "hour": 37.466,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "intranet",
+     "start"
+    ],
+    "when": "during",
+    "points": 219,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "bastion -> intranet (port 80), then \"A shell or script tool opened a connection by itself\""
+   }
+  ]
+ },
+ {
+  "name": "emotion",
+  "hours": 44.215,
+  "computers": 4,
+  "events": 120162,
+  "alarms": 656,
+  "levels": {
+   "low": 158,
+   "informational": 458,
+   "medium": 37,
+   "high": 3
+  },
+  "labels": 37,
+  "techniques": [
+   "T1016",
+   "T1021",
+   "T1033",
+   "T1068",
+   "T1078",
+   "T1083",
+   "T1105",
+   "T1114",
+   "T1518",
+   "T1550",
+   "T1649"
+  ],
+  "attack_hours": [
+   36.195,
+   37.859
+  ],
+  "fired": [
+   {
+    "hour": 38.9,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion"
+    ],
+    "when": "after",
+    "points": 289,
+    "stages": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "stealth",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Resource Development > Execution > Persistence > Stealth > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "enchante",
+  "hours": 44.216,
+  "computers": 4,
+  "events": 110153,
+  "alarms": 2278,
+  "levels": {
+   "low": 1140,
+   "informational": 968,
+   "medium": 150,
+   "high": 18,
+   "critical": 2
+  },
+  "labels": 352,
+  "techniques": [
+   "T1011",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1068",
+   "T1069",
+   "T1070",
+   "T1078",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1110",
+   "T1114",
+   "T1136",
+   "T1221",
+   "T1222",
+   "T1518",
+   "T1548",
+   "T1550",
+   "T1567",
+   "T1570",
+   "T1572",
+   "T1587",
+   "T1595",
+   "T1608",
+   "T1654"
+  ],
+  "attack_hours": [
+   28.979,
+   38.33
+  ],
+  "fired": [
+   {
+    "hour": 32.553,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 294,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 32.555,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 371,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 32.858,
+    "id": "takeover",
+    "hosts": [
+     "meetingcam"
+    ],
+    "when": "during",
+    "points": 278,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "credential-access, defense-impairment"
+   },
+   {
+    "hour": 32.858,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 619,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Execution > Persistence > Stealth > Defense Impairment > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 35.381,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 863,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "execution",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "why": "Suspicious Curl File Upload - Linux"
+   }
+  ]
+ },
+ {
+  "name": "epique",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 297057,
+  "alarms": 2221,
+  "levels": {
+   "low": 1110,
+   "informational": 828,
+   "medium": 234,
+   "high": 49
+  },
+  "labels": 324,
+  "techniques": [
+   "T1003",
+   "T1007",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1040",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1070",
+   "T1074",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1114",
+   "T1125",
+   "T1222",
+   "T1518",
+   "T1548",
+   "T1550",
+   "T1556",
+   "T1560",
+   "T1567",
+   "T1569",
+   "T1570",
+   "T1587",
+   "T1590",
+   "T1595",
+   "T1608",
+   "T1654"
+  ],
+  "attack_hours": [
+   27.482,
+   35.434
+  ],
+  "fired": [
+   {
+    "hour": 27.705,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 314,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Initial Access > Execution > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 27.906,
+    "id": "foothold",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 353,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "A login worked after many wrong passwords -> A shell or script tool opened a connection by itself"
+   },
+   {
+    "hour": 27.919,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 394,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 27.919,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 394,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Initial Access > Execution > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 28.163,
+    "id": "takeover",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 448,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "persistence",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "credential-access, persistence"
+   },
+   {
+    "hour": 29.029,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 519,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "persistence",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 29.928,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 923,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "collection",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "why": "Python WebServer Execution - Linux"
+   },
+   {
+    "hour": 30.239,
+    "id": "takeover",
+    "hosts": [
+     "bastion"
+    ],
+    "when": "during",
+    "points": 272,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "why": "credential-access, defense-impairment"
+   }
+  ]
+ },
+ {
+  "name": "etoile",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 203508,
+  "alarms": 856,
+  "levels": {
+   "low": 137,
+   "informational": 573,
+   "medium": 146
+  },
+  "labels": 23,
+  "techniques": [
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1069",
+   "T1518",
+   "T1595"
+  ],
+  "attack_hours": [
+   27.563,
+   32.662
+  ],
+  "fired": [
+   {
+    "hour": 43.601,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "after",
+    "points": 110,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   }
+  ]
+ },
+ {
+  "name": "etourdi",
+  "hours": 44.215,
+  "computers": 4,
+  "events": 70659,
+  "alarms": 505,
+  "levels": {
+   "low": 92,
+   "informational": 365,
+   "medium": 48
+  },
+  "labels": 4,
+  "techniques": [
+   "T1033",
+   "T1083"
+  ],
+  "attack_hours": [
+   28.683,
+   28.819
+  ],
+  "fired": []
+ },
+ {
+  "name": "evolution",
+  "hours": 43.608,
+  "computers": 4,
+  "events": 310324,
+  "alarms": 1464,
+  "levels": {
+   "low": 479,
+   "informational": 615,
+   "medium": 347,
+   "high": 23
+  },
+  "labels": 89,
+  "techniques": [
+   "T1005",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1070",
+   "T1078",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1114",
+   "T1222",
+   "T1595"
+  ],
+  "attack_hours": [
+   28.173,
+   34.746
+  ],
+  "fired": [
+   {
+    "hour": 29.733,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 324,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 29.751,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 542,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 30.618,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 662,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 30.618,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 662,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "exquis",
+  "hours": 43.61,
+  "computers": 4,
+  "events": 243641,
+  "alarms": 1880,
+  "levels": {
+   "low": 899,
+   "informational": 799,
+   "medium": 156,
+   "high": 26
+  },
+  "labels": 26,
+  "techniques": [
+   "T1021",
+   "T1033",
+   "T1057",
+   "T1069",
+   "T1078",
+   "T1082",
+   "T1083",
+   "T1518",
+   "T1548",
+   "T1592"
+  ],
+  "attack_hours": [
+   28.001,
+   33.384
+  ],
+  "fired": [
+   {
+    "hour": 31.996,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 522,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"A program in a temporary or hidden folder opened a connection\""
+   },
+   {
+    "hour": 31.996,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 522,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "deliria",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 178684,
+  "alarms": 759,
+  "levels": {
+   "low": 197,
+   "informational": 503,
+   "medium": 59
+  },
+  "labels": 47,
+  "techniques": [
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1069",
+   "T1078",
+   "T1082",
+   "T1083",
+   "T1125",
+   "T1133",
+   "T1518",
+   "T1572",
+   "T1595",
+   "T1654"
+  ],
+  "attack_hours": [
+   30.265,
+   35.116
+  ],
+  "fired": []
+ },
+ {
+  "name": "dragon",
+  "hours": 44.214,
+  "computers": 4,
+  "events": 83223,
+  "alarms": 1044,
+  "levels": {
+   "low": 450,
+   "informational": 485,
+   "medium": 87,
+   "high": 22
+  },
+  "labels": 12,
+  "techniques": [
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1057",
+   "T1069",
+   "T1083",
+   "T1595"
+  ],
+  "attack_hours": [
+   30.008,
+   31.743
+  ],
+  "fired": [
+   {
+    "hour": 30.872,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam"
+    ],
+    "when": "during",
+    "points": 278,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "eclatant",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 256781,
+  "alarms": 1104,
+  "levels": {
+   "low": 187,
+   "informational": 621,
+   "medium": 296
+  },
+  "labels": 27,
+  "techniques": [
+   "T1007",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1057",
+   "T1078",
+   "T1083",
+   "T1518",
+   "T1595"
+  ],
+  "attack_hours": [
+   27.349,
+   36.863
+  ],
+  "fired": []
+ },
+ {
+  "name": "eclipse",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 308079,
+  "alarms": 1053,
+  "levels": {
+   "low": 131,
+   "informational": 574,
+   "medium": 348
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "elephant",
+  "hours": 43.61,
+  "computers": 4,
+  "events": 201608,
+  "alarms": 801,
+  "levels": {
+   "low": 134,
+   "informational": 558,
+   "medium": 109
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "eloquent",
+  "hours": 43.608,
+  "computers": 4,
+  "events": 304096,
+  "alarms": 1498,
+  "levels": {
+   "low": 804,
+   "informational": 614,
+   "medium": 77,
+   "high": 3
+  },
+  "labels": 90,
+  "techniques": [
+   "T1007",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1070",
+   "T1078",
+   "T1083",
+   "T1114",
+   "T1518",
+   "T1548",
+   "T1550",
+   "T1595",
+   "T1602"
+  ],
+  "attack_hours": [
+   27.574,
+   37.219
+  ],
+  "fired": [
+   {
+    "hour": 28.169,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 164,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 28.84,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 239,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 28.884,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 279,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "Execution > Stealth > Credential Access > Discovery > Lateral Movement > Command and Control"
+   },
+   {
+    "hour": 30.273,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 489,
+    "stages": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   }
+  ]
+ },
+ {
+  "name": "emotionia",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 520773,
+  "alarms": 2237,
+  "levels": {
+   "low": 1115,
+   "informational": 896,
+   "medium": 179,
+   "high": 47
+  },
+  "labels": 105,
+  "techniques": [
+   "T1003",
+   "T1005",
+   "T1007",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1070",
+   "T1082",
+   "T1083",
+   "T1098",
+   "T1105",
+   "T1114",
+   "T1132",
+   "T1222",
+   "T1518",
+   "T1548",
+   "T1550",
+   "T1572",
+   "T1595",
+   "T1608"
+  ],
+  "attack_hours": [
+   28.362,
+   33.788
+  ],
+  "fired": [
+   {
+    "hour": 28.648,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 137,
+    "stages": [
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 30.852,
+    "id": "foothold",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 96,
+    "stages": [
+     "initial-access",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "A login worked after many wrong passwords -> Saved passwords or tokens searched for"
+   },
+   {
+    "hour": 30.852,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 275,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 32.07,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 834,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (login), then \"A login from a computer inside, after many wrong passwords\""
+   },
+   {
+    "hour": 32.07,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 834,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Initial Access > Execution > Persistence > Stealth > Credential Access > Discovery > Lateral Movement > Command and Control"
+   },
+   {
+    "hour": 32.12,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 950,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "hour": 32.835,
+    "id": "takeover",
+    "hosts": [
+     "bastion"
+    ],
+    "when": "during",
+    "points": 457,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "reconnaissance",
+     "execution",
+     "privilege-escalation",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "credential-access, privilege-escalation"
+   }
+  ]
+ },
+ {
+  "name": "epanoui",
+  "hours": 43.612,
+  "computers": 4,
+  "events": 271253,
+  "alarms": 1662,
+  "levels": {
+   "low": 637,
+   "informational": 710,
+   "medium": 291,
+   "high": 24
+  },
+  "labels": 71,
+  "techniques": [
+   "T1016",
+   "T1018",
+   "T1033",
+   "T1046",
+   "T1057",
+   "T1069",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1125",
+   "T1222",
+   "T1595"
+  ],
+  "attack_hours": [
+   28.872,
+   30.064
+  ],
+  "fired": [
+   {
+    "hour": 29.274,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 264,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "espace",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 266526,
+  "alarms": 1093,
+  "levels": {
+   "low": 163,
+   "informational": 532,
+   "medium": 398
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "etonnant",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 324324,
+  "alarms": 1661,
+  "levels": {
+   "low": 489,
+   "informational": 635,
+   "medium": 510,
+   "high": 27
+  },
+  "labels": 106,
+  "techniques": [
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1068",
+   "T1082",
+   "T1083",
+   "T1087",
+   "T1098",
+   "T1105",
+   "T1114",
+   "T1222",
+   "T1518",
+   "T1548",
+   "T1550",
+   "T1565",
+   "T1595",
+   "T1649",
+   "T1654"
+  ],
+  "attack_hours": [
+   27.502,
+   35.54
+  ],
+  "fired": [
+   {
+    "hour": 27.76,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 264,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 28.383,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 371,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 28.383,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "during",
+    "points": 371,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 29.726,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 441,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   }
+  ]
+ },
+ {
+  "name": "etrange",
+  "hours": 43.608,
+  "computers": 4,
+  "events": 192737,
+  "alarms": 785,
+  "levels": {
+   "low": 156,
+   "informational": 557,
+   "medium": 72
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "exaltant",
+  "hours": 43.61,
+  "computers": 4,
+  "events": 306469,
+  "alarms": 1207,
+  "levels": {
+   "low": 303,
+   "informational": 589,
+   "medium": 298,
+   "high": 17
+  },
+  "labels": 41,
+  "techniques": [
+   "T1003",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1068",
+   "T1078",
+   "T1083",
+   "T1087",
+   "T1098",
+   "T1114",
+   "T1518",
+   "T1548"
+  ],
+  "attack_hours": [
+   29.116,
+   36.404
+  ],
+  "fired": [
+   {
+    "hour": 29.278,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 168,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 29.278,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 168,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 29.319,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 253,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 29.319,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 253,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Lateral Movement > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "exuberant",
+  "hours": 43.61,
+  "computers": 4,
+  "events": 476253,
+  "alarms": 1942,
+  "levels": {
+   "low": 848,
+   "informational": 565,
+   "medium": 476,
+   "high": 53
+  },
+  "labels": 80,
+  "techniques": [
+   "T1007",
+   "T1021",
+   "T1033",
+   "T1040",
+   "T1046",
+   "T1068",
+   "T1069",
+   "T1078",
+   "T1083",
+   "T1098",
+   "T1105",
+   "T1114",
+   "T1132",
+   "T1222",
+   "T1518",
+   "T1548",
+   "T1595",
+   "T1654"
+  ],
+  "attack_hours": [
+   27.381,
+   31.296
+  ],
+  "fired": [
+   {
+    "hour": 27.55,
+    "id": "foothold",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 161,
+    "stages": [
+     "initial-access",
+     "execution",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "A login worked after many wrong passwords -> Curl Usage on Linux"
+   },
+   {
+    "hour": 27.706,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 177,
+    "stages": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 27.898,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 315,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (login), then \"A login from a computer inside, after many wrong passwords\""
+   },
+   {
+    "hour": 27.898,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 315,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Persistence > Credential Access > Discovery > Lateral Movement > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "fantaisie",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 179790,
+  "alarms": 1038,
+  "levels": {
+   "low": 292,
+   "informational": 554,
+   "medium": 186,
+   "high": 6
+  },
+  "labels": 66,
+  "techniques": [
+   "T1005",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1083",
+   "T1110",
+   "T1114",
+   "T1136",
+   "T1222",
+   "T1518",
+   "T1570",
+   "T1587",
+   "T1592",
+   "T1595"
+  ],
+  "attack_hours": [
+   31.354,
+   35.765
+  ],
+  "fired": [
+   {
+    "hour": 32.843,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion"
+    ],
+    "when": "during",
+    "points": 220,
+    "stages": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "credential-access",
+     "lateral-movement"
+    ],
+    "why": "Resource Development > Execution > Stealth > Credential Access > Discovery > Lateral Movement"
+   }
+  ]
+ },
+ {
+  "name": "feerique",
+  "hours": 44.214,
+  "computers": 4,
+  "events": 126823,
+  "alarms": 9113,
+  "levels": {
+   "low": 8471,
+   "informational": 508,
+   "medium": 107,
+   "high": 27
+  },
+  "labels": 26,
+  "techniques": [
+   "T1021",
+   "T1033",
+   "T1068",
+   "T1069",
+   "T1078",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1518",
+   "T1548",
+   "T1567"
+  ],
+  "attack_hours": [
+   29.486,
+   36.196
+  ],
+  "fired": [
+   {
+    "hour": 33.828,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 103,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "discovery"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 33.862,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 165,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 36.065,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 185,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 36.134,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 432,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "why": "Suspicious Curl File Upload - Linux"
+   }
+  ]
+ },
+ {
+  "name": "festifia",
+  "hours": 44.213,
+  "computers": 4,
+  "events": 177384,
+  "alarms": 715,
+  "levels": {
+   "low": 99,
+   "informational": 368,
+   "medium": 248
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "frisson",
+  "hours": 43.607,
+  "computers": 4,
+  "events": 292839,
+  "alarms": 913,
+  "levels": {
+   "informational": 464,
+   "low": 132,
+   "medium": 317
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "futuriste",
+  "hours": 43.611,
+  "computers": 4,
+  "events": 220969,
+  "alarms": 1343,
+  "levels": {
+   "low": 410,
+   "informational": 597,
+   "medium": 330,
+   "high": 6
+  },
+  "labels": 147,
+  "techniques": [
+   "T1003",
+   "T1007",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1078",
+   "T1082",
+   "T1083",
+   "T1087",
+   "T1105",
+   "T1114",
+   "T1518",
+   "T1548",
+   "T1567",
+   "T1595"
+  ],
+  "attack_hours": [
+   28.346,
+   32.768
+  ],
+  "fired": [
+   {
+    "hour": 28.691,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 127,
+    "stages": [
+     "execution",
+     "stealth",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 28.913,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 202,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 28.987,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 242,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "Execution > Stealth > Credential Access > Discovery > Lateral Movement > Command and Control"
+   },
+   {
+    "hour": 30.115,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 481,
+    "stages": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "resource-development",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "why": "Python WebServer Execution - Linux"
+   }
+  ]
+ },
+ {
+  "name": "galaxie",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 201090,
+  "alarms": 1025,
+  "levels": {
+   "low": 343,
+   "informational": 589,
+   "medium": 81,
+   "high": 12
+  },
+  "labels": 97,
+  "techniques": [
+   "T1016",
+   "T1018",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1053",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1070",
+   "T1082",
+   "T1083",
+   "T1087",
+   "T1105",
+   "T1114",
+   "T1222",
+   "T1518",
+   "T1562",
+   "T1587",
+   "T1592",
+   "T1595",
+   "T1654"
+  ],
+  "attack_hours": [
+   32.416,
+   33.272
+  ],
+  "fired": [
+   {
+    "hour": 33.018,
+    "id": "foothold",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 403,
+    "stages": [
+     "resource-development",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "resource-development",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "A login worked after many wrong passwords -> A shell or script tool opened a connection by itself"
+   },
+   {
+    "hour": 33.152,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 409,
+    "stages": [
+     "resource-development",
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "resource-development",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Resource Development > Initial Access > Execution > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 43.601,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "after",
+    "points": 435,
+    "stages": [
+     "resource-development",
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "resource-development",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 43.601,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "after",
+    "points": 435,
+    "stages": [
+     "resource-development",
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "resource-development",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Resource Development > Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "genereux",
+  "hours": 43.61,
+  "computers": 4,
+  "events": 289477,
+  "alarms": 4995,
+  "levels": {
+   "low": 1016,
+   "informational": 802,
+   "medium": 2601,
+   "high": 576
+  },
+  "labels": 69,
+  "techniques": [
+   "T1011",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1070",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1114",
+   "T1222",
+   "T1548",
+   "T1570",
+   "T1572",
+   "T1592",
+   "T1595"
+  ],
+  "attack_hours": [
+   29.103,
+   35.749
+  ],
+  "fired": [
+   {
+    "hour": 29.257,
+    "id": "foothold",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 126,
+    "stages": [
+     "initial-access",
+     "credential-access",
+     "discovery"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery"
+    ],
+    "why": "A login worked after many wrong passwords -> Saved passwords or tokens searched for"
+   },
+   {
+    "hour": 29.701,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 249,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 29.864,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 279,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 29.864,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 279,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 31.814,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 704,
+    "stages": [
+     "reconnaissance",
+     "resource-development",
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "resource-development",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (login), then \"A login from a computer inside, after many wrong passwords\""
+   },
+   {
+    "hour": 31.814,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 704,
+    "stages": [
+     "reconnaissance",
+     "resource-development",
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "resource-development",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Resource Development > Initial Access > Execution > Stealth > Credential Access > Discovery > Lateral Movement > Command and Control"
+   },
+   {
+    "hour": 31.926,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 826,
+    "stages": [
+     "reconnaissance",
+     "resource-development",
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "reconnaissance",
+     "resource-development",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   }
+  ]
+ },
+ {
+  "name": "glorieux",
+  "hours": 43.61,
+  "computers": 4,
+  "events": 354732,
+  "alarms": 1727,
+  "levels": {
+   "low": 568,
+   "informational": 718,
+   "medium": 436,
+   "high": 5
+  },
+  "labels": 56,
+  "techniques": [
+   "T1016",
+   "T1033",
+   "T1057",
+   "T1059",
+   "T1070",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1222",
+   "T1485",
+   "T1518",
+   "T1548",
+   "T1587",
+   "T1608"
+  ],
+  "attack_hours": [
+   28.228,
+   31.646
+  ],
+  "fired": [
+   {
+    "hour": 30.722,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 264,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "hacker",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 220255,
+  "alarms": 940,
+  "levels": {
+   "low": 186,
+   "informational": 613,
+   "medium": 141
+  },
+  "labels": 36,
+  "techniques": [
+   "T1007",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1057",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1125",
+   "T1518",
+   "T1595",
+   "T1654"
+  ],
+  "attack_hours": [
+   29.962,
+   37.503
+  ],
+  "fired": [
+   {
+    "hour": 37.505,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 164,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   }
+  ]
+ },
+ {
+  "name": "heroique",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 381399,
+  "alarms": 1972,
+  "levels": {
+   "low": 1029,
+   "informational": 744,
+   "medium": 152,
+   "high": 47
+  },
+  "labels": 180,
+  "techniques": [
+   "T1005",
+   "T1011",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1059",
+   "T1068",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1114",
+   "T1222",
+   "T1518",
+   "T1548",
+   "T1552",
+   "T1587",
+   "T1595"
+  ],
+  "attack_hours": [
+   29.629,
+   37.329
+  ],
+  "fired": [
+   {
+    "hour": 29.796,
+    "id": "foothold",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 101,
+    "stages": [
+     "initial-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "A login worked after many wrong passwords -> Curl Usage on Linux"
+   },
+   {
+    "hour": 29.846,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 169,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 30.542,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 294,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 30.542,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 294,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 30.559,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 359,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 30.559,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 359,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Persistence > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 32.81,
+    "id": "takeover",
+    "hosts": [
+     "bastion"
+    ],
+    "when": "during",
+    "points": 156,
+    "stages": [
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement"
+    ],
+    "strong": [
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement"
+    ],
+    "why": "credential-access, persistence"
+   }
+  ]
+ },
+ {
+  "name": "illustre",
+  "hours": 44.216,
+  "computers": 4,
+  "events": 252699,
+  "alarms": 857,
+  "levels": {
+   "low": 132,
+   "informational": 423,
+   "medium": 302
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "inegale",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 220495,
+  "alarms": 812,
+  "levels": {
+   "low": 136,
+   "informational": 530,
+   "medium": 146
+  },
+  "labels": 4,
+  "techniques": [
+   "T1007",
+   "T1033",
+   "T1083"
+  ],
+  "attack_hours": [
+   30.261,
+   30.408
+  ],
+  "fired": []
+ },
+ {
+  "name": "insolite",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 356486,
+  "alarms": 827,
+  "levels": {
+   "low": 219,
+   "informational": 507,
+   "medium": 96,
+   "high": 5
+  },
+  "labels": 26,
+  "techniques": [
+   "T1021",
+   "T1046",
+   "T1057",
+   "T1069",
+   "T1082",
+   "T1105",
+   "T1222",
+   "T1518",
+   "T1595"
+  ],
+  "attack_hours": [
+   32.799,
+   33.343
+  ],
+  "fired": [
+   {
+    "hour": 33.893,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 334,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "inspirant",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 336101,
+  "alarms": 1733,
+  "levels": {
+   "low": 387,
+   "informational": 721,
+   "medium": 601,
+   "high": 24
+  },
+  "labels": 86,
+  "techniques": [
+   "T1018",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1069",
+   "T1070",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1222",
+   "T1518",
+   "T1595"
+  ],
+  "attack_hours": [
+   28.009,
+   32.83
+  ],
+  "fired": [
+   {
+    "hour": 28.155,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 344,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "intrepide",
+  "hours": 43.608,
+  "computers": 4,
+  "events": 198039,
+  "alarms": 1186,
+  "levels": {
+   "low": 421,
+   "informational": 665,
+   "medium": 87,
+   "high": 13
+  },
+  "labels": 67,
+  "techniques": [
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1053",
+   "T1057",
+   "T1069",
+   "T1070",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1222",
+   "T1518",
+   "T1526",
+   "T1548",
+   "T1595",
+   "T1608"
+  ],
+  "attack_hours": [
+   28.184,
+   33.049
+  ],
+  "fired": [
+   {
+    "hour": 28.299,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 255,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   }
+  ]
+ },
+ {
+  "name": "invention",
+  "hours": 43.608,
+  "computers": 4,
+  "events": 531792,
+  "alarms": 1871,
+  "levels": {
+   "low": 741,
+   "informational": 805,
+   "medium": 308,
+   "high": 17
+  },
+  "labels": 84,
+  "techniques": [
+   "T1007",
+   "T1016",
+   "T1018",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1070",
+   "T1078",
+   "T1082",
+   "T1083",
+   "T1098",
+   "T1105",
+   "T1114",
+   "T1485",
+   "T1518",
+   "T1595",
+   "T1613"
+  ],
+  "attack_hours": [
+   28.075,
+   30.361
+  ],
+  "fired": [
+   {
+    "hour": 28.974,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 275,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 29.333,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 388,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (port 22), then \"Many wrong passwords from one place\""
+   },
+   {
+    "hour": 29.466,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 468,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "Execution > Persistence > Stealth > Credential Access > Discovery > Lateral Movement > Command and Control"
+   },
+   {
+    "hour": 29.942,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 599,
+    "stages": [
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   },
+   {
+    "hour": 30.311,
+    "id": "takeover",
+    "hosts": [
+     "bastion"
+    ],
+    "when": "during",
+    "points": 321,
+    "stages": [
+     "execution",
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "stealth",
+     "defense-impairment",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "credential-access, defense-impairment"
+   }
+  ]
+ },
+ {
+  "name": "liberte",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 383539,
+  "alarms": 956,
+  "levels": {
+   "low": 121,
+   "informational": 502,
+   "medium": 333
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "lunaire",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 278491,
+  "alarms": 636,
+  "levels": {
+   "low": 98,
+   "informational": 475,
+   "medium": 63
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": []
+ },
+ {
+  "name": "magiqua",
+  "hours": 43.61,
+  "computers": 4,
+  "events": 423124,
+  "alarms": 1248,
+  "levels": {
+   "low": 137,
+   "informational": 578,
+   "medium": 533
+  },
+  "labels": 10,
+  "techniques": [
+   "T1005",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1595"
+  ],
+  "attack_hours": [
+   28.005,
+   30.369
+  ],
+  "fired": [
+   {
+    "hour": 28.246,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 187,
+    "stages": [
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (port 22), then \"Many wrong passwords from one place\""
+   }
+  ]
+ },
+ {
+  "name": "magistral",
+  "hours": 44.214,
+  "computers": 4,
+  "events": 64081,
+  "alarms": 703,
+  "levels": {
+   "low": 245,
+   "informational": 409,
+   "medium": 47,
+   "high": 2
+  },
+  "labels": 59,
+  "techniques": [
+   "T1003",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1078",
+   "T1083",
+   "T1087",
+   "T1105",
+   "T1114",
+   "T1518",
+   "T1560",
+   "T1567",
+   "T1595"
+  ],
+  "attack_hours": [
+   29.673,
+   34.316
+  ],
+  "fired": [
+   {
+    "hour": 33.248,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion"
+    ],
+    "when": "during",
+    "points": 153,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "exfiltration"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "exfiltration"
+    ],
+    "why": "Python WebServer Execution - Linux"
+   },
+   {
+    "hour": 33.248,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion"
+    ],
+    "when": "during",
+    "points": 153,
+    "stages": [
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "exfiltration"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "exfiltration"
+    ],
+    "why": "Execution > Stealth > Credential Access > Discovery > Lateral Movement > Exfiltration"
+   }
+  ]
+ },
+ {
+  "name": "merveille",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 191629,
+  "alarms": 715,
+  "levels": {
+   "low": 123,
+   "informational": 548,
+   "medium": 44
+  },
+  "labels": 7,
+  "techniques": [
+   "T1046",
+   "T1057",
+   "T1083",
+   "T1105",
+   "T1518",
+   "T1560"
+  ],
+  "attack_hours": [
+   30.698,
+   30.835
+  ],
+  "fired": []
+ },
+ {
+  "name": "moderne",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 292306,
+  "alarms": 1817,
+  "levels": {
+   "low": 621,
+   "informational": 731,
+   "medium": 447,
+   "high": 18
+  },
+  "labels": 164,
+  "techniques": [
+   "T1003",
+   "T1005",
+   "T1007",
+   "T1011",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1040",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1070",
+   "T1078",
+   "T1082",
+   "T1083",
+   "T1087",
+   "T1105",
+   "T1110",
+   "T1114",
+   "T1125",
+   "T1210",
+   "T1518",
+   "T1548",
+   "T1550",
+   "T1570",
+   "T1595",
+   "T1654"
+  ],
+  "attack_hours": [
+   27.824,
+   37.514
+  ],
+  "fired": [
+   {
+    "hour": 32.641,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam"
+    ],
+    "when": "during",
+    "points": 199,
+    "stages": [
+     "execution",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "meetingcam -> bastion (login), then \"A login from a computer inside, after many wrong passwords\""
+   },
+   {
+    "hour": 33.365,
+    "id": "theft-or-damage",
+    "hosts": [
+     "bastion",
+     "meetingcam"
+    ],
+    "when": "during",
+    "points": 280,
+    "stages": [
+     "execution",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "why": "Suspicious Curl File Upload - Linux"
+   },
+   {
+    "hour": 33.365,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam"
+    ],
+    "when": "during",
+    "points": 280,
+    "stages": [
+     "execution",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "strong": [
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control",
+     "exfiltration"
+    ],
+    "why": "Execution > Credential Access > Discovery > Lateral Movement > Command and Control > Exfiltration"
+   }
+  ]
+ },
+ {
+  "name": "opulent",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 585290,
+  "alarms": 2193,
+  "levels": {
+   "informational": 881,
+   "low": 776,
+   "medium": 504,
+   "high": 32
+  },
+  "labels": 123,
+  "techniques": [
+   "T1003",
+   "T1007",
+   "T1016",
+   "T1018",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1057",
+   "T1068",
+   "T1069",
+   "T1082",
+   "T1083",
+   "T1098",
+   "T1105",
+   "T1110",
+   "T1114",
+   "T1125",
+   "T1518",
+   "T1548",
+   "T1567",
+   "T1572",
+   "T1587",
+   "T1595"
+  ],
+  "attack_hours": [
+   29.97,
+   35.587
+  ],
+  "fired": [
+   {
+    "hour": 30.411,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 137,
+    "stages": [
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 33.594,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 370,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 34.105,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 455,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (login), then \"A login from a computer inside, after many wrong passwords\""
+   },
+   {
+    "hour": 34.105,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 455,
+    "stages": [
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "lateral-movement",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Stealth > Credential Access > Discovery > Lateral Movement > Command and Control"
+   },
+   {
+    "hour": 34.389,
+    "id": "takeover",
+    "hosts": [
+     "bastion"
+    ],
+    "when": "during",
+    "points": 180,
+    "stages": [
+     "resource-development",
+     "execution",
+     "persistence",
+     "privilege-escalation",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "lateral-movement"
+    ],
+    "strong": [
+     "resource-development",
+     "persistence",
+     "credential-access",
+     "discovery",
+     "lateral-movement"
+    ],
+    "why": "credential-access, persistence"
+   }
+  ]
+ },
+ {
+  "name": "palpitant",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 441927,
+  "alarms": 4057,
+  "levels": {
+   "low": 2094,
+   "informational": 676,
+   "medium": 1183,
+   "high": 104
+  },
+  "labels": 56,
+  "techniques": [
+   "T1007",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1069",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1222",
+   "T1518",
+   "T1548",
+   "T1587",
+   "T1595",
+   "T1654"
+  ],
+  "attack_hours": [
+   28.672,
+   37.103
+  ],
+  "fired": [
+   {
+    "hour": 35.068,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 224,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 36.08,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 255,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 36.08,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 255,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 37.273,
+    "id": "theft-or-damage",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 577,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control",
+     "impact"
+    ],
+    "why": "Potential Suspicious Change To Sensitive/Critical Files"
+   }
+  ]
+ },
+ {
+  "name": "paradigme",
+  "hours": 43.609,
+  "computers": 4,
+  "events": 347766,
+  "alarms": 1717,
+  "levels": {
+   "low": 527,
+   "informational": 700,
+   "medium": 461,
+   "high": 29
+  },
+  "labels": 53,
+  "techniques": [
+   "T1003",
+   "T1005",
+   "T1021",
+   "T1033",
+   "T1046",
+   "T1049",
+   "T1057",
+   "T1069",
+   "T1078",
+   "T1082",
+   "T1083",
+   "T1105",
+   "T1222",
+   "T1518",
+   "T1548",
+   "T1556",
+   "T1570",
+   "T1595",
+   "T1654"
+  ],
+  "attack_hours": [
+   31.028,
+   33.848
+  ],
+  "fired": [
+   {
+    "hour": 31.813,
+    "id": "kill-chain",
+    "hosts": [
+     "start"
+    ],
+    "when": "during",
+    "points": 254,
+    "stages": [
+     "reconnaissance",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   },
+   {
+    "hour": 33.665,
+    "id": "spread",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 404,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> meetingcam (login), then \"System Owner or User Discovery - Linux\""
+   },
+   {
+    "hour": 33.665,
+    "id": "kill-chain",
+    "hosts": [
+     "meetingcam",
+     "start"
+    ],
+    "when": "during",
+    "points": 404,
+    "stages": [
+     "reconnaissance",
+     "initial-access",
+     "execution",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "reconnaissance",
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Reconnaissance > Initial Access > Execution > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ },
+ {
+  "name": "parfaite",
+  "hours": 43.61,
+  "computers": 4,
+  "events": 434172,
+  "alarms": 1603,
+  "levels": {
+   "low": 400,
+   "informational": 518,
+   "medium": 675,
+   "high": 10
+  },
+  "labels": 0,
+  "techniques": [],
+  "attack_hours": null,
+  "fired": [
+   {
+    "hour": 4.542,
+    "id": "spread",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "no labels",
+    "points": 132,
+    "stages": [
+     "initial-access",
+     "execution",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "start -> bastion (login), then \"A shell or script tool opened a connection by itself\""
+   },
+   {
+    "hour": 7.001,
+    "id": "kill-chain",
+    "hosts": [
+     "bastion",
+     "start"
+    ],
+    "when": "no labels",
+    "points": 153,
+    "stages": [
+     "initial-access",
+     "execution",
+     "persistence",
+     "stealth",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "strong": [
+     "initial-access",
+     "credential-access",
+     "discovery",
+     "command-and-control"
+    ],
+    "why": "Initial Access > Execution > Persistence > Stealth > Credential Access > Discovery > Command and Control"
+   }
+  ]
+ }
+]

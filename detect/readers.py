@@ -57,7 +57,7 @@ def audit_group(group, host, procs):
     for typ, t, d, quoted, body in recs:
         if typ == "SYSTEM_BOOT": yield dict(kind="boot", time=t, Computer=host)
         who = procs.get(base.get("pid"), ("", "", ())) if base else ("", "", ())
-        raw = dict(kind="auditd", time=t, Computer=host, type=typ, **(dict(Session=base.get("ses"), AuditUser=base.get("AUID", base.get("auid", "")), Ancestry=" <- ".join(((who[0] + " " + who[1])[:200],) + tuple(reversed(who[2])))) if base else {}), **{k: (unhex(v) if re.match(r"a\d+$|name|proctitle|cwd|cmd", k) and k not in quoted and typ != "SYSCALL" else v) for k, v in d.items() if k not in ("type", "time", "kind", "Computer", "Session", "AuditUser", "Ancestry")})
+        raw = dict(kind="auditd", time=t, Computer=host, type=typ, **(dict(Session=base.get("ses"), AuditUser=base.get("AUID", base.get("auid", "")), Ancestry=" <- ".join(((who[0] + " " + who[1])[:200],) + tuple(reversed(who[2])))) if base else {}), **{k: (unhex(v) if re.match(r"a\d+$|name|proctitle|cwd|cmd", k) and k not in quoted and typ != "SYSCALL" else v) for k, v in d.items() if k not in ("type", "time", "kind", "Computer", "Session", "AuditUser", "Ancestry") and not (k[0] == "a" and k[1:].isdigit() and int(k[1:]) > 39)})   # some commands have thousands of words
         if typ == "SYSCALL": base = dict(d, time=t)
         # file rules in Sigma expect only writes to be logged ("-p wa"); some recordings log every read as well
         if typ != "PATH" or writes(base, raw): yield raw
