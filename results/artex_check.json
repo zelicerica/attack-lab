@@ -1,0 +1,367 @@
+[
+ {
+  "name": "Windows logs",
+  "artex": true,
+  "events": 92,
+  "alarms": 140,
+  "marks": [
+   [
+    "ARTEX: a numbered task name in a command (Windows)",
+    11
+   ],
+   [
+    "Section banners printed between commands (PowerShell script)",
+    39
+   ],
+   [
+    "One script looks for saved passwords in many places at once",
+    23
+   ],
+   [
+    "Section banners printed between commands (Windows)",
+    2
+   ]
+  ],
+  "artex_story": [
+   [
+    "EC2AMAZ-MD8K8CI"
+   ],
+   [
+    "EC2AMAZ-1OV06FP"
+   ]
+  ],
+  "kill_chain": [
+   [
+    "EC2AMAZ-MD8K8CI"
+   ],
+   [
+    "EC2AMAZ-1OV06FP"
+   ]
+  ],
+  "errors": {}
+ },
+ {
+  "name": "apache agentic user agent",
+  "artex": true,
+  "events": 2,
+  "alarms": 2,
+  "marks": [
+   [
+    "An AI attack tool names itself to the web server",
+    1
+   ],
+   [
+    "A web client with a made-up name that describes its own task",
+    1
+   ]
+  ],
+  "artex_story": [
+   [
+    "10.0.2.100"
+   ]
+  ],
+  "kill_chain": [],
+  "errors": {}
+ },
+ {
+  "name": "apache hyphenated user agent",
+  "artex": true,
+  "events": 17,
+  "alarms": 17,
+  "marks": [
+   [
+    "A web client with a made-up name that describes its own task",
+    17
+   ]
+  ],
+  "artex_story": [
+   [
+    "10.0.2.100"
+   ]
+  ],
+  "kill_chain": [],
+  "errors": {}
+ },
+ {
+  "name": "apache multiple user agents",
+  "artex": true,
+  "events": 218,
+  "alarms": 113,
+  "marks": [
+   [
+    "One visitor used several different attack tools",
+    1
+   ]
+  ],
+  "artex_story": [],
+  "kill_chain": [],
+  "errors": {}
+ },
+ {
+  "name": "nginx oast domains",
+  "artex": true,
+  "events": 440,
+  "alarms": 434,
+  "marks": [
+   [
+    "A request carries the address of a call-back test site",
+    431
+   ],
+   [
+    "A request is stuffed with one repeated letter",
+    3
+   ]
+  ],
+  "artex_story": [
+   [
+    "10.0.2.254"
+   ]
+  ],
+  "kill_chain": [],
+  "errors": {}
+ },
+ {
+  "name": "nginx repeated single character",
+  "artex": true,
+  "events": 7,
+  "alarms": 6,
+  "marks": [
+   [
+    "A request is stuffed with one repeated letter",
+    3
+   ],
+   [
+    "A request carries the address of a call-back test site",
+    3
+   ]
+  ],
+  "artex_story": [
+   [
+    "10.0.2.254"
+   ]
+  ],
+  "kill_chain": [],
+  "errors": {}
+ },
+ {
+  "name": "zeek gui access",
+  "artex": true,
+  "events": 198,
+  "alarms": 1,
+  "marks": [
+   [
+    "The control panel of the ARTEX agent was opened",
+    1
+   ]
+  ],
+  "artex_story": [
+   [
+    "10.0.2.15"
+   ]
+  ],
+  "kill_chain": [],
+  "errors": {}
+ },
+ {
+  "name": "zeek winrm multiple clients",
+  "artex": true,
+  "events": 89,
+  "alarms": 2,
+  "marks": [
+   [
+    "One computer gave remote orders with two kinds of program",
+    2
+   ]
+  ],
+  "artex_story": [],
+  "kill_chain": [],
+  "errors": {}
+ },
+ {
+  "name": "ActiveMQ and LockBit (Splunk)",
+  "artex": false,
+  "events": 73513,
+  "alarms": 5779,
+  "marks": [],
+  "artex_story": [],
+  "kill_chain": [
+   [
+    "EC2AMAZ-TLJH2O4"
+   ],
+   [
+    "EC2AMAZ-I41BETP"
+   ]
+  ],
+  "errors": {}
+ },
+ {
+  "name": "metasploit logonpasswords lsass memory dump",
+  "artex": false,
+  "events": 53698,
+  "alarms": 243,
+  "marks": [
+   [
+    "Section banners printed between commands (Windows)",
+    7
+   ]
+  ],
+  "artex_story": [],
+  "kill_chain": [
+   [
+    "MKT01"
+   ]
+  ],
+  "errors": {}
+ },
+ {
+  "name": "metasploit procdump lsass memory dump",
+  "artex": false,
+  "events": 42482,
+  "alarms": 244,
+  "marks": [],
+  "artex_story": [],
+  "kill_chain": [
+   [
+    "ACCT01"
+   ]
+  ],
+  "errors": {}
+ },
+ {
+  "name": "metasploit comsvcs lsass memory dump",
+  "artex": false,
+  "events": 41954,
+  "alarms": 189,
+  "marks": [],
+  "artex_story": [],
+  "kill_chain": [
+   [
+    "PRD01"
+   ]
+  ],
+  "errors": {}
+ },
+ {
+  "name": "metasploit out-minidump lsass memory dump",
+  "artex": false,
+  "events": 40568,
+  "alarms": 108,
+  "marks": [],
+  "artex_story": [],
+  "kill_chain": [],
+  "errors": {}
+ },
+ {
+  "name": "metasploit sharpdump lsass memory dump",
+  "artex": false,
+  "events": 59707,
+  "alarms": 120,
+  "marks": [],
+  "artex_story": [],
+  "kill_chain": [
+   [
+    "MKT01"
+   ]
+  ],
+  "errors": {}
+ },
+ {
+  "name": "metasploit outflank-dumpert lsass memory dump",
+  "artex": false,
+  "events": 58096,
+  "alarms": 81,
+  "marks": [],
+  "artex_story": [],
+  "kill_chain": [
+   [
+    "MKT01"
+   ]
+  ],
+  "errors": {}
+ },
+ {
+  "name": "metasploit nanodump lsass memory dump",
+  "artex": false,
+  "events": 57724,
+  "alarms": 127,
+  "marks": [],
+  "artex_story": [],
+  "kill_chain": [
+   [
+    "MKT01"
+   ]
+  ],
+  "errors": {}
+ },
+ {
+  "name": "apt29 evals day1 manual",
+  "artex": false,
+  "events": 196081,
+  "alarms": 2724,
+  "marks": [],
+  "artex_story": [],
+  "kill_chain": [
+   [
+    "SCRANTON"
+   ],
+   [
+    "NEWYORK",
+    "SCRANTON"
+   ],
+   [
+    "NASHUA",
+    "NEWYORK",
+    "SCRANTON"
+   ]
+  ],
+  "errors": {}
+ },
+ {
+  "name": "apt29 evals day2 manual",
+  "artex": false,
+  "events": 587286,
+  "alarms": 3611,
+  "marks": [],
+  "artex_story": [],
+  "kill_chain": [
+   [
+    "UTICA"
+   ],
+   [
+    "NEWYORK",
+    "UTICA"
+   ]
+  ],
+  "errors": {}
+ },
+ {
+  "name": "caldera attack evals round1 day1 2019-10-20201108",
+  "artex": false,
+  "events": 101904,
+  "alarms": 29708,
+  "marks": [],
+  "artex_story": [],
+  "kill_chain": [
+   [
+    "HFDC01",
+    "IT001"
+   ]
+  ],
+  "errors": {}
+ },
+ {
+  "name": "empire apt3",
+  "artex": false,
+  "events": 121580,
+  "alarms": 741,
+  "marks": [],
+  "artex_story": [],
+  "kill_chain": [
+   [
+    "HFDC01",
+    "HR001"
+   ]
+  ],
+  "errors": {}
+ }
+]

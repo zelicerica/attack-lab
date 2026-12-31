@@ -13,7 +13,9 @@ detection:
         CommandLine|re|i: '(^|[\\/\s\"''=])zz\d+[_a-z][a-z0-9_-]*'
     artx:
         CommandLine|contains: ['/tmp/artx', '/tmp/zzorig']
-    condition: zz or artx
+    artex:
+        CommandLine|re|i: '(artx_[a-z0-9]|artex_(stage|out|probe))'
+    condition: zz or artx or artex
 falsepositives:
     - 'A person who names files zz1_test.'
 level: high

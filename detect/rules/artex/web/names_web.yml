@@ -1,0 +1,20 @@
+title: 'ARTEX: artx or artex work names in a web address'
+id: 474f3a82-52d5-4e23-82c7-737c647d0a60
+status: experimental
+description: >
+    Seen in the Mizan Chain recording: when the agent runs commands through a database it makes scratch tables and files called
+    artx_9d2f5d30, artex_out or artex-probe-145, and those names travel in the web address. The bare word "artex" is left out on purpose,
+    because it is also a brand of ceiling plaster.
+references:
+    - https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain
+author: attack-lab
+logsource:
+    category: webserver
+detection:
+    selection:
+        web-text|re|i: '(^|[^a-z0-9])(artx_[a-z0-9]|artex[-_](probe|out|stage|test|tmp)|zz201_)'
+    condition: selection
+level: high
+tags:
+    - attack.initial-access
+    - attack.t1190

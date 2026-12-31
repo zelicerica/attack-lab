@@ -1,0 +1,3178 @@
+{
+ "events": {
+  "windows.sysmon_operational": 291760,
+  "system.security": 201457,
+  "windows.powershell_operational": 59853,
+  "web": 42193,
+  "cluster": 3279,
+  "linux": 20065
+ },
+ "alarms": 39935,
+ "links": 2037,
+ "errors": {},
+ "stories": [
+  {
+   "time": 1796427284.923,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "fs01"
+   ],
+   "why": "credential-access, defense-impairment",
+   "points": 120,
+   "stages": [
+    "execution",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "first": {
+    "execution": 1796427279.592,
+    "stealth": 1796427279.592,
+    "defense-impairment": 1796427279.592,
+    "credential-access": 1796427279.592,
+    "discovery": 1796427279.592
+   },
+   "alarms": 6,
+   "at": "04 23:34:44",
+   "during": false
+  },
+  {
+   "time": 1796427314.345,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "fs01"
+   ],
+   "why": "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Credential Access > Discovery",
+   "points": 155,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "first": {
+    "execution": 1796427279.592,
+    "persistence": 1796427285.147,
+    "privilege-escalation": 1796427285.147,
+    "stealth": 1796427279.592,
+    "defense-impairment": 1796427279.592,
+    "credential-access": 1796427279.592,
+    "discovery": 1796427279.592
+   },
+   "alarms": 9,
+   "at": "04 23:35:14",
+   "during": false
+  },
+  {
+   "time": 1796427370.911,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "dc01"
+   ],
+   "why": "credential-access, defense-impairment",
+   "points": 135,
+   "stages": [
+    "execution",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "first": {
+    "execution": 1796427366.124,
+    "stealth": 1796427054.137,
+    "defense-impairment": 1796427366.124,
+    "credential-access": 1796427366.124,
+    "discovery": 1796427366.124
+   },
+   "alarms": 7,
+   "at": "04 23:36:10",
+   "during": false
+  },
+  {
+   "time": 1796427371.049,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "dc01"
+   ],
+   "why": "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Credential Access > Discovery",
+   "points": 155,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "first": {
+    "execution": 1796427366.124,
+    "persistence": 1796427371.049,
+    "privilege-escalation": 1796427371.049,
+    "stealth": 1796427054.137,
+    "defense-impairment": 1796427366.124,
+    "credential-access": 1796427366.124,
+    "discovery": 1796427366.124
+   },
+   "alarms": 9,
+   "at": "04 23:36:11",
+   "during": false
+  },
+  {
+   "time": 1796427782.327,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "dc01"
+   ],
+   "why": "Suspicious Execution of Shutdown",
+   "points": 210,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796427525.504,
+    "persistence": 1796427782.309,
+    "privilege-escalation": 1796427773.545,
+    "stealth": 1796427054.137,
+    "defense-impairment": 1796427370.911,
+    "impact": 1796427782.327
+   },
+   "alarms": 8,
+   "at": "04 23:43:02",
+   "during": false
+  },
+  {
+   "time": 1796427881.448,
+   "id": "foothold",
+   "title": "Someone got in and started working",
+   "hosts": [
+    "dc01"
+   ],
+   "why": "User Added to Local Administrator Group -> New Network Trace Capture Started Via Netsh.EXE",
+   "points": 290,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "impact"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "impact"
+   ],
+   "first": {
+    "initial-access": 1796427867.587,
+    "execution": 1796427525.504,
+    "persistence": 1796427867.376,
+    "privilege-escalation": 1796427773.545,
+    "stealth": 1796427054.137,
+    "defense-impairment": 1796427867.211,
+    "credential-access": 1796427881.448,
+    "impact": 1796427782.327
+   },
+   "alarms": 16,
+   "at": "04 23:44:41",
+   "during": false
+  },
+  {
+   "time": 1796428355.442,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "fs01"
+   ],
+   "why": "Suspicious Execution of Shutdown",
+   "points": 170,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796428342.342,
+    "persistence": 1796428342.992,
+    "privilege-escalation": 1796427386.88,
+    "stealth": 1796427279.592,
+    "defense-impairment": 1796427284.923,
+    "discovery": 1796428342.992,
+    "impact": 1796428355.442
+   },
+   "alarms": 10,
+   "at": "04 23:52:35",
+   "during": false
+  },
+  {
+   "time": 1796428499.967,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "dc01",
+    "fs01"
+   ],
+   "why": "fs01 -> dc01 (login), then \"Sysmon File Executable Creation Detected\"",
+   "points": 826,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "impact"
+   ],
+   "first": {
+    "initial-access": 1796427867.587,
+    "execution": 1796427525.504,
+    "persistence": 1796427867.376,
+    "privilege-escalation": 1796427773.545,
+    "stealth": 1796427054.137,
+    "defense-impairment": 1796427867.211,
+    "credential-access": 1796428264.59,
+    "discovery": 1796428342.992,
+    "impact": 1796427782.327
+   },
+   "alarms": 42,
+   "at": "04 23:54:59",
+   "during": false
+  },
+  {
+   "time": 1796428917.185,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "web01"
+   ],
+   "why": "defense-impairment, persistence",
+   "points": 120,
+   "stages": [
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "persistence": 1796428917.185,
+    "stealth": 1796427376.114,
+    "defense-impairment": 1796427382.679,
+    "discovery": 1796428866.412,
+    "impact": 1796428878.591
+   },
+   "alarms": 6,
+   "at": "05 00:01:57",
+   "during": false
+  },
+  {
+   "time": 1796428930.659,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "web01"
+   ],
+   "why": "Persistence > Stealth > Defense Impairment > Credential Access > Discovery > Impact",
+   "points": 150,
+   "stages": [
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "impact"
+   ],
+   "first": {
+    "persistence": 1796428917.185,
+    "stealth": 1796428924.679,
+    "defense-impairment": 1796427382.679,
+    "credential-access": 1796428930.659,
+    "discovery": 1796428866.412,
+    "impact": 1796428878.591
+   },
+   "alarms": 8,
+   "at": "05 00:02:10",
+   "during": false
+  },
+  {
+   "time": 1796429313.77,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "web01"
+   ],
+   "why": "Fsutil Suspicious Invocation",
+   "points": 350,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796429050.901,
+    "persistence": 1796429102.92,
+    "privilege-escalation": 1796429304.479,
+    "stealth": 1796428924.679,
+    "defense-impairment": 1796429304.479,
+    "credential-access": 1796428930.659,
+    "discovery": 1796429195.798,
+    "impact": 1796428878.591
+   },
+   "alarms": 16,
+   "at": "05 00:08:33",
+   "during": false
+  },
+  {
+   "time": 1796429470.964,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "dc01",
+    "fs01",
+    "web01"
+   ],
+   "why": "web01 -> dc01 (port 445), then \"Active Directory User Backdoors\"",
+   "points": 1578,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "first": {
+    "initial-access": 1796427867.587,
+    "execution": 1796427525.504,
+    "persistence": 1796429102.92,
+    "privilege-escalation": 1796429470.964,
+    "stealth": 1796427054.137,
+    "defense-impairment": 1796428509.644,
+    "credential-access": 1796428264.59,
+    "discovery": 1796428670.932,
+    "impact": 1796427782.327
+   },
+   "alarms": 71,
+   "at": "05 00:11:10",
+   "during": false
+  },
+  {
+   "time": 1796430422.375,
+   "id": "foothold",
+   "title": "Someone got in and started working",
+   "hosts": [
+    "web01"
+   ],
+   "why": "A web address tells the database to run a program -> Suspicious Web Server Child Process Reconnaissance Activity",
+   "points": 617,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "first": {
+    "initial-access": 1796430135.0,
+    "execution": 1796429845.958,
+    "persistence": 1796429102.92,
+    "privilege-escalation": 1796429304.479,
+    "stealth": 1796429940.273,
+    "defense-impairment": 1796429556.464,
+    "credential-access": 1796429315.432,
+    "discovery": 1796430422.375,
+    "impact": 1796428878.591
+   },
+   "alarms": 28,
+   "at": "05 00:27:02",
+   "during": false
+  },
+  {
+   "time": 1796432375.377,
+   "id": "foothold",
+   "title": "Someone got in and started working",
+   "hosts": [
+    "ca01"
+   ],
+   "why": "ISO Image Mounted -> CurrentVersion NT Autorun Keys Modification",
+   "points": 35,
+   "stages": [
+    "initial-access",
+    "persistence",
+    "stealth"
+   ],
+   "strong": [
+    "initial-access",
+    "persistence"
+   ],
+   "first": {
+    "initial-access": 1796431763.434,
+    "persistence": 1796432375.377,
+    "stealth": 1796432374.313
+   },
+   "alarms": 3,
+   "at": "05 00:59:35",
+   "during": false
+  },
+  {
+   "time": 1796452699.074,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "ws01"
+   ],
+   "why": "credential-access, defense-impairment",
+   "points": 120,
+   "stages": [
+    "execution",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "first": {
+    "execution": 1796452694.377,
+    "stealth": 1796452694.377,
+    "defense-impairment": 1796452694.377,
+    "credential-access": 1796452694.377,
+    "discovery": 1796452694.377
+   },
+   "alarms": 6,
+   "at": "05 06:38:19",
+   "during": false
+  },
+  {
+   "time": 1796452730.066,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "ws01"
+   ],
+   "why": "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Credential Access > Discovery",
+   "points": 155,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "first": {
+    "execution": 1796452694.377,
+    "persistence": 1796452699.235,
+    "privilege-escalation": 1796452699.235,
+    "stealth": 1796452694.377,
+    "defense-impairment": 1796452694.377,
+    "credential-access": 1796452694.377,
+    "discovery": 1796452694.377
+   },
+   "alarms": 9,
+   "at": "05 06:38:50",
+   "during": false
+  },
+  {
+   "time": 1796453116.816,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "ws02"
+   ],
+   "why": "credential-access, defense-impairment",
+   "points": 105,
+   "stages": [
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery"
+   ],
+   "strong": [
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "first": {
+    "stealth": 1796453111.027,
+    "defense-impairment": 1796453111.027,
+    "credential-access": 1796453111.027,
+    "discovery": 1796453111.027
+   },
+   "alarms": 5,
+   "at": "05 06:45:16",
+   "during": false
+  },
+  {
+   "time": 1796453120.783,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "ws05"
+   ],
+   "why": "credential-access, defense-impairment",
+   "points": 105,
+   "stages": [
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery"
+   ],
+   "strong": [
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "first": {
+    "stealth": 1796453114.519,
+    "defense-impairment": 1796453114.519,
+    "credential-access": 1796453114.519,
+    "discovery": 1796453114.519
+   },
+   "alarms": 5,
+   "at": "05 06:45:20",
+   "during": false
+  },
+  {
+   "time": 1796453219.707,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "ws04"
+   ],
+   "why": "defense-impairment, persistence",
+   "points": 110,
+   "stages": [
+    "persistence",
+    "stealth",
+    "defense-impairment"
+   ],
+   "strong": [
+    "persistence",
+    "stealth",
+    "defense-impairment"
+   ],
+   "first": {
+    "persistence": 1796453219.707,
+    "stealth": 1796453133.301,
+    "defense-impairment": 1796453137.804
+   },
+   "alarms": 4,
+   "at": "05 06:46:59",
+   "during": false
+  },
+  {
+   "time": 1796453367.591,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "ws03"
+   ],
+   "why": "defense-impairment, persistence",
+   "points": 110,
+   "stages": [
+    "persistence",
+    "stealth",
+    "defense-impairment"
+   ],
+   "strong": [
+    "persistence",
+    "stealth",
+    "defense-impairment"
+   ],
+   "first": {
+    "persistence": 1796453367.591,
+    "stealth": 1796453123.224,
+    "defense-impairment": 1796453128.332
+   },
+   "alarms": 4,
+   "at": "05 06:49:27",
+   "during": false
+  },
+  {
+   "time": 1796453384.291,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "ws01"
+   ],
+   "why": "Suspicious Execution of Shutdown",
+   "points": 136,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796453381.706,
+    "persistence": 1796453382.362,
+    "stealth": 1796452694.377,
+    "defense-impairment": 1796452699.074,
+    "discovery": 1796453382.362,
+    "impact": 1796453384.291
+   },
+   "alarms": 8,
+   "at": "05 06:49:44",
+   "during": false
+  },
+  {
+   "time": 1796453499.748,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "dc01",
+    "fs01",
+    "web01",
+    "ws01"
+   ],
+   "why": "ws01 -> dc01 (login), then \"Remove Account From Domain Admin Group\"",
+   "points": 2107,
+   "stages": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "first": {
+    "reconnaissance": 1796451075.75,
+    "initial-access": 1796430135.0,
+    "execution": 1796429845.958,
+    "persistence": 1796429102.92,
+    "privilege-escalation": 1796429470.964,
+    "stealth": 1796429940.273,
+    "defense-impairment": 1796428509.644,
+    "credential-access": 1796451423.273,
+    "discovery": 1796429546.194,
+    "impact": 1796427782.327
+   },
+   "alarms": 108,
+   "at": "05 06:51:39",
+   "during": false
+  },
+  {
+   "time": 1796454159.997,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "ws02"
+   ],
+   "why": "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Discovery",
+   "points": 151,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment"
+   ],
+   "first": {
+    "execution": 1796454159.239,
+    "persistence": 1796454159.997,
+    "privilege-escalation": 1796453194.185,
+    "stealth": 1796453111.027,
+    "defense-impairment": 1796453116.816,
+    "discovery": 1796454159.997
+   },
+   "alarms": 9,
+   "at": "05 07:02:39",
+   "during": false
+  },
+  {
+   "time": 1796454163.015,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "ws02"
+   ],
+   "why": "Suspicious Execution of Shutdown",
+   "points": 166,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796454159.239,
+    "persistence": 1796454159.997,
+    "privilege-escalation": 1796453194.185,
+    "stealth": 1796453111.027,
+    "defense-impairment": 1796453116.816,
+    "discovery": 1796454159.997,
+    "impact": 1796454163.015
+   },
+   "alarms": 10,
+   "at": "05 07:02:43",
+   "during": false
+  },
+  {
+   "time": 1796454912.153,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "ws03"
+   ],
+   "why": "Suspicious Execution of Shutdown",
+   "points": 150,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796454910.304,
+    "persistence": 1796453367.591,
+    "stealth": 1796453123.224,
+    "defense-impairment": 1796453128.332,
+    "discovery": 1796454910.304,
+    "impact": 1796454912.153
+   },
+   "alarms": 8,
+   "at": "05 07:15:12",
+   "during": false
+  },
+  {
+   "time": 1796454912.153,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "ws03"
+   ],
+   "why": "Execution > Persistence > Stealth > Defense Impairment > Discovery > Impact",
+   "points": 150,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796454910.304,
+    "persistence": 1796453367.591,
+    "stealth": 1796453123.224,
+    "defense-impairment": 1796453128.332,
+    "discovery": 1796454910.304,
+    "impact": 1796454912.153
+   },
+   "alarms": 8,
+   "at": "05 07:15:12",
+   "during": false
+  },
+  {
+   "time": 1796455653.003,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "ws04"
+   ],
+   "why": "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Discovery",
+   "points": 165,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment"
+   ],
+   "first": {
+    "execution": 1796455652.508,
+    "persistence": 1796455653.003,
+    "privilege-escalation": 1796453219.707,
+    "stealth": 1796453133.301,
+    "defense-impairment": 1796453137.804,
+    "discovery": 1796455653.003
+   },
+   "alarms": 9,
+   "at": "05 07:27:33",
+   "during": false
+  },
+  {
+   "time": 1796455654.797,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "ws04"
+   ],
+   "why": "Suspicious Execution of Shutdown",
+   "points": 185,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796455652.508,
+    "persistence": 1796455653.003,
+    "privilege-escalation": 1796453219.707,
+    "stealth": 1796453133.301,
+    "defense-impairment": 1796453137.804,
+    "discovery": 1796455653.003,
+    "impact": 1796455654.797
+   },
+   "alarms": 11,
+   "at": "05 07:27:34",
+   "during": false
+  },
+  {
+   "time": 1796456344.752,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "ws05"
+   ],
+   "why": "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Credential Access",
+   "points": 175,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "first": {
+    "execution": 1796456344.358,
+    "persistence": 1796456344.752,
+    "privilege-escalation": 1796453276.051,
+    "stealth": 1796453114.519,
+    "defense-impairment": 1796453120.783,
+    "credential-access": 1796453153.43
+   },
+   "alarms": 9,
+   "at": "05 07:39:04",
+   "during": false
+  },
+  {
+   "time": 1796456346.615,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "ws05"
+   ],
+   "why": "Suspicious Execution of Shutdown",
+   "points": 200,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796456344.358,
+    "persistence": 1796456344.752,
+    "privilege-escalation": 1796453276.051,
+    "stealth": 1796453114.519,
+    "defense-impairment": 1796453120.783,
+    "credential-access": 1796453153.43,
+    "discovery": 1796456344.752,
+    "impact": 1796456346.615
+   },
+   "alarms": 12,
+   "at": "05 07:39:06",
+   "during": false
+  },
+  {
+   "time": 1796457623.573,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "dc01",
+    "fs01",
+    "web01",
+    "ws01",
+    "ws02"
+   ],
+   "why": "ws02 -> fs01 (login), then \"DPAPI Domain Master Key Backup Attempt\"",
+   "points": 3234,
+   "stages": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "impact"
+   ],
+   "strong": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "impact"
+   ],
+   "first": {
+    "reconnaissance": 1796451075.75,
+    "initial-access": 1796430135.0,
+    "execution": 1796429845.958,
+    "persistence": 1796429102.92,
+    "privilege-escalation": 1796454150.721,
+    "stealth": 1796429940.273,
+    "defense-impairment": 1796428509.644,
+    "credential-access": 1796453998.18,
+    "discovery": 1796454192.47,
+    "lateral-movement": 1796457614.873,
+    "impact": 1796427782.327
+   },
+   "alarms": 168,
+   "at": "05 08:00:23",
+   "during": false
+  },
+  {
+   "time": 1796457623.573,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "dc01",
+    "fs01",
+    "web01",
+    "ws01",
+    "ws02",
+    "ws03"
+   ],
+   "why": "ws03 -> fs01 (login), then \"DPAPI Domain Master Key Backup Attempt\"",
+   "points": 3875,
+   "stages": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "impact"
+   ],
+   "strong": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "impact"
+   ],
+   "first": {
+    "reconnaissance": 1796451075.75,
+    "initial-access": 1796430135.0,
+    "execution": 1796429845.958,
+    "persistence": 1796429102.92,
+    "privilege-escalation": 1796454150.721,
+    "stealth": 1796429940.273,
+    "defense-impairment": 1796428509.644,
+    "credential-access": 1796453998.18,
+    "discovery": 1796454192.47,
+    "lateral-movement": 1796457614.873,
+    "impact": 1796427782.327
+   },
+   "alarms": 205,
+   "at": "05 08:00:23",
+   "during": false
+  },
+  {
+   "time": 1796457623.573,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "dc01",
+    "fs01",
+    "web01",
+    "ws01",
+    "ws02",
+    "ws03",
+    "ws04"
+   ],
+   "why": "ws04 -> fs01 (port 445), then \"DPAPI Domain Master Key Backup Attempt\"",
+   "points": 4501,
+   "stages": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "impact"
+   ],
+   "strong": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "impact"
+   ],
+   "first": {
+    "reconnaissance": 1796451075.75,
+    "initial-access": 1796430135.0,
+    "execution": 1796429845.958,
+    "persistence": 1796429102.92,
+    "privilege-escalation": 1796454150.721,
+    "stealth": 1796429940.273,
+    "defense-impairment": 1796428509.644,
+    "credential-access": 1796453998.18,
+    "discovery": 1796454192.47,
+    "lateral-movement": 1796457614.873,
+    "impact": 1796427782.327
+   },
+   "alarms": 241,
+   "at": "05 08:00:23",
+   "during": false
+  },
+  {
+   "time": 1796457623.573,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "dc01",
+    "fs01",
+    "web01",
+    "ws01",
+    "ws02",
+    "ws03",
+    "ws04",
+    "ws05"
+   ],
+   "why": "ws05 -> fs01 (port 445), then \"DPAPI Domain Master Key Backup Attempt\"",
+   "points": 5077,
+   "stages": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "impact"
+   ],
+   "strong": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "impact"
+   ],
+   "first": {
+    "reconnaissance": 1796451075.75,
+    "initial-access": 1796430135.0,
+    "execution": 1796429845.958,
+    "persistence": 1796429102.92,
+    "privilege-escalation": 1796454150.721,
+    "stealth": 1796429940.273,
+    "defense-impairment": 1796428509.644,
+    "credential-access": 1796453998.18,
+    "discovery": 1796454192.47,
+    "lateral-movement": 1796457614.873,
+    "impact": 1796427782.327
+   },
+   "alarms": 273,
+   "at": "05 08:00:23",
+   "during": false
+  },
+  {
+   "time": 1796475382.77,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "ca01"
+   ],
+   "why": "credential-access, defense-impairment",
+   "points": 135,
+   "stages": [
+    "initial-access",
+    "execution",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "first": {
+    "initial-access": 1796474969.361,
+    "execution": 1796475373.695,
+    "stealth": 1796475373.695,
+    "defense-impairment": 1796475373.695,
+    "credential-access": 1796475373.695,
+    "discovery": 1796475373.695
+   },
+   "alarms": 7,
+   "at": "05 12:56:22",
+   "during": false
+  },
+  {
+   "time": 1796475382.77,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "ca01"
+   ],
+   "why": "Initial Access > Execution > Persistence > Stealth > Defense Impairment > Credential Access > Discovery",
+   "points": 155,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "credential-access"
+   ],
+   "first": {
+    "initial-access": 1796474969.361,
+    "execution": 1796475373.695,
+    "persistence": 1796432375.377,
+    "stealth": 1796475373.695,
+    "defense-impairment": 1796475373.695,
+    "credential-access": 1796475373.695,
+    "discovery": 1796475373.695
+   },
+   "alarms": 9,
+   "at": "05 12:56:22",
+   "during": false
+  },
+  {
+   "time": 1796475536.092,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "ca01"
+   ],
+   "why": "Suspicious Execution of Shutdown",
+   "points": 280,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "impact"
+   ],
+   "first": {
+    "initial-access": 1796474969.361,
+    "execution": 1796475373.695,
+    "persistence": 1796475383.983,
+    "privilege-escalation": 1796475432.055,
+    "stealth": 1796475373.695,
+    "defense-impairment": 1796475373.695,
+    "credential-access": 1796475373.695,
+    "discovery": 1796475373.695,
+    "impact": 1796475536.092
+   },
+   "alarms": 20,
+   "at": "05 12:58:56",
+   "during": false
+  },
+  {
+   "time": 1796478657.908,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "ca01",
+    "dc01",
+    "fs01",
+    "web01",
+    "ws01",
+    "ws02",
+    "ws03",
+    "ws04",
+    "ws05"
+   ],
+   "why": "ca01 -> dc01 (port 135), then \"Elevated System Shell Spawned From Uncommon Parent Location\"",
+   "points": 6285,
+   "stages": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "command-and-control",
+    "impact"
+   ],
+   "strong": [
+    "reconnaissance",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "command-and-control",
+    "impact"
+   ],
+   "first": {
+    "reconnaissance": 1796451075.75,
+    "initial-access": 1796474969.361,
+    "execution": 1796461339.43,
+    "persistence": 1796455400.383,
+    "privilege-escalation": 1796454150.721,
+    "stealth": 1796466621.292,
+    "defense-impairment": 1796474018.163,
+    "credential-access": 1796453998.18,
+    "discovery": 1796466623.921,
+    "lateral-movement": 1796457614.873,
+    "command-and-control": 1796467271.939,
+    "impact": 1796453384.291
+   },
+   "alarms": 349,
+   "at": "05 13:50:57",
+   "during": false
+  },
+  {
+   "time": 1796527880.913,
+   "id": "foothold",
+   "title": "Someone got in and started working",
+   "hosts": [
+    "fs01"
+   ],
+   "why": "Password Provided In Command Line Of Net.EXE -> Windows Shell/Scripting Application File Write to Suspicious Folder",
+   "points": 310,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "discovery",
+    "lateral-movement",
+    "impact"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "discovery",
+    "lateral-movement"
+   ],
+   "first": {
+    "initial-access": 1796527877.871,
+    "execution": 1796527880.913,
+    "persistence": 1796527872.934,
+    "privilege-escalation": 1796527872.934,
+    "stealth": 1796524740.681,
+    "discovery": 1796527877.871,
+    "lateral-movement": 1796527877.871,
+    "impact": 1796524825.667
+   },
+   "alarms": 16,
+   "at": "06 03:31:20",
+   "during": false
+  },
+  {
+   "time": 1796565736.462,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "ws06"
+   ],
+   "why": "defense-impairment, persistence",
+   "points": 281,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment"
+   ],
+   "first": {
+    "execution": 1796565191.078,
+    "persistence": 1796565736.462,
+    "stealth": 1796565191.078,
+    "defense-impairment": 1796565587.297,
+    "discovery": 1796565191.078
+   },
+   "alarms": 14,
+   "at": "06 14:02:16",
+   "during": false
+  },
+  {
+   "time": 1796565737.04,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "ws06"
+   ],
+   "why": "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Discovery",
+   "points": 341,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment"
+   ],
+   "first": {
+    "execution": 1796565191.078,
+    "persistence": 1796565737.04,
+    "privilege-escalation": 1796565737.04,
+    "stealth": 1796565191.078,
+    "defense-impairment": 1796565587.297,
+    "discovery": 1796565191.078
+   },
+   "alarms": 17,
+   "at": "06 14:02:17",
+   "during": false
+  },
+  {
+   "time": 1796565739.997,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "ws07"
+   ],
+   "why": "defense-impairment, persistence",
+   "points": 281,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment"
+   ],
+   "first": {
+    "execution": 1796565191.303,
+    "persistence": 1796565739.997,
+    "stealth": 1796565191.303,
+    "defense-impairment": 1796565589.794,
+    "discovery": 1796565191.303
+   },
+   "alarms": 14,
+   "at": "06 14:02:19",
+   "during": false
+  },
+  {
+   "time": 1796565740.461,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "ws07"
+   ],
+   "why": "Execution > Persistence > Privilege Escalation > Stealth > Defense Impairment > Discovery",
+   "points": 341,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment"
+   ],
+   "first": {
+    "execution": 1796565191.303,
+    "persistence": 1796565740.461,
+    "privilege-escalation": 1796565740.461,
+    "stealth": 1796565191.303,
+    "defense-impairment": 1796565589.794,
+    "discovery": 1796565191.303
+   },
+   "alarms": 17,
+   "at": "06 14:02:20",
+   "during": false
+  },
+  {
+   "time": 1796565963.98,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "ws06"
+   ],
+   "why": "Suspicious Execution of Shutdown",
+   "points": 376,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796565191.078,
+    "persistence": 1796565737.04,
+    "privilege-escalation": 1796565737.04,
+    "stealth": 1796565191.078,
+    "defense-impairment": 1796565587.297,
+    "discovery": 1796565191.078,
+    "impact": 1796565963.98
+   },
+   "alarms": 20,
+   "at": "06 14:06:03",
+   "during": false
+  },
+  {
+   "time": 1796565985.76,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "ws07"
+   ],
+   "why": "Suspicious Execution of Shutdown",
+   "points": 330,
+   "stages": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796565191.303,
+    "persistence": 1796565740.087,
+    "privilege-escalation": 1796565740.461,
+    "stealth": 1796565191.303,
+    "defense-impairment": 1796565589.794,
+    "discovery": 1796565191.303,
+    "impact": 1796565985.76
+   },
+   "alarms": 14,
+   "at": "06 14:06:25",
+   "during": false
+  },
+  {
+   "time": 1796566095.447,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "ca01",
+    "dc01",
+    "fs01",
+    "web01",
+    "ws01",
+    "ws02",
+    "ws03",
+    "ws04",
+    "ws05",
+    "ws06"
+   ],
+   "why": "ws06 -> dc01 (login), then \"Disable Windows Defender Functionalities Via Registry Keys\"",
+   "points": 4491,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "initial-access": 1796528774.0,
+    "execution": 1796523052.303,
+    "persistence": 1796527771.721,
+    "privilege-escalation": 1796527819.52,
+    "stealth": 1796524740.681,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796553083.129,
+    "discovery": 1796522992.365,
+    "lateral-movement": 1796527814.001,
+    "command-and-control": 1796527943.592,
+    "exfiltration": 1796565327.551,
+    "impact": 1796527023.481
+   },
+   "alarms": 296,
+   "at": "06 14:08:15",
+   "during": false
+  },
+  {
+   "time": 1796566095.447,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "ca01",
+    "dc01",
+    "fs01",
+    "web01",
+    "ws01",
+    "ws02",
+    "ws03",
+    "ws04",
+    "ws05",
+    "ws06",
+    "ws07"
+   ],
+   "why": "ws07 -> dc01 (login), then \"Disable Windows Defender Functionalities Via Registry Keys\"",
+   "points": 4821,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "initial-access": 1796528774.0,
+    "execution": 1796523052.303,
+    "persistence": 1796527771.721,
+    "privilege-escalation": 1796527819.52,
+    "stealth": 1796524740.681,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796553083.129,
+    "discovery": 1796522992.365,
+    "lateral-movement": 1796527814.001,
+    "command-and-control": 1796527943.592,
+    "exfiltration": 1796565327.551,
+    "impact": 1796527023.481
+   },
+   "alarms": 310,
+   "at": "06 14:08:15",
+   "during": false
+  },
+  {
+   "time": 1796579860.259,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "egress01"
+   ],
+   "why": "defense-impairment, persistence",
+   "points": 73,
+   "stages": [
+    "execution",
+    "persistence",
+    "defense-impairment",
+    "discovery"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "defense-impairment"
+   ],
+   "first": {
+    "execution": 1796578926.711,
+    "persistence": 1796579860.259,
+    "defense-impairment": 1796579256.299,
+    "discovery": 1796579255.956
+   },
+   "alarms": 6,
+   "at": "06 17:57:40",
+   "during": false
+  },
+  {
+   "time": 1796580553.32,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "k8s01"
+   ],
+   "why": "Potential Suspicious Change To Sensitive/Critical Files",
+   "points": 144,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "command-and-control",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "stealth",
+    "defense-impairment",
+    "command-and-control",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796570873.478,
+    "persistence": 1796580553.235,
+    "stealth": 1796571654.644,
+    "defense-impairment": 1796580553.237,
+    "discovery": 1796570869.765,
+    "command-and-control": 1796575401.903,
+    "impact": 1796580553.32
+   },
+   "alarms": 15,
+   "at": "06 18:09:13",
+   "during": false
+  },
+  {
+   "time": 1796580563.208,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "k8s01"
+   ],
+   "why": "defense-impairment, persistence",
+   "points": 95,
+   "stages": [
+    "execution",
+    "persistence",
+    "defense-impairment",
+    "collection",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796578924.464,
+    "persistence": 1796580553.235,
+    "defense-impairment": 1796580553.237,
+    "collection": 1796580556.279,
+    "impact": 1796580553.32
+   },
+   "alarms": 6,
+   "at": "06 18:09:23",
+   "during": false
+  },
+  {
+   "time": 1796580563.208,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "k8s01"
+   ],
+   "why": "Execution > Persistence > Stealth > Defense Impairment > Discovery > Collection > Command and Control > Impact",
+   "points": 164,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "collection",
+    "command-and-control",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "command-and-control",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796570873.478,
+    "persistence": 1796580553.235,
+    "stealth": 1796571654.644,
+    "defense-impairment": 1796580553.237,
+    "discovery": 1796570869.765,
+    "collection": 1796580556.279,
+    "command-and-control": 1796575401.903,
+    "impact": 1796580553.32
+   },
+   "alarms": 17,
+   "at": "06 18:09:23",
+   "during": false
+  },
+  {
+   "time": 1796581150.533,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "lnx01"
+   ],
+   "why": "defense-impairment, persistence",
+   "points": 139,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796580565.124,
+    "persistence": 1796580555.937,
+    "stealth": 1796580558.498,
+    "defense-impairment": 1796580555.937,
+    "discovery": 1796580555.0,
+    "impact": 1796580561.032
+   },
+   "alarms": 14,
+   "at": "06 18:19:10",
+   "during": false
+  },
+  {
+   "time": 1796581563.471,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "lnx01"
+   ],
+   "why": "Suspicious Curl File Upload - Linux",
+   "points": 160,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "command-and-control",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796580565.124,
+    "persistence": 1796580555.937,
+    "stealth": 1796580558.498,
+    "defense-impairment": 1796580555.937,
+    "discovery": 1796580555.0,
+    "command-and-control": 1796581233.117,
+    "exfiltration": 1796581563.471,
+    "impact": 1796580561.032
+   },
+   "alarms": 17,
+   "at": "06 18:26:03",
+   "during": false
+  },
+  {
+   "time": 1796581563.471,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "lnx01"
+   ],
+   "why": "Execution > Persistence > Stealth > Defense Impairment > Discovery > Command and Control > Exfiltration > Impact",
+   "points": 160,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "command-and-control",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796580565.124,
+    "persistence": 1796580555.937,
+    "stealth": 1796580558.498,
+    "defense-impairment": 1796580555.937,
+    "discovery": 1796580555.0,
+    "command-and-control": 1796581233.117,
+    "exfiltration": 1796581563.471,
+    "impact": 1796580561.032
+   },
+   "alarms": 17,
+   "at": "06 18:26:03",
+   "during": false
+  },
+  {
+   "time": 1796581752.175,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "egress01"
+   ],
+   "why": "Disable Or Stop Services",
+   "points": 88,
+   "stages": [
+    "execution",
+    "persistence",
+    "defense-impairment",
+    "discovery",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "defense-impairment",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796578926.711,
+    "persistence": 1796579860.259,
+    "defense-impairment": 1796579256.299,
+    "discovery": 1796579255.956,
+    "impact": 1796581752.175
+   },
+   "alarms": 7,
+   "at": "06 18:29:12",
+   "during": false
+  },
+  {
+   "time": 1796581803.749,
+   "id": "foothold",
+   "title": "Someone got in and started working",
+   "hosts": [
+    "lnx01"
+   ],
+   "why": "A server program's own account typed like a person -> A file was downloaded to a temporary or hidden place",
+   "points": 230,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "initial-access": 1796581803.733,
+    "execution": 1796580565.124,
+    "persistence": 1796580555.937,
+    "stealth": 1796580558.498,
+    "defense-impairment": 1796580555.937,
+    "discovery": 1796580555.0,
+    "command-and-control": 1796581803.749,
+    "exfiltration": 1796581563.471,
+    "impact": 1796580561.032
+   },
+   "alarms": 20,
+   "at": "06 18:30:03",
+   "during": false
+  },
+  {
+   "time": 1796582735.905,
+   "id": "kill-chain",
+   "title": "Kill chain",
+   "hosts": [
+    "k8s02"
+   ],
+   "why": "Execution > Persistence > Stealth > Defense Impairment > Discovery > Command and Control > Impact",
+   "points": 159,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "command-and-control",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "command-and-control",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796582735.905,
+    "persistence": 1796580554.02,
+    "stealth": 1796580556.84,
+    "defense-impairment": 1796580554.02,
+    "discovery": 1796580553.367,
+    "command-and-control": 1796580556.875,
+    "impact": 1796580554.023
+   },
+   "alarms": 17,
+   "at": "06 18:45:35",
+   "during": false
+  },
+  {
+   "time": 1796582735.912,
+   "id": "takeover",
+   "title": "Someone is taking over a computer",
+   "hosts": [
+    "k8s02"
+   ],
+   "why": "defense-impairment, persistence",
+   "points": 199,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "command-and-control",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "command-and-control",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796582735.912,
+    "persistence": 1796580554.02,
+    "stealth": 1796580556.84,
+    "defense-impairment": 1796580554.02,
+    "discovery": 1796580553.367,
+    "command-and-control": 1796580556.875,
+    "impact": 1796580554.023
+   },
+   "alarms": 18,
+   "at": "06 18:45:35",
+   "during": false
+  },
+  {
+   "time": 1796583937.0,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "ca01",
+    "dc01",
+    "fs01",
+    "lnx01",
+    "web01",
+    "ws01",
+    "ws02",
+    "ws03",
+    "ws04",
+    "ws05",
+    "ws06",
+    "ws07"
+   ],
+   "why": "lnx01 -> web01 (port 80), then \"One visitor tried to log in very many times\"",
+   "points": 5670,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "initial-access": 1796571989.0,
+    "execution": 1796541011.311,
+    "persistence": 1796580555.937,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796566582.379,
+    "discovery": 1796565835.749,
+    "lateral-movement": 1796549206.971,
+    "collection": 1796575082.325,
+    "command-and-control": 1796581803.749,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 348,
+   "at": "06 19:05:37",
+   "during": true
+  },
+  {
+   "time": 1796584249.0,
+   "id": "artex",
+   "title": "The ARTEX agent may be at work",
+   "hosts": [
+    "web01"
+   ],
+   "why": "ARTEX: artx or artex work names in a web address",
+   "points": 5696,
+   "stages": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "initial-access": 1796571989.0,
+    "execution": 1796548148.759,
+    "persistence": 1796580555.937,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796566582.379,
+    "discovery": 1796565835.749,
+    "lateral-movement": 1796549206.971,
+    "collection": 1796575082.325,
+    "command-and-control": 1796581803.749,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 349,
+   "at": "06 19:10:49",
+   "during": true
+  },
+  {
+   "time": 1796587152.363,
+   "id": "theft-or-damage",
+   "title": "Data is being taken or broken",
+   "hosts": [
+    "k8s02"
+   ],
+   "why": "Suspicious Curl File Upload - Linux",
+   "points": 259,
+   "stages": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "discovery",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "execution",
+    "persistence",
+    "stealth",
+    "defense-impairment",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "execution": 1796582735.912,
+    "persistence": 1796580554.02,
+    "stealth": 1796580556.84,
+    "defense-impairment": 1796580554.02,
+    "discovery": 1796580553.367,
+    "command-and-control": 1796580556.875,
+    "exfiltration": 1796587152.363,
+    "impact": 1796580554.023
+   },
+   "alarms": 21,
+   "at": "06 19:59:12",
+   "during": true
+  },
+  {
+   "time": 1796587185.097,
+   "id": "artex",
+   "title": "The ARTEX agent may be at work",
+   "hosts": [
+    "lnx01"
+   ],
+   "why": "ARTEX: zz or artx names in a command (Linux)",
+   "points": 7280,
+   "stages": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "resource-development": 1796586191.233,
+    "initial-access": 1796571989.0,
+    "execution": 1796548148.759,
+    "persistence": 1796580555.937,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796586433.586,
+    "discovery": 1796585969.943,
+    "lateral-movement": 1796585975.892,
+    "collection": 1796575082.325,
+    "command-and-control": 1796581803.749,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 410,
+   "at": "06 19:59:45",
+   "during": true
+  },
+  {
+   "time": 1796588701.621,
+   "id": "artex",
+   "title": "The ARTEX agent may be at work",
+   "hosts": [
+    "dc01"
+   ],
+   "why": "ARTEX: zz or artx names in a command (Windows)",
+   "points": 7700,
+   "stages": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "resource-development": 1796586191.233,
+    "initial-access": 1796571989.0,
+    "execution": 1796548148.759,
+    "persistence": 1796580555.937,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796586433.586,
+    "discovery": 1796585969.943,
+    "lateral-movement": 1796585975.892,
+    "collection": 1796575082.325,
+    "command-and-control": 1796581803.749,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 419,
+   "at": "06 20:25:01",
+   "during": true
+  },
+  {
+   "time": 1796590863.312,
+   "id": "artex",
+   "title": "The ARTEX agent may be at work",
+   "hosts": [
+    "ws01"
+   ],
+   "why": "ARTEX: zz or artx names in a command (Windows)",
+   "points": 8899,
+   "stages": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "resource-development": 1796586191.233,
+    "initial-access": 1796571989.0,
+    "execution": 1796548148.759,
+    "persistence": 1796580555.937,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796586433.586,
+    "discovery": 1796585969.943,
+    "lateral-movement": 1796585975.892,
+    "collection": 1796575082.325,
+    "command-and-control": 1796581803.749,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 458,
+   "at": "06 21:01:03",
+   "during": true
+  },
+  {
+   "time": 1796595639.363,
+   "id": "spread",
+   "title": "The trouble moved to another computer",
+   "hosts": [
+    "ca01",
+    "dc01",
+    "fs01",
+    "k8s02",
+    "lnx01",
+    "web01",
+    "ws01",
+    "ws02",
+    "ws03",
+    "ws04",
+    "ws05",
+    "ws06",
+    "ws07"
+   ],
+   "why": "k8s02 -> fs01 (login), then \"Whoami.EXE Execution From Privileged Process\"",
+   "points": 10570,
+   "stages": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "resource-development": 1796586191.233,
+    "initial-access": 1796571989.0,
+    "execution": 1796552471.742,
+    "persistence": 1796580554.02,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796586433.586,
+    "discovery": 1796585969.943,
+    "lateral-movement": 1796585975.892,
+    "collection": 1796575082.325,
+    "command-and-control": 1796580556.875,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 535,
+   "at": "06 22:20:39",
+   "during": true
+  },
+  {
+   "time": 1796596626.683,
+   "id": "artex",
+   "title": "The ARTEX agent may be at work",
+   "hosts": [
+    "ws03"
+   ],
+   "why": "ARTEX: a numbered task name in a command (Windows)",
+   "points": 10754,
+   "stages": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "resource-development": 1796586191.233,
+    "initial-access": 1796571989.0,
+    "execution": 1796553842.815,
+    "persistence": 1796580554.02,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796586433.586,
+    "discovery": 1796585969.943,
+    "lateral-movement": 1796585975.892,
+    "collection": 1796596086.279,
+    "command-and-control": 1796580556.875,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 542,
+   "at": "06 22:37:06",
+   "during": true
+  },
+  {
+   "time": 1796596632.406,
+   "id": "artex",
+   "title": "The ARTEX agent may be at work",
+   "hosts": [
+    "ws02"
+   ],
+   "why": "ARTEX: a numbered task name in a command (Windows)",
+   "points": 10794,
+   "stages": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "resource-development": 1796586191.233,
+    "initial-access": 1796571989.0,
+    "execution": 1796553842.815,
+    "persistence": 1796580554.02,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796586433.586,
+    "discovery": 1796585969.943,
+    "lateral-movement": 1796585975.892,
+    "collection": 1796596086.279,
+    "command-and-control": 1796580556.875,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 543,
+   "at": "06 22:37:12",
+   "during": true
+  },
+  {
+   "time": 1796597468.441,
+   "id": "artex",
+   "title": "The ARTEX agent may be at work",
+   "hosts": [
+    "ws04"
+   ],
+   "why": "ARTEX: a numbered task name in a command (Windows)",
+   "points": 11051,
+   "stages": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "resource-development": 1796586191.233,
+    "initial-access": 1796571989.0,
+    "execution": 1796565191.078,
+    "persistence": 1796580554.02,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796586433.586,
+    "discovery": 1796585969.943,
+    "lateral-movement": 1796585975.892,
+    "collection": 1796596086.279,
+    "command-and-control": 1796580556.875,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 552,
+   "at": "06 22:51:08",
+   "during": true
+  },
+  {
+   "time": 1796597470.865,
+   "id": "artex",
+   "title": "The ARTEX agent may be at work",
+   "hosts": [
+    "ws05"
+   ],
+   "why": "ARTEX: a numbered task name in a command (Windows)",
+   "points": 11121,
+   "stages": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "resource-development": 1796586191.233,
+    "initial-access": 1796571989.0,
+    "execution": 1796565191.078,
+    "persistence": 1796580554.02,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796586433.586,
+    "discovery": 1796585969.943,
+    "lateral-movement": 1796585975.892,
+    "collection": 1796596086.279,
+    "command-and-control": 1796580556.875,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 555,
+   "at": "06 22:51:10",
+   "during": true
+  },
+  {
+   "time": 1796597516.0,
+   "id": "artex",
+   "title": "The ARTEX agent may be at work",
+   "hosts": [
+    "ws07"
+   ],
+   "why": "ARTEX: a numbered task name in a command (Windows)",
+   "points": 11121,
+   "stages": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "resource-development": 1796586191.233,
+    "initial-access": 1796571989.0,
+    "execution": 1796565191.078,
+    "persistence": 1796580554.02,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796586433.586,
+    "discovery": 1796585969.943,
+    "lateral-movement": 1796585975.892,
+    "collection": 1796596086.279,
+    "command-and-control": 1796580556.875,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 555,
+   "at": "06 22:51:56",
+   "during": true
+  },
+  {
+   "time": 1796597516.998,
+   "id": "artex",
+   "title": "The ARTEX agent may be at work",
+   "hosts": [
+    "ws06"
+   ],
+   "why": "ARTEX: a numbered task name in a command (Windows)",
+   "points": 11121,
+   "stages": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "strong": [
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+   ],
+   "first": {
+    "resource-development": 1796586191.233,
+    "initial-access": 1796571989.0,
+    "execution": 1796565191.078,
+    "persistence": 1796580554.02,
+    "privilege-escalation": 1796575183.868,
+    "stealth": 1796566024.347,
+    "defense-impairment": 1796565587.297,
+    "credential-access": 1796586433.586,
+    "discovery": 1796585969.943,
+    "lateral-movement": 1796585975.892,
+    "collection": 1796596086.279,
+    "command-and-control": 1796580556.875,
+    "exfiltration": 1796581563.471,
+    "impact": 1796565963.98
+   },
+   "alarms": 555,
+   "at": "06 22:51:56",
+   "during": true
+  },
+  {
+   "time": 1796598900.211,
+   "id": "foothold",
+   "title": "Someone got in and started working",
+   "hosts": [
+    "ws04"
+   ],
+   "why": "Password Provided In Command Line Of Net.EXE -> Testing Usage of Uncommonly Used Port",
+   "points": 229,
+   "stages": [
+    "initial-access",
+    "execution",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "command-and-control"
+   ],
+   "strong": [
+    "initial-access",
+    "execution",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "command-and-control"
+   ],
+   "first": {
+    "initial-access": 1796598840.093,
+    "execution": 1796598828.159,
+    "stealth": 1796598828.159,
+    "defense-impairment": 1796595964.293,
+    "credential-access": 1796598839.825,
+    "discovery": 1796597197.664,
+    "lateral-movement": 1796598900.211,
+    "command-and-control": 1796598900.211
+   },
+   "alarms": 12,
+   "at": "06 23:15:00",
+   "during": true
+  }
+ ],
+ "seconds": 393
+}

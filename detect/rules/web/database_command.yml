@@ -1,0 +1,17 @@
+title: 'A web address tells the database to run a program'
+id: 3491a658-22d1-420f-a603-a1e066f4463b
+status: experimental
+description: 'PostgreSQL COPY ... FROM PROGRAM, SQL Server xp_cmdshell and MySQL INTO OUTFILE turn a hole in a web page into commands on the database server.'
+author: attack-lab
+logsource:
+    category: webserver
+detection:
+    selection:
+        web-text|re|i: '(copy\s.{1,200}\s(from|to)\s+program|xp_cmdshell|into\s+(out|dump)file|sys_eval\s*\()'
+    condition: selection
+level: high
+tags:
+    - attack.initial-access
+    - attack.t1190
+    - attack.execution
+    - attack.t1059

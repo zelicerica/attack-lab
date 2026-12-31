@@ -1,0 +1,20 @@
+title: 'A Kubernetes service account was used by hand'
+id: ce41f7e4-0592-41b4-b3c0-52fa8bf8c779
+status: experimental
+description: 'Programs inside the cluster talk to it with a proper client library. A service account token used with curl or a bare script usually means someone took the token.'
+author: attack-lab
+logsource:
+    product: kubernetes
+    service: audit
+detection:
+    who:
+        User|startswith: 'system:serviceaccount:'
+    client:
+        UserAgent|startswith: [curl/, Wget/, Python-urllib, python-requests, Go-http-client]
+    condition: who and client
+level: high
+tags:
+    - attack.credential-access
+    - attack.t1552.007
+    - attack.discovery
+    - attack.t1613

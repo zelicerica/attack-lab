@@ -1,5 +1,6 @@
 """Web server logs: readers, and alarms for what one visitor does over a short time."""
 import collections, datetime as dt, json, re
+from urllib.parse import unquote_plus
 
 KV = re.compile(r'([\w.-]+)=("(?:[^"\\]|\\.)*"|[^,\s"]+)')
 TOOL = re.compile(r"(sqlmap|nikto|ffuf|fuzz faster|gobuster|dirbuster|feroxbuster|wfuzz|nuclei|httpx|nmap|masscan|hydra|python-requests|python-urllib|aiohttp|go-http-client|curl|wget|powershell|winrm client|psrp)", re.I)
@@ -7,7 +8,7 @@ TOOL = re.compile(r"(sqlmap|nikto|ffuf|fuzz faster|gobuster|dirbuster|feroxbuste
 
 def event(t, src, dst, method, path, query, status, agent, port=80):
     full = (path or "") + ("?" + query if query else "")
-    return {"kind": "web", "time": t, "Computer": dst, "SourceIp": src, "cs-method": method, "cs-uri": full, "cs-uri-stem": path or "", "sc-status": int(status or 0), "cs-user-agent": agent or "", "c-ip": src, "DestinationPort": int(port or 0)}
+    return {"kind": "web", "time": t, "Computer": dst, "SourceIp": src, "cs-method": method, "cs-uri": full, "cs-uri-stem": path or "", "cs-uri-query": query or "", "web-text": unquote_plus(unquote_plus(full)), "sc-status": int(status or 0), "cs-user-agent": agent or "", "c-ip": src, "DestinationPort": int(port or 0)}
 
 
 def read(path):

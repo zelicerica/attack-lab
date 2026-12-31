@@ -107,5 +107,36 @@ class FrameworkTest(unittest.TestCase):
         s = Stages(); self.assertEqual(s.for_tags(["attack.credential-access", "attack.t1003.008"]), ({"credential-access"}, ["T1003.008"])); self.assertIn("persistence", s.for_tags(["attack.t1053.003"])[0])
 
 
+class WebTest(unittest.TestCase):
+    """What one visitor does to a web server."""
+    def test_visitors(self):
+        from detect import web
+        ev = [web.event(i * .1, "6.6.6.6", "shop", "GET", f"/x{i}", "", 404, "Mozilla") for i in range(120)]
+        ev += [web.event(100 + i * .1, "6.6.6.6", "shop", "POST", "/admin/Default.aspx", "", 200, "python-requests/2") for i in range(120)]
+        ev += [web.event(200 + i, "6.6.6.6", "shop", "GET", "/", "", 200, a) for i, a in enumerate(["sqlmap/1", "ffuf", "curl/8"])]
+        self.assertEqual({a["rule"] for a in web.visitor_alarms(ev)}, {"web-scan", "web-guess", "web-tools"})
+
+    def test_a_normal_visitor_is_no_alarm(self):
+        from detect import web
+        self.assertEqual(web.visitor_alarms([web.event(i * 5, "5.5.5.5", "shop", "GET", f"/page{i}", "", 200, "Mozilla") for i in range(300)]), [])
+
+    def test_artex_web_rules(self):
+        from detect import web
+        rules, bad = sigma_run.load([f"{ROOT}/detect/rules/artex/web"], "windows"); self.assertFalse(bad)
+        ev = [web.event(0, "6.6.6.6", "shop", "GET", "/", "", 200, a) for a in ("artex-recon/1.0", "norma/0.4", "Mozilla/5.0", "portal-assessment-check/1.0")]
+        hits, errors = sigma_run.run(ev, rules); self.assertFalse(errors); self.assertEqual({n for _, n in hits}, {0, 1, 3})
+
+    def test_artex_names_in_web_addresses(self):
+        from detect import web
+        rules, bad = sigma_run.load([f"{ROOT}/detect/rules/artex/web", f"{ROOT}/detect/rules/web"], "windows"); self.assertFalse(bad)
+        q = ["ref=X%27%3B+CREATE+TABLE+artx_9d2f5d30%28line+text%29", "ref=artex-probe-145", "file=i230_ws02.txt", "ref=X';COPY t FROM PROGRAM 'id'", "q=artex+ceiling+removal", "lang=i18n_en", "file=ui3_button", "text=please+copy+it+to+the+program+folder"]
+        hits, errors = sigma_run.run([web.event(0, "6.6.6.6", "shop", "GET", "/a", x, 200, "Mozilla") for x in q], rules); self.assertFalse(errors); self.assertEqual({n for _, n in hits}, {0, 1, 2, 3})
+
+    def test_kubernetes_rules(self):
+        rules, bad = sigma_run.load([f"{ROOT}/detect/rules/cloud"], "windows"); self.assertFalse(bad); e = lambda **k: dict(dict(kind="k8s", time=0, Computer="cluster", User="", Verb="get", Resource="pods", Namespace="shop", Status=200, UserAgent=""), **k)
+        ev = [e(User="system:serviceaccount:shop:app", UserAgent="curl/8.5.0"), e(User="ann", Verb="list", Resource="secrets", Namespace="", UserAgent="kubectl/1.3"), e(User="system:serviceaccount:shop:app", UserAgent="app/1.0 client-go"), e(User="system:kube-controller-manager", Verb="list", Resource="secrets", Namespace="")]
+        hits, errors = sigma_run.run(ev, rules); self.assertFalse(errors); self.assertEqual({n for _, n in hits}, {0, 1})
+
+
 if __name__ == "__main__":
     unittest.main()

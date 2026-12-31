@@ -1,0 +1,17 @@
+title: 'ARTEX: a numbered task name in a web address'
+id: dc419419-1bb4-4c0f-a130-52db74365f26
+status: experimental
+description: 'The agent numbers its tasks (i144, i230) and names files and tables after them, such as i144_out or i230_ws02.'
+references:
+    - https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain
+author: attack-lab
+logsource:
+    category: webserver
+detection:
+    selection:
+        web-text|re|i: '(^|[^a-z0-9])i\d{2,6}_[a-z][a-z0-9]+'
+    condition: selection
+level: medium
+tags:
+    - attack.initial-access
+    - attack.t1190

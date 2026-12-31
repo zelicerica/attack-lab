@@ -70,17 +70,19 @@ class Pipeline:
     def __init__(s, sigma, stages=None):
         """sigma: folder of the public Sigma repository."""
         s.cfg = yaml.safe_load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rules.yml"))); s.stages = stages or Stages(); own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "detect", "rules")
-        s.sets = {"linux": sigma_run.load([f"{sigma}/rules/linux", f"{own}/linux", f"{own}/artex/linux", f"{own}/artex/web"], "linux"), "windows": sigma_run.load([f"{sigma}/rules/windows", f"{own}/artex/windows", f"{own}/artex/web"], "windows")}
+        s.sets = {"linux": sigma_run.load([f"{sigma}/rules/linux", f"{own}/linux", f"{own}/artex/linux"], "linux"), "windows": sigma_run.load([f"{sigma}/rules/windows", f"{own}/artex/windows"], "windows"), "web": sigma_run.load([f"{sigma}/rules/web/webserver_generic", f"{own}/web", f"{own}/artex/web"], "windows"), "cloud": sigma_run.load([f"{own}/cloud"], "windows")}
         s.tags = {p: [s.stages.for_tags(r["tags"]) for r in rs] for p, (rs, _) in s.sets.items()}
 
-    def alarms(s, events, platform, ips):
+    def alarms(s, events, platform, ips, counts=True):
+        """counts=False: leave out the alarms that need counting over time (logins, web visitors), when events come in pieces."""
         rules = s.sets[platform][0]; hits, errors = sigma_run.run(events, rules); out = []
         quiet = setup_work(events, s.cfg["setup"]) if s.cfg.get("setup") else {}
         for r, n in hits:
             e = events[n]; st, tech = s.tags[platform][r]; level = rules[r]["level"]
             if n in quiet and not rules[r]["family"] and (quiet[n] == "installer" or level == "medium"): level = {"high": "low", "critical": "medium"}.get(level, "informational")
-            out.append(dict(time=e["time"], host=e["Computer"], rule=rules[r]["id"], title=rules[r]["title"], level=level, family=rules[r]["family"], stages=st, techniques=tech, detail=str(e.get("CommandLine") or e.get("ScriptBlockText") or e.get("TargetFilename") or e.get("cs-uri") or e.get("cs-user-agent") or e.get("DestinationIp") or e.get("Image") or "")[:160]))
-        la, links = login_alarms(events, ips); la += web.visitor_alarms(events)
+            out.append(dict(time=e["time"], host=e["Computer"], rule=rules[r]["id"], title=rules[r]["title"], level=level, family=rules[r]["family"], stages=st, techniques=tech, detail=str(e.get("CommandLine") or e.get("ScriptBlockText") or e.get("TargetFilename") or e.get("web-text") or e.get("cs-user-agent") or e.get("DestinationIp") or e.get("Image") or "")[:160]))
+        la, links = login_alarms(events, ips) if counts else ([], [])
+        if counts: la += web.visitor_alarms(events)
         return sorted(out + la, key=lambda a: (a["time"], a["host"], a["rule"])), sorted(links + list(net_links(events, ips)), key=lambda l: l[0]), errors
 
     def correlate(s, alarms, links, rules=None):

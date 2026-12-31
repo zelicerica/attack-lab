@@ -15,8 +15,8 @@
 | [EVTX-to-MITRE-Attack](https://github.com/mdecrevoisier/EVTX-to-MITRE-Attack) | Michel de Crevoisier | Windows | single attack steps by technique | CC0 | collected, not used yet |
 | [hayabusa-sample-evtx](https://github.com/Yamato-Security/hayabusa-sample-evtx) | Yamato Security | Windows | a large collection of attack event files | not stated | collected, not used yet |
 | [Shell honeypot attacks](https://github.com/zyw-286/shell-attack-evolution-dataset) | zyw-286 | Linux | real attackers' commands on decoy servers, 2021 to 2024, labeled | MIT | collected, not used yet |
-| [attack_data](https://github.com/splunk/attack_data) | Splunk Threat Research Team | Windows, cloud, AI tools | thousands of single tests, incl. ARTEX, MCP servers and a LockBit case | Apache-2.0 | list only: the logs are in Git LFS |
-| [ARTEX vs Mizan Chain (AIR-DS-2026-001)](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) | Renzon Cruz | Windows, Linux, Azure, Entra ID, Kubernetes | one full AI-run intrusion, 401 GB | CC BY-NC 4.0 | needs the author's terms accepted |
+| [attack_data](https://github.com/splunk/attack_data) | Splunk Threat Research Team | Windows, cloud, AI tools | thousands of single tests, incl. ARTEX, MCP servers and a LockBit case | Apache-2.0 | ARTEX and LockBit used |
+| [ARTEX vs Mizan Chain (AIR-DS-2026-001)](https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain) | Renzon Cruz | Windows, Linux, Azure, Entra ID, Kubernetes | one full AI-run intrusion, 401 GB | CC BY-NC 4.0, accept the author's terms first | used, cut down with `tools/mizan/` |
 
 Bigger sets we did not download: AIT Log Data Set V2 (131 GB), DARPA OpTC and Transparent Computing, PWNJUTSU (82 GB), DEDALE (8 TB). The [COMIDDS](https://fkie-cad.github.io/COMIDDS/) list by Fraunhofer FKIE covers many more.
 
