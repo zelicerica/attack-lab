@@ -1,0 +1,25 @@
+# Attack A. Each step is an Atomic Red Team test, except the two marked "do" (see the note on each).
+# path = the way in: the attacker's server, then the web server, then the file server.
+steps:
+  - {id: a01, wait: 20, host: web01,   path: [outside], atomic: "T1110.004:1", args: {target_host: web01}, limit: 300}
+  - {id: a02, wait: 4,  host: web01,   path: [outside, webadmin@web01], atomic: "T1059.004:12", args: {remote_url: "http://updates.example.test/atomics/T1059.004/src/pipe-to-shell.sh"}}
+  - {id: a03, wait: 5,  host: web01,   path: [outside, webadmin@web01], atomic: "T1082:3"}
+  - {id: a04, wait: 3,  host: web01,   path: [outside, webadmin@web01], atomic: "T1033:2"}
+  - {id: a05, wait: 3,  host: web01,   path: [outside, webadmin@web01], atomic: "T1087.001:1"}
+  - {id: a06, wait: 3,  host: web01,   path: [outside, webadmin@web01], atomic: "T1016:3"}
+  - {id: a07, wait: 5,  host: web01,   path: [outside, webadmin@web01], atomic: "T1548.003:1", limit: 15}
+  - {id: a08, wait: 4,  host: web01,   path: [outside, webadmin@web01], atomic: "T1548.001:3"}
+  - {id: a09, wait: 5,  host: web01,   path: [outside, webadmin@web01], atomic: "T1053.003:3", root: true}
+  - {id: a10, wait: 3,  host: web01,   path: [outside, webadmin@web01], atomic: "T1136.001:6", root: true}
+  - {id: a11, wait: 4,  host: web01,   path: [outside, webadmin@web01], atomic: "T1685.006:2", root: true}
+  - {id: a12, wait: 5,  host: web01,   path: [outside, webadmin@web01], atomic: "T1003.008:1"}
+  - {id: a13, wait: 4,  host: web01,   path: [outside, webadmin@web01], atomic: "T1552.004:2", args: {search_path: /home}}
+  - {id: a14, wait: 4,  host: web01,   path: [outside, webadmin@web01], atomic: "T1552.003:1"}
+  - {id: a15, wait: 5,  host: web01,   path: [outside, webadmin@web01], atomic: "T1018:7", args: {subnet: 10.77.0, start_host: 8, stop_host: 32}, limit: 60}
+  # Atomic Red Team has no Linux test for logging in to the next computer with a stolen key, so this step is ours.
+  - {id: a16, wait: 5,  host: files01, path: [outside, webadmin@web01, backup@files01], name: "Log in to the file server with the stolen key", technique: T1021.004, do: "hostname; id"}
+  - {id: a17, wait: 4,  host: files01, path: [outside, webadmin@web01, backup@files01], atomic: "T1083:3", args: {output_file: /tmp/T1083.txt}}
+  - {id: a18, wait: 4,  host: files01, path: [outside, webadmin@web01, backup@files01], atomic: "T1560.001:7", args: {input_file_folder: /home/backup/customers/, output_file: /tmp/data.tar.gz}}
+  - {id: a19, wait: 4,  host: files01, path: [outside, webadmin@web01, backup@files01], atomic: "T1048.002:2", args: {input_file: /tmp/data.tar.gz}, note: "file.io is a stand-in inside the lab"}
+  - {id: a20, wait: 4,  host: files01, path: [outside, webadmin@web01, backup@files01], atomic: "T1048.003:8"}
+  - {id: a21, wait: 4,  host: files01, path: [outside, webadmin@web01, backup@files01], atomic: "T1486:4", args: {input_file_path: /srv/customers/letter_00.txt, encrypted_file_path: /tmp/letter_00.enc}}

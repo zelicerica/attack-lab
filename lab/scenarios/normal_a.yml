@@ -1,0 +1,24 @@
+# An ordinary day, squeezed into a few minutes. Written to be awkward: honest work that looks suspicious.
+loops:
+  # Automation that checks settings on the build server again and again
+  - {id: n-config, host: build01, path: [desk01, maya@build01], every: 7, times: 45, name: "Settings check, run by automation",
+     do: "uname -a; id; cat /etc/passwd | wc -l; getent group | wc -l; ps aux | wc -l; sudo cat /etc/sudoers | wc -l; crontab -l; netstat -ant | wc -l; find /srv/build -name '*.c' | wc -l; sudo stat -c %a /etc/shadow; cat /etc/os-release | head -2"}
+  - {id: n-health, host: web01, path: [desk01, maya@web01], every: 25, times: 12, name: "Health check of the web server", do: "curl -s -m 2 http://localhost:80/ >/dev/null; uptime; df -h | tail -2; ps aux | head -5"}
+steps:
+  - {id: n01, wait: 5, host: web01,   path: [desk01, maya@web01],   name: "Look around after logging in", do: "whoami; uname -a; ls -la /srv/www | head; sudo tail -5 /var/log/auth.log"}
+  - {id: n02, wait: 8, host: build01, path: [desk01, maya@build01], name: "Build the software", do: "cd /srv/build/src && for f in f*.c; do gcc -c $f -o /tmp/$(basename $f .c).o; done; ls /tmp/*.o | wc -l"}
+  - {id: n03, wait: 8, host: files01, path: [desk01, maya@files01], name: "Check free space", do: "df -h; sudo du -sh /srv/*; sudo ls -la /srv/customers | head"}
+  - {id: n04, wait: 9, host: build01, path: [desk01, maya@build01], name: "Pack the release", do: "cd /srv/build && tar -czf /tmp/release.tar.gz src && sha256sum /tmp/release.tar.gz && chmod 644 /tmp/release.tar.gz"}
+  - {id: n05, wait: 9, host: web01,   path: [desk01, maya@web01],   name: "Nightly backup to the file server", do: "sudo tar -czf /tmp/www.tar.gz /srv/www && sudo scp -i /home/webadmin/.ssh/id_rsa /tmp/www.tar.gz backup@files01:/srv/backups/ && sudo rm /tmp/www.tar.gz"}
+  - {id: n06, wait: 9, host: build01, path: [desk01, maya@build01], name: "Account for a new colleague", do: "sudo useradd -m -s /bin/bash newhire && sudo passwd -l newhire; id newhire"}
+  - {id: n07, wait: 9, host: files01, path: [desk01, maya@files01], name: "Rotate the logs", do: "sudo logrotate -f /etc/logrotate.conf; ls -la /var/log | head"}
+  - {id: n08, wait: 9, host: build01, path: [desk01, maya@build01], name: "Schedule a cleanup job", do: "(crontab -l 2>/dev/null; echo '15 3 * * * find /tmp -name \"*.o\" -mtime +7 -delete') | crontab -; crontab -l"}
+  - {id: n09, wait: 9, host: web01,   path: [desk01, maya@web01],   name: "Renew the web certificate", do: "openssl req -x509 -newkey rsa:2048 -nodes -keyout /tmp/k.pem -out /tmp/c.pem -subj /CN=shop.example.test -days 30 2>/dev/null; openssl x509 -in /tmp/c.pem -noout -dates; sudo install -m 600 /tmp/k.pem /etc/ssl/private/shop.pem; rm /tmp/k.pem"}
+  - {id: n10, wait: 9, host: files01, path: [desk01, maya@files01], name: "Search for a lost letter", do: "sudo grep -ril 'letter 41' /srv/customers; sudo find /srv/customers -name '*.txt' -size +1k | wc -l"}
+  - {id: n11, wait: 9, host: build01, path: [desk01, maya@build01], name: "Try a small script", do: "echo 'aGVsbG8gYnVpbGQ=' | base64 -d; python3 -c 'print(sum(range(10)))'; bash -c 'echo done'"}
+  - {id: n12, wait: 9, host: web01,   path: [desk01, maya@web01],   name: "Fix file permissions", do: "sudo chown -R webadmin: /srv/www; sudo chmod -R u=rwX,go=rX /srv/www; ls -la /srv/www | head -3"}
+  - {id: n13, wait: 9, host: files01, path: [desk01, maya@files01], name: "Who has been on this computer", do: "who; last | head -5; sudo tail -20 /var/log/auth.log | wc -l"}
+  - {id: n14, wait: 9, host: build01, path: [desk01, maya@build01], name: "Network check", do: "ip addr; netstat -rn; ping -c 1 web01; ping -c 1 files01; ss -ltn"}
+  - {id: n15, wait: 9, host: web01,   path: [desk01, maya@web01],   name: "Check the site's settings", do: "sudo cat /srv/www/.env | wc -l; curl -sI -m 2 http://outside/ | head -1; ls -R /srv/www | wc -l"}
+  - {id: n16, wait: 9, host: files01, path: [desk01, maya@files01], name: "Monthly customer report", do: "sudo sqlite3 /srv/customers/orders.db 'select count(*) from t'; sudo tar -czf /tmp/report.tar.gz /srv/customers/orders.db && sudo mv /tmp/report.tar.gz /srv/backups/"}
+  - {id: n17, wait: 9, host: build01, path: [desk01, maya@build01], name: "Remove the test account", do: "sudo userdel -r newhire; rm -f /tmp/*.o"}
