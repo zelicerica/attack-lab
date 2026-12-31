@@ -1,0 +1,400 @@
+{
+ "name": "ATT&CK 20.2: pre",
+ "versions": {
+  "attack": "20",
+  "navigator": "5.1.0",
+  "layer": "4.5"
+ },
+ "domain": "enterprise-attack",
+ "description": "What happens before the break-in",
+ "techniques": [
+  {
+   "techniqueID": "T1583",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1583.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1583.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1583.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1583.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1583.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1583.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1583.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1583.008",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1584",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1584.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1584.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1584.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1584.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1584.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1584.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1584.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1584.008",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1585",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1585.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1585.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1585.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1586",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1586.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1586.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1586.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1587",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1587.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1587.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1587.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1587.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1588",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1588.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1588.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1588.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1588.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1588.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1588.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1588.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1589",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1589.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1589.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1589.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1590",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1590.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1590.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1590.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1590.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1590.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1590.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1591",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1591.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1591.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1591.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1591.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1592",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1592.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1592.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1592.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1592.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1593",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1593.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1593.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1593.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1594",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1595",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1595.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1595.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1595.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1596",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1596.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1596.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1596.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1596.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1596.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1597",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1597.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1597.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1598",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1598.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1598.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1598.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1598.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1608",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1608.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1608.002",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1608.003",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1608.004",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1608.005",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1608.006",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1608.007",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1650",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1681",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1682",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1683",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1683.001",
+   "score": 1
+  },
+  {
+   "techniqueID": "T1683.002",
+   "score": 1
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+tactic_id,tactic,technique_id,technique,sub_technique_of,platforms,url
+TA0043,Reconnaissance,T1589,Gather Victim Identity Information,,PRE,https://attack.mitre.org/techniques/T1589
+TA0043,Reconnaissance,T1589.001,Credentials,T1589,PRE,https://attack.mitre.org/techniques/T1589/001
+TA0043,Reconnaissance,T1589.002,Email Addresses,T1589,PRE,https://attack.mitre.org/techniques/T1589/002
+TA0043,Reconnaissance,T1589.003,Employee Names,T1589,PRE,https://attack.mitre.org/techniques/T1589/003
+TA0043,Reconnaissance,T1590,Gather Victim Network Information,,PRE,https://attack.mitre.org/techniques/T1590
+TA0043,Reconnaissance,T1590.001,Domain Properties,T1590,PRE,https://attack.mitre.org/techniques/T1590/001
+TA0043,Reconnaissance,T1590.002,DNS,T1590,PRE,https://attack.mitre.org/techniques/T1590/002
+TA0043,Reconnaissance,T1590.003,Network Trust Dependencies,T1590,PRE,https://attack.mitre.org/techniques/T1590/003
+TA0043,Reconnaissance,T1590.004,Network Topology,T1590,PRE,https://attack.mitre.org/techniques/T1590/004
+TA0043,Reconnaissance,T1590.005,IP Addresses,T1590,PRE,https://attack.mitre.org/techniques/T1590/005
+TA0043,Reconnaissance,T1590.006,Network Security Appliances,T1590,PRE,https://attack.mitre.org/techniques/T1590/006
+TA0043,Reconnaissance,T1591,Gather Victim Org Information,,PRE,https://attack.mitre.org/techniques/T1591
+TA0043,Reconnaissance,T1591.001,Determine Physical Locations,T1591,PRE,https://attack.mitre.org/techniques/T1591/001
+TA0043,Reconnaissance,T1591.002,Business Relationships,T1591,PRE,https://attack.mitre.org/techniques/T1591/002
+TA0043,Reconnaissance,T1591.003,Identify Business Tempo,T1591,PRE,https://attack.mitre.org/techniques/T1591/003
+TA0043,Reconnaissance,T1591.004,Identify Roles,T1591,PRE,https://attack.mitre.org/techniques/T1591/004
+TA0043,Reconnaissance,T1592,Gather Victim Host Information,,PRE,https://attack.mitre.org/techniques/T1592
+TA0043,Reconnaissance,T1592.001,Hardware,T1592,PRE,https://attack.mitre.org/techniques/T1592/001
+TA0043,Reconnaissance,T1592.002,Software,T1592,PRE,https://attack.mitre.org/techniques/T1592/002
+TA0043,Reconnaissance,T1592.003,Firmware,T1592,PRE,https://attack.mitre.org/techniques/T1592/003
+TA0043,Reconnaissance,T1592.004,Client Configurations,T1592,PRE,https://attack.mitre.org/techniques/T1592/004
+TA0043,Reconnaissance,T1593,Search Open Websites/Domains,,PRE,https://attack.mitre.org/techniques/T1593
+TA0043,Reconnaissance,T1593.001,Social Media,T1593,PRE,https://attack.mitre.org/techniques/T1593/001
+TA0043,Reconnaissance,T1593.002,Search Engines,T1593,PRE,https://attack.mitre.org/techniques/T1593/002
+TA0043,Reconnaissance,T1593.003,Code Repositories,T1593,PRE,https://attack.mitre.org/techniques/T1593/003
+TA0043,Reconnaissance,T1594,Search Victim-Owned Websites,,PRE,https://attack.mitre.org/techniques/T1594
+TA0043,Reconnaissance,T1595,Active Scanning,,PRE,https://attack.mitre.org/techniques/T1595
+TA0043,Reconnaissance,T1595.001,Scanning IP Blocks,T1595,PRE,https://attack.mitre.org/techniques/T1595/001
+TA0043,Reconnaissance,T1595.002,Vulnerability Scanning,T1595,PRE,https://attack.mitre.org/techniques/T1595/002
+TA0043,Reconnaissance,T1595.003,Wordlist Scanning,T1595,PRE,https://attack.mitre.org/techniques/T1595/003
+TA0043,Reconnaissance,T1596,Search Open Technical Databases,,PRE,https://attack.mitre.org/techniques/T1596
+TA0043,Reconnaissance,T1596.001,DNS/Passive DNS,T1596,PRE,https://attack.mitre.org/techniques/T1596/001
+TA0043,Reconnaissance,T1596.002,WHOIS,T1596,PRE,https://attack.mitre.org/techniques/T1596/002
+TA0043,Reconnaissance,T1596.003,Digital Certificates,T1596,PRE,https://attack.mitre.org/techniques/T1596/003
+TA0043,Reconnaissance,T1596.004,CDNs,T1596,PRE,https://attack.mitre.org/techniques/T1596/004
+TA0043,Reconnaissance,T1596.005,Scan Databases,T1596,PRE,https://attack.mitre.org/techniques/T1596/005
+TA0043,Reconnaissance,T1597,Search Closed Sources,,PRE,https://attack.mitre.org/techniques/T1597
+TA0043,Reconnaissance,T1597.001,Threat Intel Vendors,T1597,PRE,https://attack.mitre.org/techniques/T1597/001
+TA0043,Reconnaissance,T1597.002,Purchase Technical Data,T1597,PRE,https://attack.mitre.org/techniques/T1597/002
+TA0043,Reconnaissance,T1598,Phishing for Information,,PRE,https://attack.mitre.org/techniques/T1598
+TA0043,Reconnaissance,T1598.001,Spearphishing Service,T1598,PRE,https://attack.mitre.org/techniques/T1598/001
+TA0043,Reconnaissance,T1598.002,Spearphishing Attachment,T1598,PRE,https://attack.mitre.org/techniques/T1598/002
+TA0043,Reconnaissance,T1598.003,Spearphishing Link,T1598,PRE,https://attack.mitre.org/techniques/T1598/003
+TA0043,Reconnaissance,T1598.004,Spearphishing Voice,T1598,PRE,https://attack.mitre.org/techniques/T1598/004
+TA0043,Reconnaissance,T1681,Search Threat Vendor Data,,PRE,https://attack.mitre.org/techniques/T1681
+TA0043,Reconnaissance,T1682,Query Public AI Services,,PRE,https://attack.mitre.org/techniques/T1682
+TA0042,Resource Development,T1583,Acquire Infrastructure,,PRE,https://attack.mitre.org/techniques/T1583
+TA0042,Resource Development,T1583.001,Domains,T1583,PRE,https://attack.mitre.org/techniques/T1583/001
+TA0042,Resource Development,T1583.002,DNS Server,T1583,PRE,https://attack.mitre.org/techniques/T1583/002
+TA0042,Resource Development,T1583.003,Virtual Private Server,T1583,PRE,https://attack.mitre.org/techniques/T1583/003
+TA0042,Resource Development,T1583.004,Server,T1583,PRE,https://attack.mitre.org/techniques/T1583/004
+TA0042,Resource Development,T1583.005,Botnet,T1583,PRE,https://attack.mitre.org/techniques/T1583/005
+TA0042,Resource Development,T1583.006,Web Services,T1583,PRE,https://attack.mitre.org/techniques/T1583/006
+TA0042,Resource Development,T1583.007,Serverless,T1583,PRE,https://attack.mitre.org/techniques/T1583/007
+TA0042,Resource Development,T1583.008,Malvertising,T1583,PRE,https://attack.mitre.org/techniques/T1583/008
+TA0042,Resource Development,T1584,Compromise Infrastructure,,PRE,https://attack.mitre.org/techniques/T1584
+TA0042,Resource Development,T1584.001,Domains,T1584,PRE,https://attack.mitre.org/techniques/T1584/001
+TA0042,Resource Development,T1584.002,DNS Server,T1584,PRE,https://attack.mitre.org/techniques/T1584/002
+TA0042,Resource Development,T1584.003,Virtual Private Server,T1584,PRE,https://attack.mitre.org/techniques/T1584/003
+TA0042,Resource Development,T1584.004,Server,T1584,PRE,https://attack.mitre.org/techniques/T1584/004
+TA0042,Resource Development,T1584.005,Botnet,T1584,PRE,https://attack.mitre.org/techniques/T1584/005
+TA0042,Resource Development,T1584.006,Web Services,T1584,PRE,https://attack.mitre.org/techniques/T1584/006
+TA0042,Resource Development,T1584.007,Serverless,T1584,PRE,https://attack.mitre.org/techniques/T1584/007
+TA0042,Resource Development,T1584.008,Network Devices,T1584,PRE,https://attack.mitre.org/techniques/T1584/008
+TA0042,Resource Development,T1585,Establish Accounts,,PRE,https://attack.mitre.org/techniques/T1585
+TA0042,Resource Development,T1585.001,Social Media Accounts,T1585,PRE,https://attack.mitre.org/techniques/T1585/001
+TA0042,Resource Development,T1585.002,Email Accounts,T1585,PRE,https://attack.mitre.org/techniques/T1585/002
+TA0042,Resource Development,T1585.003,Cloud Accounts,T1585,PRE,https://attack.mitre.org/techniques/T1585/003
+TA0042,Resource Development,T1586,Compromise Accounts,,PRE,https://attack.mitre.org/techniques/T1586
+TA0042,Resource Development,T1586.001,Social Media Accounts,T1586,PRE,https://attack.mitre.org/techniques/T1586/001
+TA0042,Resource Development,T1586.002,Email Accounts,T1586,PRE,https://attack.mitre.org/techniques/T1586/002
+TA0042,Resource Development,T1586.003,Cloud Accounts,T1586,PRE,https://attack.mitre.org/techniques/T1586/003
+TA0042,Resource Development,T1587,Develop Capabilities,,PRE,https://attack.mitre.org/techniques/T1587
+TA0042,Resource Development,T1587.001,Malware,T1587,PRE,https://attack.mitre.org/techniques/T1587/001
+TA0042,Resource Development,T1587.002,Code Signing Certificates,T1587,PRE,https://attack.mitre.org/techniques/T1587/002
+TA0042,Resource Development,T1587.003,Digital Certificates,T1587,PRE,https://attack.mitre.org/techniques/T1587/003
+TA0042,Resource Development,T1587.004,Exploits,T1587,PRE,https://attack.mitre.org/techniques/T1587/004
+TA0042,Resource Development,T1588,Obtain Capabilities,,PRE,https://attack.mitre.org/techniques/T1588
+TA0042,Resource Development,T1588.001,Malware,T1588,PRE,https://attack.mitre.org/techniques/T1588/001
+TA0042,Resource Development,T1588.002,Tool,T1588,PRE,https://attack.mitre.org/techniques/T1588/002
+TA0042,Resource Development,T1588.003,Code Signing Certificates,T1588,PRE,https://attack.mitre.org/techniques/T1588/003
+TA0042,Resource Development,T1588.004,Digital Certificates,T1588,PRE,https://attack.mitre.org/techniques/T1588/004
+TA0042,Resource Development,T1588.005,Exploits,T1588,PRE,https://attack.mitre.org/techniques/T1588/005
+TA0042,Resource Development,T1588.006,Vulnerabilities,T1588,PRE,https://attack.mitre.org/techniques/T1588/006
+TA0042,Resource Development,T1588.007,Artificial Intelligence,T1588,PRE,https://attack.mitre.org/techniques/T1588/007
+TA0042,Resource Development,T1608,Stage Capabilities,,PRE,https://attack.mitre.org/techniques/T1608
+TA0042,Resource Development,T1608.001,Upload Malware,T1608,PRE,https://attack.mitre.org/techniques/T1608/001
+TA0042,Resource Development,T1608.002,Upload Tool,T1608,PRE,https://attack.mitre.org/techniques/T1608/002
+TA0042,Resource Development,T1608.003,Install Digital Certificate,T1608,PRE,https://attack.mitre.org/techniques/T1608/003
+TA0042,Resource Development,T1608.004,Drive-by Target,T1608,PRE,https://attack.mitre.org/techniques/T1608/004
+TA0042,Resource Development,T1608.005,Link Target,T1608,PRE,https://attack.mitre.org/techniques/T1608/005
+TA0042,Resource Development,T1608.006,SEO Poisoning,T1608,PRE,https://attack.mitre.org/techniques/T1608/006
+TA0042,Resource Development,T1608.007,AI Result Poisoning,T1608,PRE,https://attack.mitre.org/techniques/T1608/007
+TA0042,Resource Development,T1650,Acquire Access,,PRE,https://attack.mitre.org/techniques/T1650
+TA0042,Resource Development,T1683,Generate Content,,PRE,https://attack.mitre.org/techniques/T1683
+TA0042,Resource Development,T1683.001,Written Content,T1683,PRE,https://attack.mitre.org/techniques/T1683/001
+TA0042,Resource Development,T1683.002,Audio-Visual Content,T1683,PRE,https://attack.mitre.org/techniques/T1683/002
