@@ -67,10 +67,14 @@ python3 -m unittest discover tests
 
 ```
 Ran 36 tests in 0.2s
-OK
+OK (skipped=1)
 ```
 
-These tests need no internet, no lab and no recordings. They check small things, such as "one alarm may stand for one stage only". If they pass, your copy works.
+One test is skipped for now because it needs step 3. After step 3, the last line is just `OK`.
+
+**Getting the code needs the internet, running the tests doesn't.** `apt`, `git clone` and `pip install` all download something, once. After that, the tests use only what is already on your computer. They need no lab and no recordings either. They check small things, such as "one alarm may stand for one stage only". If they pass, your copy works.
+
+You need the internet again in step 2 (the rules), step 4 (a small Ubuntu for the lab), step 9 (Michael Haag's server, the first time), and steps 11 and 13 (the recordings). The attacks themselves run in the sealed lab, which has no way out to the internet.
 
 **What the folders are for**
 
